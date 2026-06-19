@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" data-accent="purple" data-font="option-a">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Cruit · Design System v2</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Geist:wght@400;500;600;700;800&family=Geist+Mono:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&family=Space+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="tokens.css" />
+<style>
+  body { background: var(--surface-canvas); min-height: 100vh; }
+
+  .gh {
+    position: sticky; top: 0; z-index: 50;
+    background: var(--surface-glass);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--border);
+    padding: 14px 32px;
+    display: flex; align-items: center; gap: 16px; flex-wrap: wrap;
+  }
+  .gh-brand { display: flex; align-items: center; gap: 12px; }
+  .gh-brand .mark {
+    width: 36px; height: 36px; border-radius: 10px;
+    background: linear-gradient(135deg, var(--accent), var(--accent-700));
+    display: grid; place-items: center;
+    color: var(--accent-foreground);
+    font-family: var(--font-display);
+    font-weight: 800; font-size: 18px;
+    box-shadow: var(--shadow-brand);
+  }
+  .gh-brand b { font-family: var(--font-display); font-weight: 700; font-size: 16px; }
+  .gh-brand b span { font-weight: 400; color: var(--text-muted); }
+  .gh-spacer { flex: 1; }
+  .gh-group {
+    display: flex; align-items: center; gap: 4px;
+    padding: 4px; background: var(--surface-1);
+    border: 1px solid var(--border); border-radius: 999px;
+  }
+  .gh-group .label {
+    font-size: 11px; color: var(--text-muted);
+    padding: 0 10px; letter-spacing: 0.06em; text-transform: uppercase; font-weight: 600;
+  }
+  .swatch {
+    width: 24px; height: 24px; border-radius: 50%;
+    cursor: pointer; border: 2px solid transparent;
+    transition: transform 120ms, border-color 120ms;
+  }
+  .swatch:hover { transform: scale(1.1); }
+  .swatch.active { border-color: var(--text-primary); }
+  .swatch.purple { background: linear-gradient(135deg, hsl(262 83% 65%), hsl(262 83% 50%)); }
+  .swatch.blue   { background: linear-gradient(135deg, hsl(220 85% 65%), hsl(220 85% 50%)); }
+  .swatch.coral  { background: linear-gradient(135deg, hsl(12 85% 67%), hsl(12 85% 53%)); }
+  .swatch.teal   { background: linear-gradient(135deg, hsl(172 70% 50%), hsl(172 70% 36%)); }
+  .font-btn {
+    width: 28px; height: 28px; border-radius: 50%;
+    font-family: var(--font-display); font-weight: 700; font-size: 12px;
+    color: var(--text-secondary); cursor: pointer;
+    background: transparent; border: none;
+    transition: background 120ms, color 120ms;
+  }
+  .font-btn:hover { background: var(--surface-2); color: var(--text-primary); }
+  .font-btn.active { background: var(--accent); color: var(--accent-foreground); }
+  .theme-toggle { display: flex; padding: 3px; background: var(--surface-1); border: 1px solid var(--border); border-radius: 999px; }
+  .theme-toggle button {
+    height: 28px; padding: 0 12px; border-radius: 999px;
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 12px; font-weight: 600; color: var(--text-muted);
+    transition: background 120ms, color 120ms;
+  }
+  .theme-toggle button.active { background: var(--accent-soft); color: var(--accent); }
+
+  .wrap { max-width: 1100px; margin: 0 auto; padding: 0 40px; }
+
+  /* Hero */
+  .hero { padding: 100px 0 60px; text-align: left; }
+  .hero .eyebrow {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; font-weight: 600;
+    color: var(--accent); padding: 5px 14px;
+    background: var(--accent-soft); border-radius: 999px;
+    margin-bottom: 24px;
+  }
+  .hero h1 {
+    font-family: var(--font-display);
+    font-size: clamp(44px, 6vw, 72px);
+    line-height: 1.02;
+    font-weight: var(--display-weight, 800);
+    letter-spacing: var(--display-tracking, -0.03em);
+    font-style: var(--display-style, normal);
+    margin: 0 0 24px; max-width: 900px;
+  }
+  .hero h1 em {
+    font-style: normal;
+    background: linear-gradient(135deg, var(--accent), var(--gold-500));
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  :root[data-font="option-e"] .hero h1 em { font-style: italic; }
+  .hero p { font-size: 18px; color: var(--text-secondary); line-height: 1.65; max-width: 640px; margin-bottom: 40px; }
+
+  /* Version cards */
+  .version-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 48px; }
+  .version-card {
+    background: var(--surface-1); border: 1px solid var(--border);
+    border-radius: var(--radius-xl); padding: 32px;
+    transition: transform 200ms var(--ease-out), box-shadow 200ms, border-color 200ms;
+    text-decoration: none; color: inherit; display: flex; flex-direction: column; gap: 16px;
+    position: relative; overflow: hidden;
+  }
+  .version-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-lg);
+    border-color: var(--border-accent);
+  }
+  .version-card .v-badge {
+    display: inline-flex; align-items: center; gap: 4px;
+    padding: 4px 12px; border-radius: 999px;
+    font-size: 11px; font-weight: 700; letter-spacing: 0.06em;
+    text-transform: uppercase; font-family: var(--font-mono);
+    width: fit-content;
+  }
+  .version-card.v1 .v-badge { background: var(--surface-3); color: var(--text-secondary); }
+  .version-card.v2 .v-badge {
+    background: linear-gradient(135deg, var(--accent), var(--gold-500));
+    color: white; box-shadow: 0 2px 8px hsl(var(--accent-h) var(--accent-s) var(--accent-l) / 0.3);
+  }
+  .version-card h3 {
+    font-family: var(--font-display); font-size: 24px;
+    font-weight: var(--display-weight, 700);
+    letter-spacing: var(--display-tracking, -0.02em);
+    font-style: var(--display-style, normal);
+  }
+  .version-card p { color: var(--text-secondary); font-size: 14px; line-height: 1.6; margin: 0; }
+  .version-card .features { display: flex; flex-direction: column; gap: 8px; margin-top: 8px; }
+  .version-card .features li {
+    display: flex; align-items: center; gap: 8px;
+    font-size: 13px; color: var(--text-secondary);
+    list-style: none;
+  }
+  .version-card .features li .check {
+    width: 18px; height: 18px; border-radius: 50%;
+    display: grid; place-items: center; flex-shrink: 0;
+  }
+  .version-card.v1 .features li .check {
+    background: var(--surface-3); color: var(--text-muted);
+  }
+  .version-card.v2 .features li .check {
+    background: var(--accent-soft); color: var(--accent);
+  }
+  .version-card .cta-link {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-weight: 600; font-size: 14px; color: var(--accent);
+    margin-top: auto; padding-top: 16px;
+  }
+  .version-card:hover .cta-link { gap: 12px; }
+  .version-card.v2::before {
+    content: '';
+    position: absolute; top: -50%; right: -30%;
+    width: 300px; height: 300px; border-radius: 50%;
+    background: radial-gradient(circle, hsl(var(--accent-h) var(--accent-s) var(--accent-l) / 0.06) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  /* AI showcase */
+  .ai-showcase { margin-top: 64px; padding: 48px 0; border-top: 1px solid var(--border); }
+  .ai-showcase h2 {
+    font-family: var(--font-display); font-size: clamp(28px, 3.5vw, 40px);
+    font-weight: var(--display-weight, 700);
+    letter-spacing: var(--display-tracking, -0.025em);
+    font-style: var(--display-style, normal);
+    margin-bottom: 12px;
+  }
+  .ai-showcase .lede { color: var(--text-secondary); font-size: 15px; line-height: 1.6; max-width: 600px; margin-bottom: 32px; }
+  .ai-features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .ai-feat {
+    background: var(--surface-1); border: 1px solid var(--border);
+    border-radius: var(--radius-lg); padding: 24px;
+    transition: transform 200ms var(--ease-out), box-shadow 200ms;
+  }
+  .ai-feat:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); }
+  .ai-feat .feat-icon {
+    width: 40px; height: 40px; border-radius: var(--radius-md);
+    background: var(--accent-soft); color: var(--accent);
+    display: grid; place-items: center; margin-bottom: 14px;
+  }
+  .ai-feat h4 { font-family: var(--font-display); font-size: 15px; font-weight: 600; margin-bottom: 6px; }
+  .ai-feat p { font-size: 13px; color: var(--text-muted); line-height: 1.5; margin: 0; }
+
+  .gh-footer {
+    padding: 48px 32px; text-align: center; color: var(--text-muted);
+    font-size: 13px; border-top: 1px solid var(--border); margin-top: 64px;
+  }
+  .gh-footer b { color: var(--text-primary); font-weight: 600; }
+
+  @media (max-width: 700px) {
+    .gh { padding: 12px 16px; gap: 8px; }
+    .gh-group .label { display: none; }
+    .wrap { padding: 0 16px; }
+    .version-grid { grid-template-columns: 1fr; }
+    .ai-features { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<header class="gh">
+  <div class="gh-brand">
+    <div class="mark">C</div>
+    <b>cruit. <span>· v2 redesign</span></b>
+  </div>
+  <div class="gh-spacer"></div>
+
+  <div class="gh-group" title="Accent color">
+    <span class="label">Accent</span>
+    <button class="swatch purple active" data-accent="purple" aria-label="Purple"></button>
+    <button class="swatch blue" data-accent="blue" aria-label="Blue"></button>
+    <button class="swatch coral" data-accent="coral" aria-label="Coral"></button>
+    <button class="swatch teal" data-accent="teal" aria-label="Teal"></button>
+  </div>
+
+  <div class="gh-group" title="Font pairing">
+    <span class="label">Font</span>
+    <button class="font-btn active" data-font="option-a" title="Modern">A</button>
+    <button class="font-btn" data-font="option-b" title="Engineered">B</button>
+    <button class="font-btn" data-font="option-c" title="Soft">C</button>
+    <button class="font-btn" data-font="option-d" title="Futuristic">D</button>
+    <button class="font-btn" data-font="option-e" title="Editorial">E</button>
+  </div>
+
+  <div class="theme-toggle">
+    <button class="active" data-theme="light">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2m0 18v2M4.22 4.22l1.42 1.42m12.72 12.72l1.42 1.42M1 12h2m18 0h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+      Light
+    </button>
+    <button data-theme="dark">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      Dark
+    </button>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <span class="eyebrow">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M12 2L13.09 8.26L18 6L14.74 10.91L21 12L14.74 13.09L18 18L13.09 15.74L12 22L10.91 15.74L6 18L9.26 13.09L3 12L9.26 10.91L6 6L10.91 8.26L12 2Z" fill="currentColor" opacity="0.9"/></svg>
+      Cruit CRM v2 · AI-Enhanced
+    </span>
+    <h1>The <em>smarter</em> CRM, redesigned.</h1>
+    <p>Everything from v1 — plus a collapsible sidebar, AI command palette, contextual copilot, inline suggestions, and smart actions. Two versions, one design system.</p>
+  </section>
+
+  <!-- Version picker -->
+  <div class="version-grid">
+    <a class="version-card v1" href="../index.html" id="link-v1">
+      <span class="v-badge">v1 · Classic</span>
+      <h3>Original redesign</h3>
+      <p>The foundation — 19 screens, full design system, live-themable with zero frameworks.</p>
+      <ul class="features">
+        <li><span class="check">✓</span> Full design token system</li>
+        <li><span class="check">✓</span> 5 font pairings, 4 accents</li>
+        <li><span class="check">✓</span> Light + dark themes</li>
+        <li><span class="check">✓</span> 19 complete screens</li>
+        <li><span class="check">✓</span> 12 named animations</li>
+      </ul>
+      <span class="cta-link">Open v1 gallery →</span>
+    </a>
+
+    <a class="version-card v2" href="screens/dashboard.html" id="link-v2">
+      <span class="v-badge">v2 · AI-Enhanced</span>
+      <h3>Next-gen with AI</h3>
+      <p>Everything in v1 plus modern patterns: collapsible sidebar, AI command palette, contextual copilot, and smart actions.</p>
+      <ul class="features">
+        <li><span class="check">✓</span> Collapsible icon-only sidebar</li>
+        <li><span class="check">✓</span> AI Command Palette (⌘K)</li>
+        <li><span class="check">✓</span> Contextual AI Copilot</li>
+        <li><span class="check">✓</span> Inline AI suggestions</li>
+        <li><span class="check">✓</span> Smart action buttons</li>
+        <li><span class="check">✓</span> Hero metrics + sparklines</li>
+        <li><span class="check">✓</span> 40% more whitespace</li>
+      </ul>
+      <span class="cta-link">Open v2 dashboard →</span>
+    </a>
+  </div>
+
+  <!-- AI Features showcase -->
+  <section class="ai-showcase">
+    <span style="display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:999px;font-size:10px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;font-family:var(--font-mono);background:linear-gradient(135deg,var(--accent),var(--gold-500));color:white;margin-bottom:16px;">
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="none"><path d="M12 2L13.09 8.26L18 6L14.74 10.91L21 12L14.74 13.09L18 18L13.09 15.74L12 22L10.91 15.74L6 18L9.26 13.09L3 12L9.26 10.91L6 6L10.91 8.26L12 2Z" fill="currentColor"/></svg>
+      New in v2
+    </span>
+    <h2>AI, integrated — not bolted on.</h2>
+    <p class="lede">AI isn't a chatbot bubble. It's woven into every workflow — suggesting, predicting, and drafting so your team can focus on relationships, not data entry.</p>
+
+    <div class="ai-features">
+      <div class="ai-feat">
+        <div class="feat-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </div>
+        <h4>AI Command Palette</h4>
+        <p>Press ⌘K to search pages, take actions, or ask AI anything in natural language. It understands your CRM context.</p>
+      </div>
+      <div class="ai-feat">
+        <div class="feat-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 2L13.09 8.26L18 6L14.74 10.91L21 12L14.74 13.09L18 18L13.09 15.74L12 22L10.91 15.74L6 18L9.26 13.09L3 12L9.26 10.91L6 6L10.91 8.26L12 2Z" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+        </div>
+        <h4>Contextual Copilot</h4>
+        <p>A smart sidebar that gives you daily briefings, explains trends, and suggests next actions based on your data.</p>
+      </div>
+      <div class="ai-feat">
+        <div class="feat-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+        </div>
+        <h4>Smart Actions</h4>
+        <p>"Draft message", "Smart match", "Predict outcome" — AI-powered buttons throughout the CRM that save hours.</p>
+      </div>
+      <div class="ai-feat">
+        <div class="feat-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+        </div>
+        <h4>Inline Suggestions</h4>
+        <p>Nudges appear contextually — stale leads, dormant referrers, duplicate candidates — without blocking your workflow.</p>
+      </div>
+      <div class="ai-feat">
+        <div class="feat-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+        </div>
+        <h4>AI Insight Cards</h4>
+        <p>Dashboard cards that explain what's happening and predict what's next — pipeline forecasts, engagement alerts, hiring velocity.</p>
+      </div>
+      <div class="ai-feat">
+        <div class="feat-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+        </div>
+        <h4>Collapsible Sidebar</h4>
+        <p>Icon-only by default, expands on toggle. Less chrome, more content — the modern approach to CRM navigation.</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="gh-footer">
+  <b>Cruit CRM v2</b> — AI-enhanced redesign · design system + 19 screens · 0 working features.<br />
+  Built with HTML, CSS custom properties, and vanilla JS. No frameworks. No build step.
+</footer>
+
+<script>
+(function () {
+  var root = document.documentElement;
+
+  function readState() {
+    var p = new URLSearchParams(location.search);
+    return {
+      theme:  p.get('theme')  || (function(){ try { return localStorage.getItem('cruit-theme'); } catch(e){} })() || 'light',
+      accent: p.get('accent') || (function(){ try { return localStorage.getItem('cruit-accent'); } catch(e){} })() || 'purple',
+      font:   p.get('font')   || (function(){ try { return localStorage.getItem('cruit-font'); } catch(e){} })() || 'option-a',
+    };
+  }
+
+  function persist(key, value) {
+    try { localStorage.setItem('cruit-' + key, value); } catch (e) {}
+    var url = new URL(location.href);
+    url.searchParams.set(key, value);
+    history.replaceState(null, '', url.toString());
+    refreshLinks();
+  }
+
+  function apply(state) {
+    root.setAttribute('data-theme', state.theme);
+    root.setAttribute('data-accent', state.accent);
+    root.setAttribute('data-font', state.font);
+    document.querySelectorAll('.swatch').forEach(function (b) { b.classList.toggle('active', b.dataset.accent === state.accent); });
+    document.querySelectorAll('.font-btn').forEach(function (b) { b.classList.toggle('active', b.dataset.font === state.font); });
+    document.querySelectorAll('.theme-toggle button').forEach(function (b) { b.classList.toggle('active', b.dataset.theme === state.theme); });
+  }
+
+  function refreshLinks() {
+    var s = readState();
+    var q = '?theme=' + s.theme + '&accent=' + s.accent + '&font=' + s.font;
+    document.querySelectorAll('a[href]').forEach(function (a) {
+      var raw = a.getAttribute('href');
+      if (!raw || /^(?:https?:|mailto:)/i.test(raw)) return;
+      var base = raw.split('?')[0].split('#')[0];
+      if (!/\.html$/i.test(base)) return;
+      a.setAttribute('href', base + q);
+    });
+  }
+
+  var state = readState();
+  apply(state);
+  refreshLinks();
+
+  document.querySelectorAll('.swatch').forEach(function (b) {
+    b.addEventListener('click', function () { var s = readState(); s.accent = b.dataset.accent; apply(s); persist('accent', s.accent); });
+  });
+  document.querySelectorAll('.font-btn').forEach(function (b) {
+    b.addEventListener('click', function () { var s = readState(); s.font = b.dataset.font; apply(s); persist('font', s.font); });
+  });
+  document.querySelectorAll('.theme-toggle button').forEach(function (b) {
+    b.addEventListener('click', function () { var s = readState(); s.theme = b.dataset.theme; apply(s); persist('theme', s.theme); });
+  });
+})();
+</script>
+
+</body>
+</html>

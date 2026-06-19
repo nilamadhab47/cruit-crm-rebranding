@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" data-accent="purple" data-font="option-a">
+<head>
+<meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>ATS Jobs · Cruit CRM</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Geist:wght@400;500;600;700;800&family=Geist+Mono:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../tokens.css" />
+<style>
+  .dept-dot { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; }
+  .dept-dot .d { width: 8px; height: 8px; border-radius: 50%; }
+  .dept-1 { background: #7c3aed; } .dept-2 { background: #06b6d4; } .dept-3 { background: #f59e0b; }
+  .dept-4 { background: #10b981; } .dept-5 { background: #ec4899; } .dept-6 { background: #6366f1; }
+  .new-badge { background: linear-gradient(135deg, var(--accent), var(--accent-700)); color: white; font-size: 9px; font-weight: 800; padding: 1px 5px; border-radius: var(--radius-sm); letter-spacing: 0.04em; text-transform: uppercase; margin-left: 6px; vertical-align: middle; }
+  .filter-pill { display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 12px; background: var(--surface-1); border: 1px solid var(--border); border-radius: var(--radius-md); font-size: 12px; font-weight: 500; color: var(--text-secondary); cursor: pointer; }
+  .filter-pill:hover { border-color: var(--border-strong); color: var(--text-primary); }
+  .submenu-tabs { display:flex; gap: 4px; padding: 4px; background: var(--surface-1); border: 1px solid var(--border); border-radius: var(--radius-md); width: fit-content; }
+  .submenu-tabs button { padding: 6px 12px; border-radius: var(--radius-sm); font-size: 12px; font-weight: 600; color: var(--text-muted); }
+  .submenu-tabs button.active { background: var(--accent-soft); color: var(--accent); }
+</style>
+</head>
+<body>
+<div class="shell">
+  <aside class="sidebar"></aside>
+  <main class="main">
+    <header class="topbar"></header>
+    <div class="page">
+      <div class="page-header animate-in">
+        <h1 class="page-title">Jobs</h1>
+        <span class="count-badge">28</span>
+        <span class="page-subtitle" style="margin-left:8px">Synced from your ATS · last refresh 2m ago</span>
+        <div class="actions">
+          <button class="btn btn-secondary"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>Sync now</button>
+          <button class="btn btn-primary">+ New role</button>
+        </div>
+      </div>
+
+      <div class="submenu-tabs animate-in">
+        <button class="active">Jobs from ATS<span style="margin-left:4px;font-family:var(--font-mono);color:inherit">(28)</span></button>
+        <button>Referable Cruit listings<span style="margin-left:4px;font-family:var(--font-mono);color:var(--text-muted)">(14)</span></button>
+        <button>Closed jobs<span style="margin-left:4px;font-family:var(--font-mono);color:var(--text-muted)">(43)</span></button>
+      </div>
+
+      <div class="toolbar animate-in">
+        <div class="input-with-icon" style="width:280px"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><input class="input" placeholder="Search jobs" /></div>
+        <button class="filter-pill">Department</button>
+        <button class="filter-pill">Location</button>
+        <button class="filter-pill">Synced ≤ 7d</button>
+      </div>
+
+      <div class="table-wrap animate-in">
+        <table class="t">
+          <thead><tr><th>Job title</th><th>Department</th><th>Location</th><th>Synced</th><th></th></tr></thead>
+          <tbody>
+            <tr><td><b>Frontend Engineer</b><span class="new-badge">new</span><div style="font-size:11px;color:var(--text-muted);font-family:var(--font-mono)">JR-2348</div></td><td><span class="dept-dot"><span class="d dept-1"></span>Engineering</span></td><td>Remote · EU</td><td style="font-family:var(--font-mono);font-size:12px;color:var(--text-muted)">2 days ago</td><td style="text-align:right"><button class="btn btn-primary btn-sm">Make referable</button></td></tr>
+            <tr><td><b>Frontend Engineer (2)</b><span class="new-badge">new</span><div style="font-size:11px;color:var(--text-muted);font-family:var(--font-mono)">JR-2347</div></td><td><span class="dept-dot"><span class="d dept-1"></span>Engineering</span></td><td>Amsterdam</td><td style="font-family:var(--font-mono);font-size:12px;color:var(--text-muted)">3 days ago</td><td style="text-align:right"><button class="btn btn-primary btn-sm">Make referable</button></td></tr>
+            <tr><td><b>Senior Product Designer</b><div style="font-size:11px;color:var(--text-muted);font-family:var(--font-mono)">JR-2210</div></td><td><span class="dept-dot"><span class="d dept-3"></span>Design</span></td><td>Lisbon</td><td style="font-family:var(--font-mono);font-size:12px;color:var(--text-muted)">2 weeks ago</td><td style="text-align:right"><button class="btn btn-primary btn-sm">Make referable</button></td></tr>
+            <tr><td><b>Engineering Manager</b><div style="font-size:11px;color:var(--text-muted);font-family:var(--font-mono)">JR-2188</div></td><td><span class="dept-dot"><span class="d dept-1"></span>Engineering</span></td><td>Copenhagen</td><td style="font-family:var(--font-mono);font-size:12px;color:var(--text-muted)">3 weeks ago</td><td style="text-align:right"><span class="pill pill-success" style="margin-right:8px"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>Referable</span><button class="btn btn-secondary btn-sm">Edit</button></td></tr>
+            <tr><td><b>Sales Engineer</b><div style="font-size:11px;color:var(--text-muted);font-family:var(--font-mono)">JR-2155</div></td><td><span class="dept-dot"><span class="d dept-2"></span>Sales</span></td><td>Berlin</td><td style="font-family:var(--font-mono);font-size:12px;color:var(--text-muted)">1 month ago</td><td style="text-align:right"><button class="btn btn-primary btn-sm">Make referable</button></td></tr>
+            <tr><td><b>Marketing Lead</b><div style="font-size:11px;color:var(--text-muted);font-family:var(--font-mono)">JR-2102</div></td><td><span class="dept-dot"><span class="d dept-5"></span>Marketing</span></td><td>Rotterdam</td><td style="font-family:var(--font-mono);font-size:12px;color:var(--text-muted)">2 months ago</td><td style="text-align:right"><button class="btn btn-primary btn-sm">Make referable</button></td></tr>
+            <tr><td><b>Recruiter</b><div style="font-size:11px;color:var(--text-muted);font-family:var(--font-mono)">JR-2087</div></td><td><span class="dept-dot"><span class="d dept-4"></span>People</span></td><td>Amsterdam</td><td style="font-family:var(--font-mono);font-size:12px;color:var(--text-muted)">3 months ago</td><td style="text-align:right"><span class="pill pill-success" style="margin-right:8px">Referable</span><button class="btn btn-secondary btn-sm">Edit</button></td></tr>
+            <tr><td><b>Product Manager</b><div style="font-size:11px;color:var(--text-muted);font-family:var(--font-mono)">JR-2034</div></td><td><span class="dept-dot"><span class="d dept-6"></span>Product</span></td><td>Madrid</td><td style="font-family:var(--font-mono);font-size:12px;color:var(--text-muted)">5 months ago</td><td style="text-align:right"><button class="btn btn-primary btn-sm">Make referable</button></td></tr>
+          </tbody>
+        </table>
+        <div class="pagination"><span>Showing 1–8 of 28</span><div class="pages"><button class="pg-btn">‹</button><button class="pg-btn active">1</button><button class="pg-btn">2</button><button class="pg-btn">›</button></div><span></span></div>
+      </div>
+    </div>
+  </main>
+</div>
+<script src="../shell.js"></script>
+<script>Shell.mount({ active: 'jobs-ats', crumb: 'Jobs · ATS' });</script>
+</body>
+</html>

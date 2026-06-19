@@ -1,0 +1,808 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" data-accent="purple" data-font="option-a">
+<head>
+<meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Dashboard · Cruit CRM v2</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Geist:wght@400;500;600;700;800&family=Geist+Mono:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../tokens.css" />
+<style>
+  /* ============================================================
+     V2 Dashboard · mission-control layout
+     ============================================================ */
+
+  /* Greeting row */
+  .greet { display: flex; align-items: flex-end; gap: 16px; flex-wrap: wrap; }
+  .greet h1 {
+    font-family: var(--font-display);
+    font-size: clamp(28px, 3.5vw, 38px);
+    font-weight: var(--display-weight, 700);
+    letter-spacing: var(--display-tracking, -0.025em);
+    font-style: var(--display-style, normal);
+    margin: 0;
+    line-height: 1.1;
+    animation: blur-in 600ms var(--ease-out) both;
+  }
+  .greet h1 .wave {
+    display: inline-block;
+    animation: wave 2s ease-in-out 1;
+    transform-origin: 70% 70%;
+  }
+  @keyframes wave {
+    0%,100% { transform: rotate(0); }
+    10%,30% { transform: rotate(14deg); }
+    20% { transform: rotate(-8deg); }
+    40% { transform: rotate(-4deg); }
+    50% { transform: rotate(10deg); }
+    60% { transform: rotate(0); }
+  }
+  .greet p { color: var(--text-muted); font-size: 14px; margin: 6px 0 0; }
+  .greet .actions { margin-left: auto; display: flex; gap: 8px; align-items: center; }
+
+  /* Demo mode toggle */
+  .demo-toggle {
+    display: inline-flex; align-items: center; gap: 8px;
+    height: 32px; padding: 0 12px;
+    border-radius: var(--radius-full);
+    background: var(--surface-2); border: 1px solid var(--border);
+    font-size: 12px; color: var(--text-muted); font-weight: 500;
+    cursor: pointer;
+    transition: background var(--dur-fast), color var(--dur-fast), border-color var(--dur-fast);
+  }
+  .demo-toggle:hover { color: var(--text-primary); }
+  .demo-toggle.active { background: var(--accent-soft); color: var(--accent); border-color: hsl(var(--accent-h) var(--accent-s) var(--accent-l) / 0.3); }
+  .demo-toggle .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--text-subtle); transition: background var(--dur-fast); }
+  .demo-toggle.active { background: hsl(152 60% 96%); color: hsl(152 65% 30%); border-color: hsl(152 50% 80%); }
+  :root[data-theme='dark'] .demo-toggle.active { background: hsl(152 40% 14%); color: hsl(152 60% 70%); border-color: hsl(152 40% 28%); }
+  .demo-toggle.active .dot { background: #10b981; box-shadow: 0 0 0 0 #10b981; animation: breathe 2s var(--ease-smooth) infinite; }
+
+  /* Live demo banner */
+  .demo-banner {
+    display: none;
+    align-items: center; gap: 12px;
+    margin-top: 14px;
+    padding: 10px 14px 10px 16px;
+    border-radius: var(--radius-md);
+    background: linear-gradient(90deg, hsl(152 60% 96%), hsl(152 60% 98%));
+    border: 1px solid hsl(152 50% 80%);
+    color: hsl(152 65% 28%);
+    font-size: 13px;
+    animation: soft-pop 320ms var(--ease-spring) both;
+  }
+  :root[data-theme='dark'] .demo-banner {
+    background: linear-gradient(90deg, hsl(152 40% 12%), hsl(152 35% 10%));
+    border-color: hsl(152 40% 24%);
+    color: hsl(152 60% 75%);
+  }
+  .demo-banner.on { display: flex; }
+  .demo-banner .live-pulse {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: #10b981;
+    box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.6);
+    animation: pulse-ring 1.6s var(--ease-smooth) infinite;
+  }
+  @keyframes pulse-ring {
+    0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.5); }
+    70% { box-shadow: 0 0 0 8px rgba(16, 185, 129, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+  }
+  .demo-banner-stop {
+    margin-left: auto;
+    height: 26px; padding: 0 12px;
+    border: 1px solid currentColor;
+    border-radius: var(--radius-full);
+    background: transparent;
+    color: inherit;
+    font-size: 12px; font-weight: 600;
+    cursor: pointer;
+    transition: background var(--dur-fast);
+  }
+  .demo-banner-stop:hover { background: rgba(0, 0, 0, 0.05); }
+
+  /* Number flash on tick */
+  .flash-up {
+    color: #10b981 !important;
+    text-shadow: 0 0 16px rgba(16, 185, 129, 0.35);
+    transition: color 200ms, text-shadow 200ms;
+  }
+
+  /* ============================================================
+     COMMAND CENTER — hero card with big number + sub-metrics + sparkline
+     ============================================================ */
+  .command-center {
+    background: var(--surface-1);
+    border-radius: var(--radius-xl);
+    padding: 28px 32px;
+    position: relative;
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+    border: 1px solid var(--border);
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: 32px;
+    animation: soft-pop 500ms var(--ease-spring) both;
+  }
+  .command-center::before {
+    content: '';
+    position: absolute;
+    top: -60%; right: -25%;
+    width: 480px; height: 480px;
+    border-radius: 50%;
+    background: radial-gradient(circle,
+      hsl(var(--accent-h) var(--accent-s) var(--accent-l) / 0.08) 0%,
+      hsl(var(--accent-h) var(--accent-s) var(--accent-l) / 0.02) 40%,
+      transparent 70%);
+    pointer-events: none;
+  }
+  .cc-left { position: relative; z-index: 1; display: flex; flex-direction: column; gap: 14px; }
+  .cc-label {
+    font-size: 11px; font-weight: 700; color: var(--text-muted);
+    letter-spacing: 0.1em; text-transform: uppercase;
+    display: inline-flex; align-items: center; gap: 8px;
+  }
+  .cc-label .live-dot { width: 7px; height: 7px; }
+  .cc-big-number {
+    font-family: var(--font-mono);
+    font-size: clamp(54px, 7vw, 72px);
+    font-weight: 700;
+    line-height: 0.95;
+    letter-spacing: -0.04em;
+    color: var(--text-primary);
+    font-feature-settings: 'tnum' 1;
+    transition: color 200ms;
+  }
+  :root[data-font='option-e'] .cc-big-number { font-family: var(--font-display); font-style: italic; }
+  .cc-sub-row {
+    display: flex; gap: 28px; padding-top: 4px;
+    border-top: 1px solid var(--border-subtle);
+    margin-top: 4px;
+  }
+  .cc-sub { display: flex; flex-direction: column; gap: 2px; }
+  .cc-sub .k { font-size: 11px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.06em; font-weight: 600; }
+  .cc-sub .v {
+    font-family: var(--font-mono);
+    font-size: 18px; font-weight: 700;
+    color: var(--text-primary);
+    letter-spacing: -0.01em;
+  }
+  .cc-sub .delta { font-size: 11px; }
+
+  .cc-right { position: relative; z-index: 1; display: flex; flex-direction: column; gap: 12px; }
+  .cc-chart-label { display: flex; align-items: center; gap: 6px; }
+  .cc-chart-label .k { font-size: 11px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.06em; font-weight: 600; }
+  .cc-chart-label .delta { margin-left: auto; }
+  .cc-chart {
+    flex: 1;
+    min-height: 130px;
+    position: relative;
+  }
+  .cc-chart svg { width: 100%; height: 100%; display: block; }
+  .cc-chart .axis { font-size: 10px; fill: var(--text-subtle); font-family: var(--font-mono); }
+
+  /* ============================================================
+     GRID LAYOUT for second row
+     ============================================================ */
+  .grid-3 { display: grid; grid-template-columns: 1.2fr 1fr 1fr; gap: 20px; }
+  @media (max-width: 1100px) { .grid-3 { grid-template-columns: 1fr; } }
+
+  /* ============================================================
+     PIPELINE FUNNEL
+     ============================================================ */
+  .panel {
+    background: var(--surface-1);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 22px 24px;
+    display: flex; flex-direction: column; gap: 16px;
+    animation: soft-pop 400ms var(--ease-spring) both;
+  }
+  .panel-head { display: flex; align-items: center; gap: 10px; }
+  .panel-head h3 {
+    font-family: var(--font-display); font-size: 14px; font-weight: 600;
+    color: var(--text-primary); letter-spacing: 0;
+  }
+  .panel-head .meta { margin-left: auto; font-size: 12px; color: var(--text-muted); display: inline-flex; align-items: center; gap: 6px; }
+
+  .funnel { display: flex; flex-direction: column; gap: 10px; }
+  .funnel-row {
+    display: grid;
+    grid-template-columns: 92px 1fr 64px;
+    gap: 12px;
+    align-items: center;
+  }
+  .funnel-row .stage {
+    font-size: 12px; color: var(--text-secondary); font-weight: 500;
+  }
+  .funnel-row .bar {
+    height: 28px;
+    background: var(--surface-2);
+    border-radius: 6px;
+    overflow: hidden;
+    position: relative;
+  }
+  .funnel-row .bar .fill {
+    height: 100%;
+    border-radius: 6px;
+    background: linear-gradient(90deg, var(--accent), hsl(var(--accent-h) var(--accent-s) calc(var(--accent-l) + 10%)));
+    transform-origin: left center;
+    transform: scaleX(0);
+    animation: funnel-grow 800ms var(--ease-spring) forwards;
+  }
+  @keyframes funnel-grow { to { transform: scaleX(1); } }
+  .funnel-row:nth-child(1) .fill { animation-delay: 100ms; width: 100%; }
+  .funnel-row:nth-child(2) .fill { animation-delay: 180ms; width: 64%; }
+  .funnel-row:nth-child(3) .fill { animation-delay: 260ms; width: 38%; }
+  .funnel-row:nth-child(4) .fill { animation-delay: 340ms; width: 22%; }
+  .funnel-row:nth-child(5) .fill { animation-delay: 420ms; width: 14%; }
+  .funnel-row .count {
+    font-family: var(--font-mono);
+    font-size: 13px; font-weight: 700; text-align: right;
+    color: var(--text-primary);
+  }
+  .funnel-row .pct {
+    font-family: var(--font-mono);
+    font-size: 10px; color: var(--text-muted);
+    position: absolute;
+    right: 8px; top: 50%; transform: translateY(-50%);
+    z-index: 2;
+    font-weight: 600;
+  }
+
+  /* ============================================================
+     TOP PERFORMERS
+     ============================================================ */
+  .perf-list { display: flex; flex-direction: column; gap: 12px; }
+  .perf-row {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    gap: 12px; align-items: center;
+  }
+  .perf-row .av { width: 32px; height: 32px; font-size: 11px; }
+  .perf-row .name { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+  .perf-row .name b { font-size: 13px; font-weight: 600; color: var(--text-primary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .perf-row .name span { font-size: 11px; color: var(--text-muted); }
+  .perf-row .count {
+    font-family: var(--font-mono);
+    font-size: 14px; font-weight: 700;
+    color: var(--text-primary);
+  }
+  .perf-bar {
+    grid-column: 2 / 4;
+    grid-row: 2;
+    height: 4px; border-radius: 2px;
+    background: var(--surface-2); overflow: hidden; margin-top: 4px;
+  }
+  .perf-bar .fill {
+    height: 100%; border-radius: 2px;
+    background: linear-gradient(90deg, var(--accent), hsl(var(--accent-h) var(--accent-s) calc(var(--accent-l) + 10%)));
+    transform-origin: left;
+    transform: scaleX(0);
+    animation: funnel-grow 700ms var(--ease-out) forwards;
+  }
+  .perf-row:nth-child(1) .perf-bar .fill { width: 100%; animation-delay: 200ms; }
+  .perf-row:nth-child(2) .perf-bar .fill { width: 78%; animation-delay: 280ms; }
+  .perf-row:nth-child(3) .perf-bar .fill { width: 62%; animation-delay: 360ms; }
+  .perf-row:nth-child(4) .perf-bar .fill { width: 48%; animation-delay: 440ms; }
+  .perf-row:nth-child(5) .perf-bar .fill { width: 32%; animation-delay: 520ms; }
+
+  /* ============================================================
+     VELOCITY CHART (area)
+     ============================================================ */
+  .velocity-chart {
+    flex: 1; min-height: 180px;
+  }
+  .velocity-chart svg { width: 100%; height: 100%; display: block; }
+  .velocity-chart .grid line { stroke: var(--border-subtle); stroke-dasharray: 2 4; }
+  .velocity-chart .area-fill {
+    fill: hsl(var(--accent-h) var(--accent-s) var(--accent-l) / 0.12);
+    stroke: none;
+  }
+  .velocity-chart .line {
+    fill: none;
+    stroke: var(--accent);
+    stroke-width: 2.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .velocity-chart .axis { font-size: 10px; fill: var(--text-subtle); font-family: var(--font-mono); }
+  .velocity-chart .dot { fill: var(--surface-1); stroke: var(--accent); stroke-width: 2; }
+
+  /* ============================================================
+     AI HERO INSIGHT (single richer card replacing two)
+     ============================================================ */
+  .ai-hero {
+    position: relative;
+    background: linear-gradient(135deg,
+      hsl(var(--accent-h) var(--accent-s) var(--accent-l) / 0.04),
+      hsl(var(--accent-h) var(--accent-s) calc(var(--accent-l) + 15%) / 0.03));
+    border: 1px solid hsl(var(--accent-h) var(--accent-s) var(--accent-l) / 0.18);
+    border-radius: var(--radius-xl);
+    padding: 24px 28px;
+    overflow: hidden;
+    display: grid;
+    grid-template-columns: 1fr 280px;
+    gap: 28px;
+    align-items: center;
+    animation: soft-pop 500ms var(--ease-spring) both;
+  }
+  .ai-hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(circle at 80% -20%,
+      hsl(var(--accent-h) var(--accent-s) var(--accent-l) / 0.12) 0%,
+      transparent 50%);
+    pointer-events: none;
+  }
+  .ai-hero-body { position: relative; z-index: 1; display: flex; flex-direction: column; gap: 12px; }
+  .ai-hero-head {
+    display: flex; align-items: center; gap: 8px;
+    font-size: 11px; font-weight: 700;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--accent);
+  }
+  .ai-hero h3 {
+    font-family: var(--font-display);
+    font-size: 18px; font-weight: var(--display-weight, 600);
+    letter-spacing: var(--display-tracking, -0.01em);
+    color: var(--text-primary);
+    line-height: 1.35;
+  }
+  .ai-hero p {
+    font-size: 13px; line-height: 1.55;
+    color: var(--text-secondary);
+    margin: 0;
+  }
+  .ai-hero-actions { display: flex; gap: 8px; margin-top: 8px; flex-wrap: wrap; }
+
+  .ai-hero-chart { position: relative; z-index: 1; }
+  .ai-hero-chart svg { width: 100%; display: block; }
+  .ai-hero-chart .label { font-size: 10px; fill: var(--text-muted); font-family: var(--font-mono); font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; }
+  .ai-hero-chart .value { font-size: 22px; fill: var(--text-primary); font-family: var(--font-mono); font-weight: 700; letter-spacing: -0.02em; }
+  .ai-hero-chart .ring-track { fill: none; stroke: var(--surface-3); stroke-width: 10; }
+  .ai-hero-chart .ring-fill {
+    fill: none;
+    stroke: var(--accent);
+    stroke-width: 10;
+    stroke-linecap: round;
+    transition: stroke-dashoffset 1200ms var(--ease-spring);
+  }
+
+  /* ============================================================
+     ACTIVITY FEED — compact
+     ============================================================ */
+  .act-list { display: flex; flex-direction: column; gap: 0; }
+  .act-item {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    gap: 12px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border-subtle);
+    align-items: center;
+    animation: fade-up 400ms var(--ease-out) both;
+  }
+  .act-item:last-child { border-bottom: none; }
+  .act-item .body { font-size: 13px; min-width: 0; }
+  .act-item .body b { font-weight: 600; }
+  .act-item .time { font-size: 11px; color: var(--text-subtle); font-family: var(--font-mono); white-space: nowrap; }
+  .act-item.new { animation: row-slide-in 500ms var(--ease-spring) both; }
+  @keyframes row-slide-in {
+    from { opacity: 0; transform: translateX(-12px); background: var(--accent-soft); }
+    50%  { background: var(--accent-soft); }
+    to { opacity: 1; transform: translateX(0); background: transparent; }
+  }
+
+  /* ============================================================
+     RESPONSIVE
+     ============================================================ */
+  @media (max-width: 900px) {
+    .command-center { grid-template-columns: 1fr; gap: 20px; padding: 22px; }
+    .ai-hero { grid-template-columns: 1fr; }
+    .ai-hero-chart { max-width: 200px; margin: 0 auto; }
+  }
+</style>
+</head>
+<body>
+<div class="shell">
+  <aside class="sidebar"></aside>
+  <div class="main">
+    <header class="topbar"></header>
+    <div class="page">
+
+      <!-- Greeting + actions -->
+      <div class="greet">
+        <div>
+          <h1 id="greeting"><span class="wave">👋</span> Good morning, Admin.</h1>
+          <p>Here's how your referral program is performing today.</p>
+        </div>
+        <div class="actions">
+          <button class="demo-toggle" id="demo-toggle" title="Simulate real-time activity for stakeholder demos">
+            <span class="dot"></span>
+            <span class="demo-label">Start live demo</span>
+          </button>
+          <button class="btn btn-ai" id="ai-briefing-btn">
+            <span class="ai-sparkle" style="width:14px;height:14px;display:inline-flex"><svg viewBox="0 0 24 24" fill="none"><path d="M12 2L13.09 8.26L18 6L14.74 10.91L21 12L14.74 13.09L18 18L13.09 15.74L12 22L10.91 15.74L6 18L9.26 13.09L3 12L9.26 10.91L6 6L10.91 8.26L12 2Z" fill="currentColor" opacity="0.9"/></svg></span>
+            AI Briefing
+          </button>
+          <button class="btn btn-primary">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            New referral
+          </button>
+        </div>
+      </div>
+
+      <!-- Live demo banner (shown only when demo mode is active) -->
+      <div class="demo-banner" id="demo-banner" aria-hidden="true">
+        <span class="live-pulse"></span>
+        <span><strong>Live demo</strong> · simulating real-time referrals, activity & metrics</span>
+        <button class="demo-banner-stop" id="demo-banner-stop">Stop</button>
+      </div>
+
+      <!-- COMMAND CENTER -->
+      <div class="command-center" id="command-center">
+        <div class="cc-left">
+          <span class="cc-label"><span class="live-dot"></span>Total referrals · this quarter</span>
+          <div class="cc-big-number" id="cc-number" data-target="2847">2,847</div>
+          <div class="cc-sub-row">
+            <div class="cc-sub">
+              <span class="k">This week</span>
+              <span class="v" id="sub-week">187</span>
+              <span class="delta delta-up">▲ 18%</span>
+            </div>
+            <div class="cc-sub">
+              <span class="k">This month</span>
+              <span class="v" id="sub-month">742</span>
+              <span class="delta delta-up">▲ 12.5%</span>
+            </div>
+            <div class="cc-sub">
+              <span class="k">vs target</span>
+              <span class="v">115%</span>
+              <span class="delta delta-up">▲ ahead</span>
+            </div>
+          </div>
+        </div>
+        <div class="cc-right">
+          <div class="cc-chart-label">
+            <span class="k">30-day trend</span>
+            <span class="delta delta-up">▲ 12.5%</span>
+          </div>
+          <div class="cc-chart">
+            <svg viewBox="0 0 320 140" preserveAspectRatio="none">
+              <defs>
+                <linearGradient id="cc-grad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="hsl(var(--accent-h) var(--accent-s) var(--accent-l))" stop-opacity="0.32"/>
+                  <stop offset="100%" stop-color="hsl(var(--accent-h) var(--accent-s) var(--accent-l))" stop-opacity="0"/>
+                </linearGradient>
+              </defs>
+              <polygon fill="url(#cc-grad)" points="0,110 20,98 40,102 60,88 80,92 100,75 120,80 140,62 160,68 180,50 200,55 220,40 240,45 260,30 280,35 300,22 320,18 320,140 0,140"/>
+              <polyline fill="none" stroke="hsl(var(--accent-h) var(--accent-s) var(--accent-l))" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" points="0,110 20,98 40,102 60,88 80,92 100,75 120,80 140,62 160,68 180,50 200,55 220,40 240,45 260,30 280,35 300,22 320,18"/>
+              <circle cx="320" cy="18" r="4" fill="hsl(var(--accent-h) var(--accent-s) var(--accent-l))" />
+              <circle cx="320" cy="18" r="8" fill="hsl(var(--accent-h) var(--accent-s) var(--accent-l))" opacity="0.2">
+                <animate attributeName="r" values="4;10;4" dur="2s" repeatCount="indefinite"/>
+                <animate attributeName="opacity" values="0.3;0;0.3" dur="2s" repeatCount="indefinite"/>
+              </circle>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- AI HERO INSIGHT -->
+      <div class="ai-hero">
+        <div class="ai-hero-body">
+          <span class="ai-hero-head">
+            <span class="ai-sparkle" style="width:14px;height:14px;display:inline-flex"><svg viewBox="0 0 24 24" fill="none"><path d="M12 2L13.09 8.26L18 6L14.74 10.91L21 12L14.74 13.09L18 18L13.09 15.74L12 22L10.91 15.74L6 18L9.26 13.09L3 12L9.26 10.91L6 6L10.91 8.26L12 2Z" fill="currentColor" opacity="0.9"/></svg></span>
+            AI Forecast · updated 2 min ago
+          </span>
+          <h3>You'll hit your Q3 hiring goal <strong>5 days early</strong> — but Engineering needs attention.</h3>
+          <p>Current velocity puts you at <strong>92 hires by Aug 12</strong>, beating the 85-hire target. Engineering roles are tracking <strong>20% above plan</strong>, but Design has slowed — only 3 referrals in 7 days vs the 8-referral baseline.</p>
+          <div class="ai-hero-actions">
+            <button class="btn btn-ai btn-sm">
+              <span class="ai-sparkle" style="width:12px;height:12px;display:inline-flex"><svg viewBox="0 0 24 24" fill="none"><path d="M12 2L13.09 8.26L18 6L14.74 10.91L21 12L14.74 13.09L18 18L13.09 15.74L12 22L10.91 15.74L6 18L9.26 13.09L3 12L9.26 10.91L6 6L10.91 8.26L12 2Z" fill="currentColor" opacity="0.9"/></svg></span>
+              Launch Design challenge
+            </button>
+            <button class="btn btn-ghost btn-sm">View full forecast</button>
+          </div>
+        </div>
+        <div class="ai-hero-chart">
+          <svg viewBox="0 0 200 200">
+            <circle class="ring-track" cx="100" cy="100" r="80"/>
+            <circle class="ring-fill" cx="100" cy="100" r="80"
+              stroke-dasharray="502.4"
+              stroke-dashoffset="75"
+              transform="rotate(-90 100 100)"/>
+            <text x="100" y="92" text-anchor="middle" class="label">on track</text>
+            <text x="100" y="120" text-anchor="middle" class="value">85%</text>
+            <text x="100" y="138" text-anchor="middle" class="label">to Q3 goal</text>
+          </svg>
+        </div>
+      </div>
+
+      <!-- THREE PANELS: Funnel · Velocity · Top performers -->
+      <div class="grid-3">
+        <!-- Pipeline Funnel -->
+        <div class="panel">
+          <div class="panel-head">
+            <h3>Pipeline funnel</h3>
+            <span class="meta">last 30 days</span>
+          </div>
+          <div class="funnel">
+            <div class="funnel-row">
+              <span class="stage">Leads</span>
+              <div class="bar"><div class="fill"></div><span class="pct" style="color:white;">100%</span></div>
+              <span class="count">2,847</span>
+            </div>
+            <div class="funnel-row">
+              <span class="stage">Screened</span>
+              <div class="bar"><div class="fill"></div><span class="pct">64%</span></div>
+              <span class="count">1,823</span>
+            </div>
+            <div class="funnel-row">
+              <span class="stage">Interviewed</span>
+              <div class="bar"><div class="fill"></div><span class="pct">38%</span></div>
+              <span class="count">1,081</span>
+            </div>
+            <div class="funnel-row">
+              <span class="stage">Offer</span>
+              <div class="bar"><div class="fill"></div><span class="pct">22%</span></div>
+              <span class="count">626</span>
+            </div>
+            <div class="funnel-row">
+              <span class="stage">Hired</span>
+              <div class="bar"><div class="fill"></div><span class="pct">14%</span></div>
+              <span class="count">398</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Velocity Chart -->
+        <div class="panel">
+          <div class="panel-head">
+            <h3>Hiring velocity</h3>
+            <span class="meta">
+              <span class="live-dot" style="width:6px;height:6px"></span>
+              live
+            </span>
+          </div>
+          <div class="velocity-chart">
+            <svg viewBox="0 0 280 180" preserveAspectRatio="none">
+              <defs>
+                <linearGradient id="vel-grad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="hsl(var(--accent-h) var(--accent-s) var(--accent-l))" stop-opacity="0.28"/>
+                  <stop offset="100%" stop-color="hsl(var(--accent-h) var(--accent-s) var(--accent-l))" stop-opacity="0"/>
+                </linearGradient>
+              </defs>
+              <g class="grid">
+                <line x1="0" y1="40" x2="280" y2="40"/>
+                <line x1="0" y1="80" x2="280" y2="80"/>
+                <line x1="0" y1="120" x2="280" y2="120"/>
+              </g>
+              <polygon class="area-fill" fill="url(#vel-grad)" points="0,140 28,128 56,118 84,108 112,95 140,82 168,88 196,70 224,58 252,48 280,38 280,180 0,180"/>
+              <polyline class="line" points="0,140 28,128 56,118 84,108 112,95 140,82 168,88 196,70 224,58 252,48 280,38"/>
+              <circle class="dot" cx="280" cy="38" r="4"/>
+              <text x="0" y="172" class="axis">Jul 1</text>
+              <text x="240" y="172" class="axis">Jul 30</text>
+            </svg>
+          </div>
+          <div style="display:flex;gap:20px;font-size:11px;color:var(--text-muted);">
+            <div><span style="font-family:var(--font-mono);font-weight:700;color:var(--text-primary);font-size:14px;">3.2</span>/day avg</div>
+            <div><span style="font-family:var(--font-mono);font-weight:700;color:var(--text-primary);font-size:14px;">18d</span> time-to-hire</div>
+          </div>
+        </div>
+
+        <!-- Top Performers -->
+        <div class="panel">
+          <div class="panel-head">
+            <h3>Top referrers</h3>
+            <span class="meta">this month</span>
+          </div>
+          <div class="perf-list">
+            <div class="perf-row">
+              <span class="av av-3">SC</span>
+              <div class="name"><b>Sarah Chen</b><span>Engineering</span></div>
+              <span class="count">23</span>
+              <div class="perf-bar"><div class="fill"></div></div>
+            </div>
+            <div class="perf-row">
+              <span class="av av-1">MR</span>
+              <div class="name"><b>Marco Rossi</b><span>Product</span></div>
+              <span class="count">18</span>
+              <div class="perf-bar"><div class="fill"></div></div>
+            </div>
+            <div class="perf-row">
+              <span class="av av-4">LK</span>
+              <div class="name"><b>Lisa Kumar</b><span>Design</span></div>
+              <span class="count">14</span>
+              <div class="perf-bar"><div class="fill"></div></div>
+            </div>
+            <div class="perf-row">
+              <span class="av av-2">AT</span>
+              <div class="name"><b>Alex Turner</b><span>Engineering</span></div>
+              <span class="count">11</span>
+              <div class="perf-bar"><div class="fill"></div></div>
+            </div>
+            <div class="perf-row">
+              <span class="av av-5">RN</span>
+              <div class="name"><b>Riya Nair</b><span>Marketing</span></div>
+              <span class="count">7</span>
+              <div class="perf-bar"><div class="fill"></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ACTIVITY -->
+      <div class="panel" id="activity-panel">
+        <div class="panel-head">
+          <h3>Recent activity</h3>
+          <span class="meta">
+            <span class="live-dot" style="width:6px;height:6px"></span> Live
+          </span>
+        </div>
+        <div class="act-list" id="act-list">
+          <div class="act-item">
+            <span class="av av-3">LK</span>
+            <div class="body"><b>Lisa Kumar</b> referred <b>James Chen</b> for Senior Frontend Engineer</div>
+            <span class="time">2m ago</span>
+          </div>
+          <div class="act-item">
+            <span class="av av-1">MR</span>
+            <div class="body"><b>Marco Rossi</b> completed Engineering Blitz <span class="pill pill-gold" style="font-size:10px;">+250 XP</span></div>
+            <span class="time">15m ago</span>
+          </div>
+          <div class="act-item">
+            <span class="av av-4">SP</span>
+            <div class="body"><b>Sarah Park</b> was hired via <b>Alex Turner</b> <span class="pill pill-success" style="font-size:10px;"><span class="dot dot-success"></span> Hired</span></div>
+            <span class="time">1h ago</span>
+          </div>
+          <div class="act-item">
+            <span class="av av-2">JD</span>
+            <div class="body"><b>Jake Davis</b> submitted 3 new referrals for Product Design roles</div>
+            <span class="time">2h ago</span>
+          </div>
+          <div class="act-item">
+            <span class="av av-5">RN</span>
+            <div class="body"><b>Riya Nair</b> redeemed <span class="pill pill-gold" style="font-size:10px;"><span class="coin" style="width:14px;height:14px;font-size:8px;">C</span> 500 credits</span></div>
+            <span class="time">3h ago</span>
+          </div>
+        </div>
+        <button class="btn btn-ai btn-sm" style="align-self:flex-start;margin-top:4px;">
+          <span class="ai-sparkle" style="width:12px;height:12px;display:inline-flex"><svg viewBox="0 0 24 24" fill="none"><path d="M12 2L13.09 8.26L18 6L14.74 10.91L21 12L14.74 13.09L18 18L13.09 15.74L12 22L10.91 15.74L6 18L9.26 13.09L3 12L9.26 10.91L6 6L10.91 8.26L12 2Z" fill="currentColor" opacity="0.9"/></svg></span>
+          Summarize today's activity
+        </button>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<script src="../shell.js"></script>
+<script src="../tour.js"></script>
+<script>
+  Shell.mount({ active: 'dashboard', crumb: 'Dashboard' });
+
+  // Greeting
+  const greetEl = document.getElementById('greeting');
+  if (greetEl) greetEl.innerHTML = '<span class="wave">👋</span> ' + Shell.greeting() + ', Admin.';
+
+  // Demo mode — live ticking numbers + rolling activity
+  const demoBtn = document.getElementById('demo-toggle');
+  const ccNumber = document.getElementById('cc-number');
+  const subWeek = document.getElementById('sub-week');
+  const subMonth = document.getElementById('sub-month');
+  const actList = document.getElementById('act-list');
+  let demoOn = false;
+  let demoTimer = null;
+  let activityTimer = null;
+
+  const NAMES = [
+    { n: 'Priya Mehta', av: 'av-4', initials: 'PM' },
+    { n: 'Tom Wright', av: 'av-1', initials: 'TW' },
+    { n: 'Yuki Tanaka', av: 'av-3', initials: 'YT' },
+    { n: 'Carlos Vega', av: 'av-2', initials: 'CV' },
+    { n: 'Emma Stone', av: 'av-5', initials: 'ES' },
+    { n: 'Noah Park', av: 'av-7', initials: 'NP' },
+  ];
+  const ROLES = ['Senior Backend Engineer', 'Product Designer', 'DevOps Lead', 'Growth Marketer', 'Data Scientist'];
+  const VERBS = [
+    (a, role) => `<b>${a.n}</b> referred a candidate for ${role}`,
+    (a) => `<b>${a.n}</b> earned <span class="pill pill-gold" style="font-size:10px;">+100 XP</span>`,
+    (a) => `<b>${a.n}</b> reached <strong>Top 10</strong> leaderboard`,
+  ];
+
+  function fmt(n) { return n.toLocaleString('en-US'); }
+
+  function flash(el) {
+    if (!el) return;
+    el.classList.add('flash-up');
+    setTimeout(() => el.classList.remove('flash-up'), 700);
+  }
+
+  function tick() {
+    const cur = parseInt(ccNumber.textContent.replace(/[^0-9]/g, ''), 10) || 0;
+    const next = cur + Math.floor(Math.random() * 3) + 1;
+    ccNumber.textContent = fmt(next);
+    flash(ccNumber);
+
+    if (subWeek) { const w = parseInt(subWeek.textContent, 10) + Math.floor(Math.random() * 2); subWeek.textContent = w; flash(subWeek); }
+    if (Math.random() > 0.7 && subMonth) { subMonth.textContent = parseInt(subMonth.textContent, 10) + 1; flash(subMonth); }
+  }
+
+  function rollActivity() {
+    if (!actList) return;
+    const a = NAMES[Math.floor(Math.random() * NAMES.length)];
+    const role = ROLES[Math.floor(Math.random() * ROLES.length)];
+    const verb = VERBS[Math.floor(Math.random() * VERBS.length)];
+    const row = document.createElement('div');
+    row.className = 'act-item new';
+    row.innerHTML = `
+      <span class="av ${a.av}">${a.initials}</span>
+      <div class="body">${verb(a, role)}</div>
+      <span class="time">just now</span>
+    `;
+    actList.insertBefore(row, actList.firstChild);
+    while (actList.children.length > 6) actList.removeChild(actList.lastChild);
+  }
+
+  const demoBanner = document.getElementById('demo-banner');
+  const demoLabel = demoBtn.querySelector('.demo-label');
+  const demoStop = document.getElementById('demo-banner-stop');
+
+  function setDemo(on) {
+    demoOn = on;
+    demoBtn.classList.toggle('active', demoOn);
+    if (demoBanner) demoBanner.classList.toggle('on', demoOn);
+    if (demoLabel) demoLabel.textContent = demoOn ? 'Live demo · ON' : 'Start live demo';
+    if (demoOn) {
+      demoTimer = setInterval(tick, 1800);
+      activityTimer = setInterval(rollActivity, 4200);
+      // Immediate feedback — first tick & activity in 600/1200ms so the user sees it work
+      setTimeout(tick, 600);
+      setTimeout(rollActivity, 1200);
+    } else {
+      clearInterval(demoTimer);
+      clearInterval(activityTimer);
+    }
+  }
+  demoBtn.addEventListener('click', () => setDemo(!demoOn));
+  if (demoStop) demoStop.addEventListener('click', () => setDemo(false));
+
+  // AI Briefing — open Copilot and stream a personalized briefing
+  const briefBtn = document.getElementById('ai-briefing-btn');
+  if (briefBtn) {
+    briefBtn.addEventListener('click', () => {
+      if (!window.Copilot) return;
+      Copilot.open();
+      const today = new Date().toLocaleDateString('en-US', { weekday: 'long', month: 'short', day: 'numeric' });
+      Copilot.aiReply(
+        `Good ${Shell.greeting().toLowerCase().includes('morning') ? 'morning' : (Shell.greeting().toLowerCase().includes('afternoon') ? 'afternoon' : 'evening')}, Admin. Here's your <strong>${today}</strong> briefing:<br><br>` +
+        `📈 Program is <strong>+12.5% vs last week</strong> — best Tuesday in 8 weeks.<br><br>` +
+        `⭐ <strong>Sarah Chen</strong> is your top referrer (+23 this week). I've drafted a thank-you note.<br><br>` +
+        `⚠️ <strong>3 Engineering candidates</strong> need feedback before Friday — rewards stall otherwise.<br><br>` +
+        `🎯 <strong>Engineering Blitz</strong> ends in 2 days at 80% participation. Extend it?`,
+        {
+          delay: 700,
+          actions: [
+            { label: 'Send thank-you', onClick: () => { Copilot.userMessage('Send the thank-you'); setTimeout(() => Copilot.aiReply('Done — sent to Sarah Chen with a 250 XP bonus. She\'ll see it in Slack.'), 600); } },
+            { label: 'Draft feedback request', onClick: () => { Copilot.userMessage('Draft feedback request'); setTimeout(() => Copilot.aiReply('Draft ready for <strong>3 hiring managers</strong>. Want to review before I send?'), 600); } },
+            { label: 'Extend challenge 3 days', onClick: () => { Copilot.userMessage('Extend Engineering Blitz by 3 days'); setTimeout(() => Copilot.aiReply('Extended. New deadline: <strong>Fri, Jun 26</strong>. Notified 47 participants.'), 600); } },
+          ],
+        }
+      );
+    });
+  }
+
+  // Auto-show tour every time the v2 dashboard opens (so the demo always
+  // showcases what's new). Users can dismiss with Esc / backdrop / Skip.
+  // Suppress only if ?notour=1 is present in the URL.
+  function waitForTour(cb, tries) {
+    tries = tries || 0;
+    if (window.CruitTour) return cb();
+    if (tries > 40) return;
+    setTimeout(() => waitForTour(cb, tries + 1), 100);
+  }
+  const noTour = new URLSearchParams(location.search).get('notour') === '1';
+  if (!noTour) {
+    waitForTour(() => setTimeout(() => window.CruitTour.start(), 700));
+  }
+</script>
+</body>
+</html>

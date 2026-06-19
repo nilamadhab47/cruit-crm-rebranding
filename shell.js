@@ -295,6 +295,16 @@
       const tb = document.querySelector('header.topbar');
       if (tb) tb.innerHTML = buildTopbar(opts);
 
+      /* scroll-based topbar crumb fade-in — hides duplicate of page H1 at top */
+      if (tb) {
+        const onScroll = () => {
+          const scrolled = (window.scrollY || document.documentElement.scrollTop || 0) > 56;
+          tb.classList.toggle('scrolled', scrolled);
+        };
+        window.addEventListener('scroll', onScroll, { passive: true });
+        onScroll();
+      }
+
       /* listen for gallery broadcasts */
       window.addEventListener('message', (e) => {
         if (e.data && e.data.type === 'theme') {

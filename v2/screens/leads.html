@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" data-accent="purple" data-font="option-a">
+<head>
+<meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Leads · Cruit CRM</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Geist:wght@400;500;600;700;800&family=Geist+Mono:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../tokens.css" />
+<style>
+  .view-toggle { display: flex; padding: 3px; background: var(--surface-1); border: 1px solid var(--border); border-radius: var(--radius-md); }
+  .view-toggle button { padding: 5px 12px; border-radius: var(--radius-sm); font-size: 12px; font-weight: 600; color: var(--text-muted); display:inline-flex;align-items:center;gap:6px; }
+  .view-toggle button.active { background: var(--accent-soft); color: var(--accent); }
+
+  .kanban {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(240px, 1fr));
+    gap: 14px;
+    overflow-x: auto;
+    padding-bottom: 12px;
+  }
+  .col {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    min-height: 100%;
+  }
+  .col-head { display: flex; align-items: center; gap: 8px; padding: 4px 4px 6px; }
+  .col-head .name { font-size: 13px; font-weight: 700; }
+  .col-head .ct { margin-left: auto; font-family: var(--font-mono); font-size: 11px; font-weight: 600; padding: 1px 7px; border-radius: var(--radius-full); background: var(--surface-1); color: var(--text-muted); }
+
+  .deal {
+    background: var(--surface-1);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    cursor: grab;
+    transition: transform var(--dur-base) var(--ease-out), box-shadow var(--dur-base), border-color var(--dur-base);
+    position: relative;
+  }
+  .deal:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); border-color: var(--border-accent); }
+  .deal.win { border-left: 3px solid #10b981; }
+  .deal-head { display: flex; align-items: center; gap: 8px; }
+  .deal-head .av { width: 26px; height: 26px; font-size: 10px; }
+  .deal-head .name { font-size: 13px; font-weight: 600; line-height: 1.2; flex: 1; min-width: 0; }
+  .deal-head .name span { display: block; color: var(--text-muted); font-size: 11px; font-weight: 400; margin-top: 2px; }
+  .deal-job { font-size: 11px; color: var(--text-muted); display: flex; align-items: center; gap: 4px; }
+  .deal-meta { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .deal-foot { display: flex; align-items: center; gap: 8px; font-size: 11px; color: var(--text-subtle); padding-top: 8px; border-top: 1px solid var(--border-subtle); }
+  .deal-foot .av-sm { width: 18px; height: 18px; font-size: 8px; }
+
+  .add-lead {
+    border: 1px dashed var(--border-strong);
+    background: transparent;
+    color: var(--text-muted);
+    border-radius: var(--radius-md);
+    padding: 10px;
+    font-size: 12px; font-weight: 500;
+    text-align: center;
+    cursor: pointer;
+    transition: all var(--dur-fast);
+  }
+  .add-lead:hover { border-color: var(--accent); color: var(--accent); background: var(--accent-softer); }
+</style>
+</head>
+<body>
+<div class="shell">
+  <aside class="sidebar"></aside>
+  <main class="main">
+    <header class="topbar"></header>
+    <div class="page">
+
+      <div class="page-header animate-in">
+        <h1 class="page-title">Leads</h1>
+        <span class="count-badge">19</span>
+        <span class="page-subtitle" style="margin-left:8px">Drag candidates between stages. Hover to reveal actions.</span>
+        <div class="actions">
+          <div class="view-toggle">
+            <button class="active"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="18" rx="1"/><rect x="14" y="3" width="7" height="18" rx="1"/></svg>Board</button>
+            <button><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>Table</button>
+          </div>
+          <button class="btn btn-primary"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add lead</button>
+        </div>
+      </div>
+
+      <div class="toolbar animate-in">
+        <div class="input-with-icon" style="width:320px">
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input class="input" placeholder="Search candidates, jobs, referrers" />
+        </div>
+        <button class="btn btn-secondary btn-sm">All teams</button>
+        <button class="btn btn-secondary btn-sm">All sources</button>
+        <button class="btn btn-secondary btn-sm">Last 30 days</button>
+      </div>
+
+      <div class="ai-suggestion animate-in" style="margin-bottom:16px;">
+        <span class="ai-sparkle" style="width:16px;height:16px;display:inline-flex;color:var(--accent)"><svg viewBox="0 0 24 24" fill="none"><path d="M12 2L13.09 8.26L18 6L14.74 10.91L21 12L14.74 13.09L18 18L13.09 15.74L12 22L10.91 15.74L6 18L9.26 13.09L3 12L9.26 10.91L6 6L10.91 8.26L12 2Z" fill="currentColor" opacity="0.9"/></svg></span>
+        <div><strong>AI insight:</strong> 3 leads in "Replied" haven't been moved in 5+ days. Auto-scheduling follow-ups could improve conversion by 40% based on similar pipelines.</div>
+        <span class="dismiss" title="Dismiss" onclick="this.closest('.ai-suggestion').style.display='none'">×</span>
+      </div>
+
+      <div class="kanban animate-in">
+
+        <div class="col">
+          <div class="col-head"><span class="dot dot-muted"></span><span class="name">New Lead</span><span class="ct">4</span></div>
+          <div class="deal"><div class="deal-head"><div class="av av-1">PD</div><div class="name">Prayag Doshi<span>San Francisco</span></div></div><div class="deal-job">💼 Senior Backend Engineer</div><div class="deal-meta"><span class="pill pill-accent">Engineering</span><span class="pill pill-gold"><span class="coin">C</span>500</span></div><div class="deal-foot"><div class="av av-3 av-sm">YS</div>Yuri · 2d ago</div></div>
+          <div class="deal"><div class="deal-head"><div class="av av-2">JT</div><div class="name">Johnny Test<span>Amsterdam</span></div></div><div class="deal-job">💼 Frontend Engineer</div><div class="deal-meta"><span class="pill pill-accent">Engineering</span><span class="pill pill-gold"><span class="coin">C</span>250</span></div><div class="deal-foot"><div class="av av-5 av-sm">ZB</div>Zenno · 4d ago</div></div>
+          <div class="deal"><div class="deal-head"><div class="av av-4">RA</div><div class="name">Rita Aguilar<span>Madrid</span></div></div><div class="deal-job">💼 Product Manager</div><div class="deal-meta"><span class="pill pill-accent">Product</span><span class="pill pill-gold"><span class="coin">C</span>400</span></div><div class="deal-foot"><div class="av av-2 av-sm">YS</div>Yuri · 5d ago</div></div>
+          <div class="add-lead">+ Add lead</div>
+        </div>
+
+        <div class="col">
+          <div class="col-head"><span class="dot dot-info"></span><span class="name">Reached out</span><span class="ct">3</span></div>
+          <div class="deal"><div class="deal-head"><div class="av av-5">DM</div><div class="name">Daan Mulder<span>Utrecht</span></div></div><div class="deal-job">💼 Senior Designer</div><div class="deal-meta"><span class="pill pill-accent">Design</span><span class="pill pill-gold"><span class="coin">C</span>300</span></div><div class="deal-foot"><div class="av av-1 av-sm">EC</div>Employee · 1d ago</div></div>
+          <div class="deal"><div class="deal-head"><div class="av av-7">XX</div><div class="name">X X<span>Berlin</span></div></div><div class="deal-job">💼 Open position</div><div class="deal-meta"><span class="pill pill-accent">General</span><span class="pill pill-gold"><span class="coin">C</span>200</span></div><div class="deal-foot"><div class="av av-3 av-sm">ZB</div>Zenno · 3d ago</div></div>
+          <div class="add-lead">+ Add lead</div>
+        </div>
+
+        <div class="col">
+          <div class="col-head"><span class="dot dot-warning"></span><span class="name">Replied</span><span class="ct">3</span></div>
+          <div class="deal"><div class="deal-head"><div class="av av-3">PE</div><div class="name">PElle<span>Den Haag</span></div></div><div class="deal-job">💼 Open position</div><div class="deal-meta"><span class="pill pill-accent">General</span><span class="pill pill-gold"><span class="coin">C</span>200</span></div><div class="deal-foot"><div class="av av-3 av-sm">ZB</div>Zenno · 8h ago</div></div>
+          <div class="deal"><div class="deal-head"><div class="av av-4">HS</div><div class="name">Hendrik Stap<span>Rotterdam</span></div></div><div class="deal-job">💼 Marketing Lead</div><div class="deal-meta"><span class="pill pill-accent">Marketing</span><span class="pill pill-gold"><span class="coin">C</span>350</span></div><div class="deal-foot"><div class="av av-6 av-sm">ZB</div>Zenno B · 1d ago</div></div>
+          <div class="add-lead">+ Add lead</div>
+        </div>
+
+        <div class="col">
+          <div class="col-head"><span class="dot dot-info"></span><span class="name">Application review</span><span class="ct">2</span></div>
+          <div class="deal"><div class="deal-head"><div class="av av-6">DD</div><div class="name">Desiree Douhe<span>Paris</span></div></div><div class="deal-job">💼 Recruiter</div><div class="deal-meta"><span class="pill pill-accent">People</span><span class="pill pill-gold"><span class="coin">C</span>500</span></div><div class="deal-foot"><div class="av av-2 av-sm">N/A</div>(offboarded)</div></div>
+          <div class="deal"><div class="deal-head"><div class="av av-2">MK</div><div class="name">Martin Kop<span>Eindhoven</span></div></div><div class="deal-job">💼 Recruiter</div><div class="deal-meta"><span class="pill pill-accent">People</span><span class="pill pill-gold"><span class="coin">C</span>500</span></div><div class="deal-foot"><div class="av av-6 av-sm">ZB</div>Zenno B · 5d ago</div></div>
+          <div class="add-lead">+ Add lead</div>
+        </div>
+
+        <div class="col">
+          <div class="col-head"><span class="dot dot-accent"></span><span class="name">Recruiter screen</span><span class="ct">2</span></div>
+          <div class="deal"><div class="deal-head"><div class="av av-1">MH</div><div class="name">Mike Hoppe<span>Hamburg</span></div></div><div class="deal-job">💼 Sales Engineer</div><div class="deal-meta"><span class="pill pill-accent">Sales</span><span class="pill pill-gold"><span class="coin">C</span>600</span></div><div class="deal-foot"><div class="av av-2 av-sm">YS</div>Yuri · 2d ago</div></div>
+          <div class="deal"><div class="deal-head"><div class="av av-7">IB</div><div class="name">Inteo Bro<span>Amsterdam</span></div></div><div class="deal-job">💼 Recruiter</div><div class="deal-meta"><span class="pill pill-accent">People</span><span class="pill pill-gold"><span class="coin">C</span>500</span></div><div class="deal-foot"><div class="av av-2 av-sm">YS</div>Yuri · 4d ago</div></div>
+          <div class="add-lead">+ Add lead</div>
+        </div>
+
+        <div class="col">
+          <div class="col-head"><span class="dot" style="background:var(--accent)"></span><span class="name">Interview</span><span class="ct">3</span></div>
+          <div class="deal win"><div class="deal-head"><div class="av av-3">TR</div><div class="name">Tom Rivera<span>Lisbon</span></div></div><div class="deal-job">💼 Senior Product Designer</div><div class="deal-meta"><span class="pill pill-accent">Design</span><span class="pill pill-gold"><span class="coin">C</span>1,000</span><span class="pill pill-warning">Final round</span></div><div class="deal-foot"><div class="av av-4 av-sm">MC</div>Maya · 1d ago</div></div>
+          <div class="deal win"><div class="deal-head"><div class="av av-5">SE</div><div class="name">Stella Eriksen<span>Copenhagen</span></div></div><div class="deal-job">💼 Engineering Manager</div><div class="deal-meta"><span class="pill pill-accent">Engineering</span><span class="pill pill-gold"><span class="coin">C</span>1,500</span></div><div class="deal-foot"><div class="av av-1 av-sm">EC</div>Employee · 3d ago</div></div>
+          <div class="add-lead">+ Add lead</div>
+        </div>
+
+        <div class="col">
+          <div class="col-head"><span class="dot dot-success"></span><span class="name">Hired</span><span class="ct">2</span></div>
+          <div class="deal win"><div class="deal-head"><div class="av av-2">AD</div><div class="name">Ahmed Demir<span>Istanbul</span></div></div><div class="deal-job">💼 DevOps Engineer</div><div class="deal-meta"><span class="pill pill-success">🎉 Hired</span><span class="pill pill-gold"><span class="coin">C</span>2,500</span></div><div class="deal-foot"><div class="av av-1 av-sm">EC</div>Employee · 12d ago</div></div>
+          <div class="deal win"><div class="deal-head"><div class="av av-4">LK</div><div class="name">Lin Kuro<span>Tokyo</span></div></div><div class="deal-job">💼 Data Scientist</div><div class="deal-meta"><span class="pill pill-success">🎉 Hired</span><span class="pill pill-gold"><span class="coin">C</span>2,000</span></div><div class="deal-foot"><div class="av av-5 av-sm">SD</div>Sophia · 18d ago</div></div>
+          <div class="add-lead">+ Add lead</div>
+        </div>
+
+      </div>
+
+    </div>
+  </main>
+</div>
+<script src="../shell.js"></script>
+<script>Shell.mount({ active: 'leads', crumb: 'Leads' });</script>
+</body>
+</html>

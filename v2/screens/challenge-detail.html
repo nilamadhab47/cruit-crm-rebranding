@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" data-accent="purple" data-font="option-a">
+<head>
+<meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Challenge · Cruit CRM</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Geist:wght@400;500;600;700;800&family=Geist+Mono:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../tokens.css" />
+<style>
+  .ch-hero {
+    position: relative;
+    background: linear-gradient(135deg, var(--accent), var(--accent-700));
+    border-radius: var(--radius-xl);
+    padding: 32px;
+    color: white;
+    overflow: hidden;
+  }
+  .ch-hero::after {
+    content: ''; position: absolute; right: -60px; top: -60px;
+    width: 280px; height: 280px;
+    background: radial-gradient(circle, rgba(255,255,255,0.15), transparent 70%);
+    pointer-events: none;
+  }
+  .ch-hero .eyebrow { display: inline-flex; align-items: center; gap: 6px; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; font-weight: 700; padding: 4px 10px; background: rgba(255,255,255,0.2); border-radius: var(--radius-full); }
+  .ch-hero h2 { font-family: var(--font-display); font-size: 36px; font-weight: 800; letter-spacing: -0.025em; margin: 14px 0 8px; max-width: 600px; }
+  .ch-hero p { color: rgba(255,255,255,0.85); font-size: 14px; line-height: 1.55; max-width: 540px; }
+  .ch-hero .meta-row { display: flex; gap: 24px; margin-top: 24px; flex-wrap: wrap; }
+  .ch-hero .meta-row .item .l { font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; opacity: 0.7; font-weight: 600; }
+  .ch-hero .meta-row .item .v { font-family: var(--font-mono); font-size: 22px; font-weight: 700; margin-top: 2px; }
+  .ch-hero .actions { display: flex; gap: 8px; margin-top: 24px; }
+  .ch-hero .btn-primary { background: white; color: var(--accent); }
+  .ch-hero .btn-secondary { background: rgba(255,255,255,0.15); color: white; border-color: rgba(255,255,255,0.3); }
+
+  .grid-cd { display: grid; grid-template-columns: 1.2fr 1fr; gap: 24px; }
+  @media (max-width: 1100px) { .grid-cd { grid-template-columns: 1fr; } }
+
+  .winners-podium {
+    display: grid; grid-template-columns: 1fr 1.15fr 1fr; gap: 14px; align-items: end;
+    padding: 24px; border-radius: var(--radius-xl);
+    background: linear-gradient(180deg, var(--gold-50), var(--surface-1));
+    border: 1px solid var(--gold-200);
+    position: relative;
+    overflow: hidden;
+  }
+  :root[data-theme='dark'] .winners-podium { background: linear-gradient(180deg, rgba(245,158,11,0.08), var(--surface-1)); border-color: rgba(245,158,11,0.18); }
+  .winners-podium::after { content: '🏆'; position: absolute; right: -10px; top: -10px; font-size: 100px; opacity: 0.08; }
+  .wcard {
+    background: var(--surface-1);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 16px;
+    text-align: center;
+  }
+  .wcard.gold   { border-color: var(--gold-300); padding: 22px 14px; transform: translateY(-12px); }
+  :root[data-theme='dark'] .wcard.gold { border-color: var(--gold-700); }
+  .wcard .av { width: 48px; height: 48px; font-size: 16px; margin: 0 auto 8px; border-width: 2px; }
+  .wcard.gold .av { width: 64px; height: 64px; font-size: 22px; }
+  .wcard .rk { font-family: var(--font-mono); font-size: 11px; font-weight: 700; color: var(--text-muted); }
+  .wcard.gold .rk { color: var(--gold-500); font-size: 14px; }
+  .wcard .name { font-family: var(--font-display); font-size: 14px; font-weight: 700; }
+  .wcard.gold .name { font-size: 16px; }
+  .wcard .score { font-family: var(--font-mono); font-size: 18px; font-weight: 700; color: var(--gold-700); margin-top: 6px; }
+  :root[data-theme='dark'] .wcard .score { color: var(--gold-300); }
+
+  .feed-item { display: flex; align-items: center; gap: 12px; padding: 12px; border-radius: var(--radius-md); transition: background var(--dur-fast); }
+  .feed-item:hover { background: var(--surface-2); }
+  .feed-item .text { flex: 1; font-size: 13px; line-height: 1.5; }
+  .feed-item .text b { font-weight: 600; }
+  .feed-item time { font-size: 11px; color: var(--text-subtle); font-family: var(--font-mono); }
+
+  .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .field label { display: block; font-size: 12px; font-weight: 500; margin-bottom: 6px; color: var(--text-secondary); }
+</style>
+</head>
+<body>
+<div class="shell">
+  <aside class="sidebar"></aside>
+  <main class="main">
+    <header class="topbar"></header>
+    <div class="page">
+
+      <div style="display:flex;align-items:center;gap:8px;font-size:13px;color:var(--text-muted)" class="animate-in">
+        <a href="challenges.html" style="color:var(--text-muted)">Challenges</a>
+        <span>›</span>
+        <b style="color:var(--text-primary)">Q3 referral blitz</b>
+      </div>
+
+      <div class="ch-hero animate-in">
+        <span class="eyebrow">⚡ Live · Engineering &amp; Product</span>
+        <h2>Q3 referral blitz</h2>
+        <p>Refer 2 candidates this quarter to win the top prize. Bonus credits for diversity referrals and engineering hires.</p>
+        <div class="meta-row">
+          <div class="item"><div class="l">Participants</div><div class="v">42 / 64</div></div>
+          <div class="item"><div class="l">Submissions</div><div class="v">17</div></div>
+          <div class="item"><div class="l">Hired</div><div class="v">3</div></div>
+          <div class="item"><div class="l">Prize pool</div><div class="v">🪙 1,500</div></div>
+          <div class="item"><div class="l">Ends in</div><div class="v" style="color:#fde68a">18h 24m</div></div>
+        </div>
+        <div class="actions">
+          <button class="btn btn-primary">Reveal winners</button>
+          <button class="btn btn-secondary">Edit challenge</button>
+          <button class="btn btn-secondary">Send reminder</button>
+        </div>
+      </div>
+
+      <div class="grid-cd">
+        <div style="display:flex;flex-direction:column;gap:24px">
+
+          <div class="card animate-in">
+            <div class="card-header">
+              <h3 class="section-title">Current standings</h3>
+              <span class="meta" style="margin-left:auto;font-size:12px;color:var(--text-muted)">Auto-updates · last 5 min</span>
+            </div>
+
+            <div class="winners-podium">
+              <div class="wcard">
+                <div class="rk">#2</div>
+                <div class="av av-2">EJ</div>
+                <div class="name">Ethan Bellingham</div>
+                <div style="font-size:11px;color:var(--text-muted);margin-top:2px">3 referrals · 1 hire</div>
+                <div class="score">2,540</div>
+              </div>
+              <div class="wcard gold">
+                <div class="rk">🏆 #1</div>
+                <div class="av av-1">EC</div>
+                <div class="name">Employee Cruit</div>
+                <div style="font-size:11px;color:var(--text-muted);margin-top:2px">5 referrals · 2 hires</div>
+                <div class="score">3,720</div>
+              </div>
+              <div class="wcard">
+                <div class="rk">#3</div>
+                <div class="av av-3">LM</div>
+                <div class="name">Lisa Meijer</div>
+                <div style="font-size:11px;color:var(--text-muted);margin-top:2px">4 referrals · 0 hires</div>
+                <div class="score">1,820</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card animate-in">
+            <div class="card-header">
+              <h3 class="section-title">Recent activity</h3>
+              <span class="pill pill-success" style="margin-left:auto"><span class="dot dot-success"></span>Live</span>
+            </div>
+            <div class="feed-item"><div class="av av-1">EC</div><div class="text"><b>Employee Cruit</b> got a candidate <b>hired</b> 🎉<br><span style="color:var(--text-muted);font-size:12px">Lin Kuro · Data Scientist · +2,000 credits</span></div><time>4m ago</time></div>
+            <div class="feed-item"><div class="av av-2">YS</div><div class="text"><b>Yuri Sturkenboom</b> referred <b>Tom Rivera</b> · Senior Designer</div><time>17m ago</time></div>
+            <div class="feed-item"><div class="av av-3">LM</div><div class="text"><b>Lisa Meijer</b> moved a candidate to <b>final round</b></div><time>1h ago</time></div>
+            <div class="feed-item"><div class="av av-5">SD</div><div class="text"><b>Sophia Davis</b> shared 2 jobs to LinkedIn</div><time>3h ago</time></div>
+            <div class="feed-item"><div class="av av-4">DG</div><div class="text"><b>Daniel Gonzalez</b> joined the challenge</div><time>5h ago</time></div>
+          </div>
+
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:24px">
+
+          <div class="card animate-in">
+            <div class="card-header"><h3 class="section-title">Edit challenge</h3></div>
+            <div class="form-grid">
+              <div class="field" style="grid-column:1/-1"><label>Title</label><input class="input" value="Q3 referral blitz" /></div>
+              <div class="field" style="grid-column:1/-1"><label>Description</label><textarea class="input" style="min-height:80px;padding:10px 12px;line-height:1.5">Refer 2 candidates this quarter to win the top prize.</textarea></div>
+              <div class="field"><label>Start date</label><input class="input" value="Jul 1, 2026" /></div>
+              <div class="field"><label>End date</label><input class="input" value="Jul 19, 2026" /></div>
+              <div class="field"><label>Goal type</label><select class="select"><option>Referrals</option><option>Hires</option><option>Shares</option></select></div>
+              <div class="field"><label>Goal count</label><input class="input" value="2" /></div>
+              <div class="field"><label>Prize (credits)</label><input class="input" value="1500" /></div>
+              <div class="field"><label>Prize (XP)</label><input class="input" value="500" /></div>
+            </div>
+            <div style="display:flex;gap:8px;margin-top:18px;justify-content:flex-end">
+              <button class="btn btn-ghost">Discard</button>
+              <button class="btn btn-primary">Save changes</button>
+            </div>
+          </div>
+
+          <div class="card animate-in">
+            <div class="card-header"><h3 class="section-title">Goal completion</h3></div>
+            <div style="display:flex;flex-direction:column;gap:14px">
+              <div>
+                <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:6px"><span style="color:var(--text-muted)">Total submissions</span><b style="font-family:var(--font-mono)">17 / 30</b></div>
+                <div style="height:8px;background:var(--surface-3);border-radius:var(--radius-full);overflow:hidden"><div style="width:57%;height:100%;background:linear-gradient(90deg,var(--accent),var(--accent-400));border-radius:var(--radius-full)"></div></div>
+              </div>
+              <div>
+                <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:6px"><span style="color:var(--text-muted)">Hired</span><b style="font-family:var(--font-mono);color:var(--success)">3 / 5</b></div>
+                <div style="height:8px;background:var(--surface-3);border-radius:var(--radius-full);overflow:hidden"><div style="width:60%;height:100%;background:linear-gradient(90deg,var(--success),#34d399);border-radius:var(--radius-full)"></div></div>
+              </div>
+              <div>
+                <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:6px"><span style="color:var(--text-muted)">Participation</span><b style="font-family:var(--font-mono)">66%</b></div>
+                <div style="height:8px;background:var(--surface-3);border-radius:var(--radius-full);overflow:hidden"><div style="width:66%;height:100%;background:linear-gradient(90deg,var(--gold-500),var(--gold-300));border-radius:var(--radius-full)"></div></div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+<script src="../shell.js"></script>
+<script>Shell.mount({ active: 'challenge-detail', crumb: 'Challenges › Q3 referral blitz' });</script>
+</body>
+</html>

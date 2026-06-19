@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" data-accent="purple" data-font="option-a">
+<head>
+<meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Referable Jobs · Cruit CRM</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Geist:wght@400;500;600;700;800&family=Geist+Mono:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../tokens.css" />
+<style>
+  .submenu-tabs { display:flex; gap: 4px; padding: 4px; background: var(--surface-1); border: 1px solid var(--border); border-radius: var(--radius-md); width: fit-content; }
+  .submenu-tabs button { padding: 6px 12px; border-radius: var(--radius-sm); font-size: 12px; font-weight: 600; color: var(--text-muted); }
+  .submenu-tabs button.active { background: var(--accent-soft); color: var(--accent); }
+  .reward-cell { display: flex; flex-direction: column; gap: 2px; }
+  .reward-cell .v { font-family: var(--font-mono); font-weight: 700; color: var(--gold-700); display:inline-flex;align-items:center;gap:4px; }
+  :root[data-theme='dark'] .reward-cell .v { color: var(--gold-300); }
+  .reward-cell .l { font-size: 10px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.06em; }
+</style>
+</head>
+<body>
+<div class="shell">
+  <aside class="sidebar"></aside>
+  <main class="main">
+    <header class="topbar"></header>
+    <div class="page">
+      <div class="page-header animate-in">
+        <h1 class="page-title">Referable jobs</h1>
+        <span class="count-badge">14</span>
+        <span class="page-subtitle" style="margin-left:8px">These jobs are visible to employees in the referral app.</span>
+        <div class="actions">
+          <button class="btn btn-secondary">Bulk edit rewards</button>
+          <button class="btn btn-primary">+ Add referable</button>
+        </div>
+      </div>
+
+      <div class="submenu-tabs animate-in">
+        <button>Jobs from ATS<span style="margin-left:4px;font-family:var(--font-mono);color:var(--text-muted)">(28)</span></button>
+        <button class="active">Referable Cruit listings<span style="margin-left:4px;font-family:var(--font-mono);color:inherit">(14)</span></button>
+        <button>Closed jobs<span style="margin-left:4px;font-family:var(--font-mono);color:var(--text-muted)">(43)</span></button>
+      </div>
+
+      <div class="table-wrap animate-in">
+        <table class="t">
+          <thead><tr><th>Job</th><th>Department</th><th>Location</th><th>Hire reward</th><th>Stage rewards</th><th>Status</th><th></th></tr></thead>
+          <tbody>
+            <tr>
+              <td><b>Frontend Engineer</b><div style="font-size:11px;color:var(--text-muted);font-family:var(--font-mono)">JR-2348 · Amsterdam</div></td>
+              <td><span class="pill pill-accent">Engineering</span></td>
+              <td>Remote · EU</td>
+              <td><div class="reward-cell"><span class="v"><span class="coin">C</span>2,500</span><span class="l">on hire</span></div></td>
+              <td><span class="pill pill-gold"><span class="coin">C</span>+50</span> <span class="pill pill-gold"><span class="coin">C</span>+250</span></td>
+              <td><span class="pill pill-success"><span class="dot dot-success"></span>Live</span></td>
+              <td style="text-align:right"><button class="btn btn-secondary btn-sm">Edit</button></td>
+            </tr>
+            <tr>
+              <td><b>Senior Product Designer</b><div style="font-size:11px;color:var(--text-muted);font-family:var(--font-mono)">JR-2210 · Lisbon</div></td>
+              <td><span class="pill pill-accent">Design</span></td>
+              <td>Lisbon</td>
+              <td><div class="reward-cell"><span class="v"><span class="coin">C</span>3,000</span><span class="l">on hire</span></div></td>
+              <td><span class="pill pill-gold"><span class="coin">C</span>+50</span> <span class="pill pill-gold"><span class="coin">C</span>+300</span></td>
+              <td><span class="pill pill-success"><span class="dot dot-success"></span>Live</span></td>
+              <td style="text-align:right"><button class="btn btn-secondary btn-sm">Edit</button></td>
+            </tr>
+            <tr>
+              <td><b>Engineering Manager</b><div style="font-size:11px;color:var(--text-muted);font-family:var(--font-mono)">JR-2188 · Copenhagen</div></td>
+              <td><span class="pill pill-accent">Engineering</span></td>
+              <td>Copenhagen</td>
+              <td><div class="reward-cell"><span class="v"><span class="coin">C</span>5,000</span><span class="l">on hire</span></div></td>
+              <td><span class="pill pill-gold"><span class="coin">C</span>+100</span> <span class="pill pill-gold"><span class="coin">C</span>+500</span></td>
+              <td><span class="pill pill-success"><span class="dot dot-success"></span>Live</span></td>
+              <td style="text-align:right"><button class="btn btn-secondary btn-sm">Edit</button></td>
+            </tr>
+            <tr>
+              <td><b>Sales Engineer</b><div style="font-size:11px;color:var(--text-muted);font-family:var(--font-mono)">JR-2155 · Berlin</div></td>
+              <td><span class="pill pill-accent">Sales</span></td>
+              <td>Berlin</td>
+              <td><div class="reward-cell"><span class="v"><span class="coin">C</span>1,800</span><span class="l">on hire</span></div></td>
+              <td><span class="pill pill-gold"><span class="coin">C</span>+30</span> <span class="pill pill-gold"><span class="coin">C</span>+200</span></td>
+              <td><span class="pill pill-warning">⏸ Paused</span></td>
+              <td style="text-align:right"><button class="btn btn-secondary btn-sm">Edit</button></td>
+            </tr>
+            <tr>
+              <td><b>Recruiter</b><div style="font-size:11px;color:var(--text-muted);font-family:var(--font-mono)">JR-2087 · Amsterdam</div></td>
+              <td><span class="pill pill-accent">People</span></td>
+              <td>Amsterdam</td>
+              <td><div class="reward-cell"><span class="v"><span class="coin">C</span>1,500</span><span class="l">on hire</span></div></td>
+              <td><span class="pill pill-gold"><span class="coin">C</span>+25</span> <span class="pill pill-gold"><span class="coin">C</span>+150</span></td>
+              <td><span class="pill pill-success"><span class="dot dot-success"></span>Live</span></td>
+              <td style="text-align:right"><button class="btn btn-secondary btn-sm">Edit</button></td>
+            </tr>
+            <tr>
+              <td><b>DevOps Engineer</b><div style="font-size:11px;color:var(--text-muted);font-family:var(--font-mono)">JR-2079 · Remote</div></td>
+              <td><span class="pill pill-accent">Engineering</span></td>
+              <td>Remote · Worldwide</td>
+              <td><div class="reward-cell"><span class="v"><span class="coin">C</span>2,500</span><span class="l">on hire</span></div></td>
+              <td><span class="pill pill-gold"><span class="coin">C</span>+50</span> <span class="pill pill-gold"><span class="coin">C</span>+300</span></td>
+              <td><span class="pill pill-success"><span class="dot dot-success"></span>Live</span></td>
+              <td style="text-align:right"><button class="btn btn-secondary btn-sm">Edit</button></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+</div>
+<script src="../shell.js"></script>
+<script>Shell.mount({ active: 'jobs-referable', crumb: 'Jobs · Referable' });</script>
+</body>
+</html>

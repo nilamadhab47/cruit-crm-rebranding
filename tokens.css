@@ -523,8 +523,14 @@ code,
   gap: 6px;
   font-size: 13px;
   color: var(--text-muted);
+  opacity: 0;
+  transform: translateY(-6px);
+  transition: opacity 200ms var(--ease-out), transform 200ms var(--ease-out);
+  pointer-events: none;
 }
 .topbar .crumb b { color: var(--text-primary); font-weight: 600; }
+.topbar.scrolled { box-shadow: 0 1px 0 var(--border); }
+.topbar.scrolled .crumb { opacity: 1; transform: translateY(0); pointer-events: auto; }
 .topbar-spacer { flex: 1; }
 
 .icon-btn {

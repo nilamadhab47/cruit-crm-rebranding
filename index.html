@@ -352,6 +352,24 @@
       </a>
       <span class="cta-hint">↳ uses your live theme &amp; font choice</span>
     </div>
+
+    <div style="margin-top:32px;padding:24px;background:linear-gradient(135deg, hsl(var(--accent-h) var(--accent-s) var(--accent-l) / 0.06), hsl(var(--accent-h) var(--accent-s) calc(var(--accent-l) + 15%) / 0.04));border:1px solid hsl(var(--accent-h) var(--accent-s) var(--accent-l) / 0.15);border-radius:16px;display:flex;align-items:center;gap:20px;flex-wrap:wrap;">
+      <div style="width:44px;height:44px;border-radius:12px;background:linear-gradient(135deg,var(--accent),var(--gold-500));display:grid;place-items:center;color:white;flex-shrink:0;">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M12 2L13.09 8.26L18 6L14.74 10.91L21 12L14.74 13.09L18 18L13.09 15.74L12 22L10.91 15.74L6 18L9.26 13.09L3 12L9.26 10.91L6 6L10.91 8.26L12 2Z" fill="currentColor" opacity="0.9"/></svg>
+      </div>
+      <div style="flex:1;min-width:200px;">
+        <div style="font-family:var(--font-display);font-size:16px;font-weight:var(--display-weight,700);letter-spacing:var(--display-tracking,-0.01em);font-style:var(--display-style,normal);margin-bottom:4px;">Try v2 — AI-Enhanced</div>
+        <div style="font-size:13px;color:var(--text-muted);">Collapsible sidebar, AI command palette, contextual copilot, smart actions, and more whitespace.</div>
+      </div>
+      <a id="open-v2" href="v2/index.html" style="display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:10px;background:linear-gradient(135deg,var(--accent),var(--accent-700));color:var(--accent-foreground);font-weight:600;font-size:13px;text-decoration:none;box-shadow:0 4px 16px hsl(var(--accent-h) var(--accent-s) var(--accent-l) / 0.3);transition:transform 160ms,box-shadow 160ms;">
+        Open v2 gallery
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+      </a>
+      <a id="open-v2-dashboard" href="v2/screens/dashboard.html" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:6px;padding:10px 16px;border-radius:10px;background:var(--surface-1);border:1px solid var(--border);color:var(--text-primary);font-weight:600;font-size:13px;text-decoration:none;transition:border-color 160ms,transform 160ms;">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+        v2 Dashboard
+      </a>
+    </div>
   </section>
 
   <!-- COLORS -->
@@ -789,7 +807,7 @@
   function refreshLinks() {
     var s = readState();
     var q = '?theme=' + s.theme + '&accent=' + s.accent + '&font=' + s.font;
-    var sel = 'a.screen-card[href], #open-dashboard, #open-dashboard-tab';
+    var sel = 'a.screen-card[href], #open-dashboard, #open-dashboard-tab, #open-v2, #open-v2-dashboard';
     document.querySelectorAll(sel).forEach(function (a) {
       var raw = a.getAttribute('href');
       if (!raw) return;

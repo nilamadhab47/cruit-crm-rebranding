@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" data-accent="purple" data-font="option-a">
+<head>
+<meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Notifications · Cruit CRM</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Geist:wght@400;500;600;700;800&family=Geist+Mono:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../tokens.css" />
+<style>
+  .grid-not { display: grid; grid-template-columns: 1.4fr 1fr; gap: 24px; }
+  @media (max-width: 1100px) { .grid-not { grid-template-columns: 1fr; } }
+
+  .nlist { display: flex; flex-direction: column; gap: 4px; }
+  .ni {
+    display: flex; align-items: center; gap: 12px;
+    padding: 14px 16px;
+    background: var(--surface-1);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    transition: transform var(--dur-fast), border-color var(--dur-fast), box-shadow var(--dur-fast);
+  }
+  .ni:hover { transform: translateY(-1px); box-shadow: var(--shadow-sm); border-color: var(--border-accent); }
+  .ni .body { flex: 1; min-width: 0; }
+  .ni .body b { font-family: var(--font-display); font-size: 14px; font-weight: 700; }
+  .ni .body span { display: block; color: var(--text-muted); font-size: 12px; margin-top: 2px; }
+  .ni .channels { display: flex; gap: 4px; flex-wrap: wrap; }
+  .channel-pill { display: inline-flex; align-items: center; gap: 4px; font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: var(--radius-full); border: 1px solid; }
+  .ch-push { background: var(--accent-soft); color: var(--accent); border-color: hsl(var(--accent-h) var(--accent-s) var(--accent-l) / 0.2); }
+  .ch-email { background: var(--info-bg); color: var(--info); border-color: var(--info-border); }
+  .ni time { font-size: 11px; color: var(--text-subtle); font-family: var(--font-mono); }
+
+  .composer {
+    position: sticky; top: 80px;
+    background: var(--surface-1);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 22px;
+    display: flex; flex-direction: column; gap: 16px;
+  }
+  .composer h3 { font-family: var(--font-display); font-size: 16px; font-weight: 700; }
+  .composer .field { display: flex; flex-direction: column; gap: 6px; }
+  .composer .field label { font-size: 12px; font-weight: 500; color: var(--text-secondary); }
+  .composer .channels-input { display: flex; gap: 8px; }
+  .channels-input button { flex: 1; padding: 8px 12px; border: 1px solid var(--border); border-radius: var(--radius-md); font-size: 12px; font-weight: 600; color: var(--text-secondary); background: var(--surface-2); display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
+  .channels-input button.on { background: var(--accent-soft); color: var(--accent); border-color: var(--border-accent); }
+
+  .phone-preview {
+    margin: 0 auto;
+    width: 240px;
+    border: 8px solid #1f2937;
+    border-radius: 28px;
+    background: linear-gradient(180deg, #4338ca, #7c3aed);
+    overflow: hidden;
+  }
+  .phone-preview .top { padding: 12px 16px; color: white; font-size: 11px; font-family: var(--font-mono); display: flex; justify-content: space-between; }
+  .phone-preview .lock {
+    margin: 60px 12px 12px;
+    padding: 12px;
+    background: rgba(255,255,255,0.18);
+    backdrop-filter: blur(10px);
+    border-radius: var(--radius-lg);
+    color: white;
+  }
+  .phone-preview .lock .head { display: flex; align-items: center; gap: 8px; font-size: 11px; font-weight: 600; opacity: 0.9; }
+  .phone-preview .lock .head .ico { width: 14px; height: 14px; background: white; border-radius: 4px; display:grid;place-items:center;color:var(--accent);font-weight:700;font-size:10px; }
+  .phone-preview .lock h4 { font-family: var(--font-display); font-size: 13px; font-weight: 700; margin-top: 6px; }
+  .phone-preview .lock p { font-size: 11px; opacity: 0.85; margin-top: 4px; line-height: 1.4; }
+</style>
+</head>
+<body>
+<div class="shell">
+  <aside class="sidebar"></aside>
+  <main class="main">
+    <header class="topbar"></header>
+    <div class="page">
+
+      <div class="page-header animate-in">
+        <h1 class="page-title">Notifications</h1>
+        <span class="page-subtitle" style="margin-left:8px">Drive participation with broadcasts that feel personal.</span>
+        <div class="actions">
+          <button class="btn btn-secondary">Templates</button>
+          <button class="btn btn-primary"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>Send notification</button>
+        </div>
+      </div>
+
+      <div class="grid-not animate-in">
+        <div class="nlist">
+          <div class="ni">
+            <div class="av av-7">AC</div>
+            <div class="body"><b>More Posthog testing 🚀</b><span>Admin Cruit · cruit-admin@joincruit.com · 64 recipients</span></div>
+            <div class="channels"><span class="channel-pill ch-push">📱 Push</span><span class="channel-pill ch-email">✉️ Email</span></div>
+            <time>17d ago</time>
+          </div>
+          <div class="ni">
+            <div class="av av-7">AC</div>
+            <div class="body"><b>Testing posthog events 🎯</b><span>Admin Cruit · 64 recipients</span></div>
+            <div class="channels"><span class="channel-pill ch-push">📱 Push</span><span class="channel-pill ch-email">✉️ Email</span></div>
+            <time>17d ago</time>
+          </div>
+          <div class="ni">
+            <div class="av av-7">AC</div>
+            <div class="body"><b>Q3 referral blitz launching tomorrow 🏆</b><span>Admin Cruit · 64 recipients</span></div>
+            <div class="channels"><span class="channel-pill ch-push">📱 Push</span><span class="channel-pill ch-email">✉️ Email</span></div>
+            <time>3d ago</time>
+          </div>
+          <div class="ni">
+            <div class="av av-7">AC</div>
+            <div class="body"><b>Redirection to Actions</b><span>Admin Cruit · 12 recipients</span></div>
+            <div class="channels"><span class="channel-pill ch-push">📱 Push</span></div>
+            <time>1mo ago</time>
+          </div>
+          <div class="ni">
+            <div class="av av-7">AC</div>
+            <div class="body"><b>Live smoke test</b><span>Admin Cruit · 64 recipients</span></div>
+            <div class="channels"><span class="channel-pill ch-push">📱 Push</span><span class="channel-pill ch-email">✉️ Email</span></div>
+            <time>1mo ago</time>
+          </div>
+          <div class="ni">
+            <div class="av av-7">AC</div>
+            <div class="body"><b>Welcome to the Q2 leaderboard 👑</b><span>Admin Cruit · 64 recipients</span></div>
+            <div class="channels"><span class="channel-pill ch-push">📱 Push</span><span class="channel-pill ch-email">✉️ Email</span></div>
+            <time>2mo ago</time>
+          </div>
+        </div>
+
+        <div class="composer">
+          <h3>Compose notification</h3>
+
+          <div class="field"><label>Audience</label><select class="select"><option>All employees (64)</option><option>Engineering (24)</option><option>Sales (12)</option><option>Active referrers</option></select></div>
+          <div class="field"><label>Channels</label><div class="channels-input"><button class="on">📱 Push</button><button class="on">✉️ Email</button><button>💬 In-app</button></div></div>
+          <div class="field"><label>Title</label><input class="input" value="Q3 blitz starts now 🏆" /></div>
+          <div class="field"><label>Body</label><textarea class="input" style="min-height:80px;padding:10px 12px;line-height:1.5">Refer 2 candidates this quarter to win a €500 voucher. Top 3 also get a feature on the kudos wall.</textarea></div>
+          <div class="field"><label>Live preview</label></div>
+
+          <div class="phone-preview">
+            <div class="top"><span>9:41</span><span>•••</span></div>
+            <div class="lock">
+              <div class="head"><div class="ico">C</div>cruit · now</div>
+              <h4>Q3 blitz starts now 🏆</h4>
+              <p>Refer 2 candidates this quarter to win a €500 voucher. Top 3 also get a feature on the kudos wall.</p>
+            </div>
+          </div>
+
+          <div style="display:flex;gap:8px;justify-content:space-between;margin-top:4px">
+            <button class="btn btn-ghost">Schedule</button>
+            <button class="btn btn-primary" style="flex:1">Send to 64</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+<script src="../shell.js"></script>
+<script>Shell.mount({ active: 'notifications', crumb: 'Notifications' });</script>
+</body>
+</html>

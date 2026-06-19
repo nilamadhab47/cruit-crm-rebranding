@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" data-accent="purple" data-font="option-a">
+<head>
+<meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Settings · Cruit CRM</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Geist:wght@400;500;600;700;800&family=Geist+Mono:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../tokens.css" />
+<style>
+  .grid-set { display: grid; grid-template-columns: 220px 1fr; gap: 24px; align-items: flex-start; }
+  @media (max-width: 900px) { .grid-set { grid-template-columns: 1fr; } }
+
+  .set-nav { display: flex; flex-direction: column; gap: 2px; padding: 8px; background: var(--surface-1); border: 1px solid var(--border); border-radius: var(--radius-lg); position: sticky; top: 80px; }
+  .set-nav .item { display: flex; align-items: center; gap: 10px; padding: 9px 12px; border-radius: var(--radius-md); font-size: 13px; font-weight: 500; color: var(--text-secondary); cursor: pointer; }
+  .set-nav .item:hover { background: var(--surface-2); color: var(--text-primary); }
+  .set-nav .item.active { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+  .set-nav .item .ico { width: 14px; height: 14px; }
+
+  .set-content { display: flex; flex-direction: column; gap: 18px; }
+  .sub-tabs { display: flex; gap: 4px; padding: 4px; background: var(--surface-1); border: 1px solid var(--border); border-radius: var(--radius-md); width: fit-content; }
+  .sub-tabs button { padding: 6px 14px; border-radius: var(--radius-sm); font-size: 12px; font-weight: 600; color: var(--text-muted); }
+  .sub-tabs button.active { background: var(--accent-soft); color: var(--accent); }
+
+  .set-card { background: var(--surface-1); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 24px; }
+  .set-card h3 { font-family: var(--font-display); font-size: 18px; font-weight: 700; margin-bottom: 4px; }
+  .set-card p.desc { color: var(--text-muted); font-size: 13px; margin-bottom: 18px; }
+  .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .field { display: flex; flex-direction: column; gap: 6px; }
+  .field label { font-size: 12px; font-weight: 500; color: var(--text-secondary); }
+  .field .help { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
+
+  .avatar-input { display: flex; align-items: center; gap: 12px; }
+  .save-bar { display: flex; align-items: center; gap: 10px; padding: 14px 18px; background: var(--surface-2); border: 1px solid var(--border); border-radius: var(--radius-md); margin-top: 16px; }
+  .save-bar .info { color: var(--text-muted); font-size: 13px; }
+
+  .integrations { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 12px; }
+  .ic { padding: 14px; border: 1px solid var(--border); border-radius: var(--radius-md); display: flex; align-items: center; gap: 10px; transition: border-color var(--dur-fast); }
+  .ic:hover { border-color: var(--border-strong); }
+  .ic .lg { width: 32px; height: 32px; border-radius: var(--radius-sm); background: var(--surface-2); display: grid; place-items: center; font-family: var(--font-display); font-weight: 800; font-size: 13px; color: var(--text-secondary); }
+  .ic b { font-size: 13px; }
+  .ic .st { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
+</style>
+</head>
+<body>
+<div class="shell">
+  <aside class="sidebar"></aside>
+  <main class="main">
+    <header class="topbar"></header>
+    <div class="page">
+
+      <div class="page-header animate-in">
+        <h1 class="page-title">Settings</h1>
+        <span class="page-subtitle" style="margin-left:8px">Personal · company · branding · integrations</span>
+      </div>
+
+      <div class="grid-set animate-in">
+        <aside class="set-nav">
+          <a class="item active"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>Account</a>
+          <a class="item"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/></svg>Company</a>
+          <a class="item"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="13.5" cy="6.5" r="2.5"/><circle cx="19" cy="13" r="2.5"/><circle cx="6" cy="11" r="2.5"/><circle cx="10" cy="20" r="2.5"/></svg>Branding</a>
+          <a class="item"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/></svg>Referral program</a>
+          <a class="item"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>Apply page</a>
+          <a class="item"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>Integrations</a>
+          <a class="item"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>Members</a>
+          <a class="item"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>Recognition</a>
+          <a class="item"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 1 0 9-9"/></svg>Leads</a>
+        </aside>
+
+        <div class="set-content">
+          <div class="sub-tabs"><button class="active">General</button><button>Security</button><button>Preferences</button><button>Notifications</button></div>
+
+          <div class="set-card">
+            <h3>Personal account</h3>
+            <p class="desc">Update your profile — visible to colleagues across kudos and the leaderboard.</p>
+            <div class="form-grid">
+              <div class="field"><label>First name</label><input class="input" value="Admin" /></div>
+              <div class="field"><label>Last name</label><input class="input" value="Cruit" /></div>
+              <div class="field" style="grid-column:1/-1"><label>Email</label><input class="input" value="cruit-admin@joincruit.com" /><span class="help">Verified · cannot be changed without confirmation.</span></div>
+              <div class="field" style="grid-column:1/-1"><label>Profile image</label>
+                <div class="avatar-input">
+                  <div class="av av-7 av-xl">AC</div>
+                  <div style="flex:1">
+                    <button class="btn btn-secondary btn-sm">Upload new</button>
+                    <button class="btn btn-ghost btn-sm">Remove</button>
+                    <span class="help" style="display:block;margin-top:6px">PNG or JPG · max 4MB · 256×256 minimum.</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="set-card">
+            <h3>Branding</h3>
+            <p class="desc">Your accent color is broadcast across the entire CRM and the employee app — change it once, everywhere.</p>
+            <div class="form-grid">
+              <div class="field"><label>Brand color</label>
+                <div style="display:flex;gap:8px;align-items:center"><div style="width:40px;height:40px;border-radius:var(--radius-md);background:var(--accent);border:1px solid var(--border)"></div><input class="input" value="#7C3AED" style="flex:1" /></div>
+              </div>
+              <div class="field"><label>Logo</label>
+                <div style="display:flex;gap:8px;align-items:center"><div class="brand-mark" style="width:40px;height:40px">C</div><button class="btn btn-secondary btn-sm">Upload logo</button></div>
+              </div>
+              <div class="field" style="grid-column:1/-1"><label>Apply page tagline</label><input class="input" value="Endless engagement. One referral away." /></div>
+            </div>
+          </div>
+
+          <div class="set-card">
+            <h3>Integrations</h3>
+            <p class="desc">Cruit connects to your stack — keep candidate, employee and reward data in sync.</p>
+            <div class="integrations">
+              <div class="ic"><div class="lg" style="background:#fef3c7;color:#b45309">G</div><div><b>Greenhouse</b><div class="st"><span class="dot dot-success"></span> Connected</div></div></div>
+              <div class="ic"><div class="lg" style="background:#dbeafe;color:#1e40af">L</div><div><b>Lever</b><div class="st">Disconnected</div></div></div>
+              <div class="ic"><div class="lg" style="background:#fee2e2;color:#b91c1c">W</div><div><b>Workable</b><div class="st"><span class="dot dot-success"></span> Connected</div></div></div>
+              <div class="ic"><div class="lg" style="background:#dcfce7;color:#166534">S</div><div><b>Slack</b><div class="st"><span class="dot dot-success"></span> Connected</div></div></div>
+              <div class="ic"><div class="lg" style="background:#ede9fe;color:#6d28d9">N</div><div><b>Notion</b><div class="st">Disconnected</div></div></div>
+              <div class="ic"><div class="lg" style="background:#fce7f3;color:#be185d">T</div><div><b>Tremendous</b><div class="st"><span class="dot dot-success"></span> Connected</div></div></div>
+            </div>
+          </div>
+
+          <div class="save-bar">
+            <span class="info">Changes will roll out to all employees instantly.</span>
+            <div style="margin-left:auto;display:flex;gap:8px">
+              <button class="btn btn-ghost">Discard</button>
+              <button class="btn btn-primary">Save changes</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+<script src="../shell.js"></script>
+<script>Shell.mount({ active: 'settings', crumb: 'Settings · Account' });</script>
+</body>
+</html>

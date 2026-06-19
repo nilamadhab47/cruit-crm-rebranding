@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" data-accent="purple" data-font="option-a">
+<head>
+<meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Content · Cruit CRM</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Geist:wght@400;500;600;700;800&family=Geist+Mono:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../tokens.css" />
+<style>
+  .stats-strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+  .ssc { background: var(--surface-1); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 14px 16px; }
+  .ssc .l { font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-muted); font-weight: 600; }
+  .ssc .v { font-family: var(--font-mono); font-size: 22px; font-weight: 700; margin-top: 2px; letter-spacing: -0.01em; }
+  .c-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 20px; }
+  .cc {
+    background: var(--surface-1); border: 1px solid var(--border); border-radius: var(--radius-lg); overflow: hidden;
+    transition: transform var(--dur-base) var(--ease-out), box-shadow var(--dur-base), border-color var(--dur-base);
+    display: flex; flex-direction: column;
+  }
+  .cc:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); border-color: var(--border-accent); }
+  .cc .img { aspect-ratio: 16/9; background: linear-gradient(135deg, var(--accent-soft), var(--surface-3)); position: relative; display: grid; place-items: center; color: var(--accent); font-family: var(--font-display); font-weight: 700; font-size: 18px; }
+  .cc .type-badge { position: absolute; top: 10px; left: 10px; padding: 3px 8px; border-radius: var(--radius-sm); background: rgba(0,0,0,0.6); color: white; font-size: 10px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; display: inline-flex; align-items: center; gap: 4px; }
+  .cc .stats-overlay { position: absolute; bottom: 10px; left: 10px; right: 10px; display: flex; gap: 8px; }
+  .cc .stats-overlay .stat { background: rgba(0,0,0,0.55); backdrop-filter: blur(4px); color: white; padding: 3px 8px; border-radius: var(--radius-sm); font-size: 11px; font-family: var(--font-mono); font-weight: 600; display: inline-flex; align-items: center; gap: 4px; }
+  .cc .body { padding: 16px; flex: 1; display: flex; flex-direction: column; gap: 8px; }
+  .cc h3 { font-family: var(--font-display); font-size: 15px; font-weight: 700; line-height: 1.3; }
+  .cc p { font-size: 12px; color: var(--text-muted); line-height: 1.45; flex: 1; }
+  .cc .foot { display: flex; align-items: center; gap: 10px; padding-top: 10px; border-top: 1px solid var(--border-subtle); margin-top: 8px; font-size: 11px; color: var(--text-muted); font-family: var(--font-mono); }
+</style>
+</head>
+<body>
+<div class="shell">
+  <aside class="sidebar"></aside>
+  <main class="main">
+    <header class="topbar"></header>
+    <div class="page">
+
+      <div class="page-header animate-in">
+        <h1 class="page-title">Content</h1>
+        <span class="count-badge">42</span>
+        <span class="page-subtitle" style="margin-left:8px">Stories your team can share — branded with your colors.</span>
+        <div class="actions">
+          <button class="btn btn-secondary">Schedule</button>
+          <button class="btn btn-primary">+ Create content</button>
+        </div>
+      </div>
+
+      <div class="stats-strip animate-in">
+        <div class="ssc"><div class="l">Total content</div><div class="v">42</div></div>
+        <div class="ssc"><div class="l">Total shares</div><div class="v" style="color:var(--accent)">1,287</div></div>
+        <div class="ssc"><div class="l">Total impressions</div><div class="v">23,501</div></div>
+        <div class="ssc"><div class="l">Avg engagement</div><div class="v" style="color:var(--success)">5.4%</div></div>
+      </div>
+
+      <div class="c-grid animate-in">
+        <div class="cc">
+          <div class="img" style="background:linear-gradient(135deg,#7c3aed,#5b21b6);color:white"><span class="type-badge">▶ Video</span><span class="stats-overlay"><span class="stat">👁 421</span><span class="stat">↗ 38</span></span>Behind the scenes</div>
+          <div class="body"><h3>Behind the scenes — life at Cruit</h3><p>A day-in-the-life walkthrough with our engineering team in Amsterdam.</p><div class="foot"><div class="av av-1 av-sm">EC</div>Posted by Employee Cruit · <span style="margin-left:auto">Jun 12</span></div></div>
+        </div>
+        <div class="cc">
+          <div class="img" style="background:linear-gradient(135deg,#f59e0b,#b45309);color:white"><span class="type-badge">📰 Article</span><span class="stats-overlay"><span class="stat">👁 1,204</span><span class="stat">↗ 89</span></span>Hiring story</div>
+          <div class="body"><h3>How we hired our first 10 engineers</h3><p>The lessons we learned from referrals, ATS picks, and the wild card hires.</p><div class="foot"><div class="av av-2 av-sm">YS</div>Yuri Sturkenboom · <span style="margin-left:auto">Jun 8</span></div></div>
+        </div>
+        <div class="cc">
+          <div class="img" style="background:linear-gradient(135deg,#06b6d4,#0e7490);color:white"><span class="type-badge">▶ Video</span><span class="stats-overlay"><span class="stat">👁 312</span><span class="stat">↗ 27</span></span>Team Q&amp;A</div>
+          <div class="body"><h3>Q&amp;A with our CTO</h3><p>15 minutes with Steye on the platform roadmap and AI features for 2026.</p><div class="foot"><div class="av av-8 av-sm">SK</div>Steye Kaersenhout · <span style="margin-left:auto">May 30</span></div></div>
+        </div>
+        <div class="cc">
+          <div class="img" style="background:linear-gradient(135deg,#10b981,#047857);color:white"><span class="type-badge">📰 Article</span><span class="stats-overlay"><span class="stat">👁 567</span><span class="stat">↗ 42</span></span>Culture deep dive</div>
+          <div class="body"><h3>Why we ship every Friday</h3><p>Our engineering culture, our rituals, and the bugs we celebrate.</p><div class="foot"><div class="av av-3 av-sm">LM</div>Lisa Meijer · <span style="margin-left:auto">May 24</span></div></div>
+        </div>
+        <div class="cc">
+          <div class="img" style="background:linear-gradient(135deg,#ec4899,#be185d);color:white"><span class="type-badge">📷 Photo</span><span class="stats-overlay"><span class="stat">👁 198</span><span class="stat">↗ 14</span></span>Office tour</div>
+          <div class="body"><h3>Welcome to our Amsterdam HQ</h3><p>A photo tour of our newly opened office in the heart of Amsterdam.</p><div class="foot"><div class="av av-5 av-sm">SD</div>Sophia Davis · <span style="margin-left:auto">May 18</span></div></div>
+        </div>
+        <div class="cc">
+          <div class="img" style="background:linear-gradient(135deg,#1f2937,#374151);color:white"><span class="type-badge">📰 Article</span><span class="stats-overlay"><span class="stat">👁 88</span><span class="stat">↗ 6</span></span>Open roles</div>
+          <div class="body"><h3>We're hiring 5 engineers in Q3</h3><p>Senior, mid-level and graduate roles across frontend, backend, and DevOps.</p><div class="foot"><div class="av av-1 av-sm">EC</div>Employee Cruit · <span style="margin-left:auto">May 12</span></div></div>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+<script src="../shell.js"></script>
+<script>Shell.mount({ active: 'content', crumb: 'Content' });</script>
+</body>
+</html>

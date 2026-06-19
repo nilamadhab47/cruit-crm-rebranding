@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" data-accent="purple" data-font="option-a">
+<head>
+<meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Introductions · Cruit CRM</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Geist:wght@400;500;600;700;800&family=Geist+Mono:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../tokens.css" />
+<style>
+  .vouch { display: inline-flex; gap: 3px; align-items: center; }
+  .vouch .v { width: 6px; height: 6px; border-radius: 50%; background: var(--surface-3); }
+  .vouch .v.on { background: var(--accent); }
+  .vouch span.lbl { margin-left: 6px; font-size: 12px; color: var(--text-muted); font-weight: 500; }
+
+  .approve-btn { display: inline-flex; align-items: center; gap: 4px; height: 26px; padding: 0 10px; border-radius: var(--radius-sm); font-size: 11px; font-weight: 600; }
+  .approve-btn.ok { background: var(--accent); color: white; }
+  .approve-btn.no { background: transparent; color: var(--text-secondary); border: 1px solid var(--border); }
+  .approve-btn.ok:hover { background: var(--accent-hover); }
+  .approve-btn.no:hover { background: var(--error-bg); color: var(--error); border-color: var(--error-border); }
+
+  .row-actions-cell { width: 180px; text-align: right; white-space: nowrap; }
+
+  .filter-pill { display:inline-flex; align-items:center; gap:6px; height:36px; padding:0 12px; background:var(--surface-1); border:1px solid var(--border); border-radius:var(--radius-md); font-size:12px; font-weight:500; color:var(--text-secondary); cursor:pointer; }
+</style>
+</head>
+<body>
+<div class="shell">
+  <aside class="sidebar"></aside>
+  <main class="main">
+    <header class="topbar"></header>
+    <div class="page">
+
+      <div class="page-header animate-in">
+        <h1 class="page-title">Introductions</h1>
+        <span class="count-badge">24</span>
+        <span class="page-subtitle" style="margin-left:8px">Hover any row to approve or reject — no extra clicks.</span>
+        <div class="actions">
+          <button class="btn btn-secondary">Bulk approve</button>
+          <button class="btn btn-primary">+ Add introduction</button>
+        </div>
+      </div>
+
+      <div class="toolbar animate-in">
+        <div class="input-with-icon" style="width:280px"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><input class="input" placeholder="Search introductions" /></div>
+        <button class="filter-pill">Status</button>
+        <button class="filter-pill">Vouching</button>
+        <button class="filter-pill">Relation</button>
+        <span style="margin-left:auto;font-size:12px;color:var(--text-muted)">Sorted: Newest first</span>
+      </div>
+
+      <div class="table-wrap animate-in">
+        <table class="t">
+          <thead><tr><th>Candidate</th><th>Referrer</th><th>Job</th><th>Vouching</th><th>Relation</th><th>LinkedIn</th><th>Status</th><th>Created</th><th></th></tr></thead>
+          <tbody>
+            <tr>
+              <td><div class="cell-name"><div class="av av-3">PE</div><div class="label"><b>PElle</b><span>pelzak@gmail.com</span></div></div></td>
+              <td><div class="cell-name"><div class="av av-2 av-sm">ZB</div>Zenno Bruinsma</div></td>
+              <td>Open position</td>
+              <td><div class="vouch"><span class="v on"></span><span class="v"></span><span class="v"></span><span class="lbl">Normal</span></div></td>
+              <td><span class="pill">Personal</span></td>
+              <td><span class="pill">N/A</span></td>
+              <td><span class="pill pill-warning">⏳ Pending</span></td>
+              <td style="font-family:var(--font-mono);font-size:12px;color:var(--text-muted)">May 5</td>
+              <td class="row-actions-cell"><span class="row-action"><button class="approve-btn ok">✓ Approve</button> <button class="approve-btn no">Reject</button></span></td>
+            </tr>
+            <tr>
+              <td><div class="cell-name"><div class="av av-1">JT</div><div class="label"><b>Johnny Test</b></div></div></td>
+              <td><span class="dim-offboard">N/A (offboarded)</span></td>
+              <td>Recruiter</td>
+              <td><div class="vouch"><span class="v on"></span><span class="v"></span><span class="v"></span><span class="lbl">Normal</span></div></td>
+              <td><span class="pill">Personal</span></td>
+              <td><span class="pill">N/A</span></td>
+              <td><span class="pill pill-warning">⏳ Pending</span></td>
+              <td style="font-family:var(--font-mono);font-size:12px;color:var(--text-muted)">Apr 30</td>
+              <td class="row-actions-cell"><span class="row-action"><button class="approve-btn ok">✓ Approve</button> <button class="approve-btn no">Reject</button></span></td>
+            </tr>
+            <tr>
+              <td><div class="cell-name"><div class="av av-7">XX</div><div class="label"><b>X X</b></div></div></td>
+              <td><div class="cell-name"><div class="av av-2 av-sm">ZB</div>Zenno Bruinsma</div></td>
+              <td>N/A</td>
+              <td><div class="vouch"><span class="v on"></span><span class="v on"></span><span class="v on"></span><span class="lbl" style="color:var(--accent);font-weight:600">A lot</span></div></td>
+              <td><span class="pill">Personal</span></td>
+              <td><span class="pill">N/A</span></td>
+              <td><span class="pill pill-warning">⏳ Pending</span></td>
+              <td style="font-family:var(--font-mono);font-size:12px;color:var(--text-muted)">Apr 28</td>
+              <td class="row-actions-cell"><span class="row-action"><button class="approve-btn ok">✓ Approve</button> <button class="approve-btn no">Reject</button></span></td>
+            </tr>
+            <tr>
+              <td><div class="cell-name"><div class="av av-4">DD</div><div class="label"><b>Desiree Douhe</b></div></div></td>
+              <td><span class="dim-offboard">N/A (offboarded)</span></td>
+              <td>Recruiter</td>
+              <td><div class="vouch"><span class="v on"></span><span class="v"></span><span class="v"></span><span class="lbl">Normal</span></div></td>
+              <td><span class="pill">Personal</span></td>
+              <td><span class="pill">N/A</span></td>
+              <td><span class="pill pill-success">✓ Approved</span></td>
+              <td style="font-family:var(--font-mono);font-size:12px;color:var(--text-muted)">Apr 16</td>
+              <td class="row-actions-cell"><span class="row-action"><button class="approve-btn no">View</button></span></td>
+            </tr>
+            <tr>
+              <td><div class="cell-name"><div class="av av-5">LO</div><div class="label"><b>Lorem</b></div></div></td>
+              <td><span class="dim-offboard">N/A (offboarded)</span></td>
+              <td>Recruiter</td>
+              <td><div class="vouch"><span class="v on"></span><span class="v"></span><span class="v"></span><span class="lbl">Normal</span></div></td>
+              <td><span class="pill">Personal</span></td>
+              <td><span class="pill">N/A</span></td>
+              <td><span class="pill pill-warning">⏳ Pending</span></td>
+              <td style="font-family:var(--font-mono);font-size:12px;color:var(--text-muted)">Apr 16</td>
+              <td class="row-actions-cell"><span class="row-action"><button class="approve-btn ok">✓ Approve</button> <button class="approve-btn no">Reject</button></span></td>
+            </tr>
+            <tr>
+              <td><div class="cell-name"><div class="av av-6">ZB</div><div class="label"><b>Zenno Bruinsma</b></div></div></td>
+              <td><div class="cell-name"><div class="av av-2 av-sm">ZB</div>Zenno Bruinsma</div></td>
+              <td>Recruiter</td>
+              <td><div class="vouch"><span class="v on"></span><span class="v"></span><span class="v"></span><span class="lbl">Normal</span></div></td>
+              <td><span class="pill">Personal</span></td>
+              <td><span class="pill">N/A</span></td>
+              <td><span class="pill pill-warning">⏳ Pending</span></td>
+              <td style="font-family:var(--font-mono);font-size:12px;color:var(--text-muted)">Apr 8</td>
+              <td class="row-actions-cell"><span class="row-action"><button class="approve-btn ok">✓ Approve</button> <button class="approve-btn no">Reject</button></span></td>
+            </tr>
+            <tr>
+              <td><div class="cell-name"><div class="av av-1">IB</div><div class="label"><b>Inteo Bro</b></div></div></td>
+              <td><div class="cell-name"><div class="av av-1 av-sm">YS</div>Yuri Sturkenboom</div></td>
+              <td>Recruiter</td>
+              <td><div class="vouch"><span class="v on"></span><span class="v"></span><span class="v"></span><span class="lbl">Normal</span></div></td>
+              <td><span class="pill">Personal</span></td>
+              <td><a style="color:var(--accent);font-size:12px">linkedin.com/intebro</a></td>
+              <td><span class="pill pill-success">✓ Approved</span></td>
+              <td style="font-family:var(--font-mono);font-size:12px;color:var(--text-muted)">Mar 13</td>
+              <td class="row-actions-cell"><span class="row-action"><button class="approve-btn no">View</button></span></td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="pagination"><span>Showing 1–7 of 24</span><div class="pages"><button class="pg-btn">‹</button><button class="pg-btn active">1</button><button class="pg-btn">2</button><button class="pg-btn">›</button></div><span></span></div>
+      </div>
+    </div>
+  </main>
+</div>
+<script src="../shell.js"></script>
+<script>Shell.mount({ active: 'introductions', crumb: 'Introductions' });</script>
+</body>
+</html>
