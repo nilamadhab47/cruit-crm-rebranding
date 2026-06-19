@@ -75,21 +75,39 @@
        - Content (becomes resource inside outreach flow) */
   const NAV = [
     { group: 'Main', items: [
-      { id: 'dashboard', label: 'Dashboard', href: 'dashboard.html', icon: 'grid' },
-      { id: 'pipeline',  label: 'Pipeline',  href: 'referrals.html', icon: 'leads', count: '111', aliases: ['referrals','leads','introductions'] },
-      { id: 'talent',    label: 'Talent',    href: 'employees.html', icon: 'users',  count: '64',  aliases: ['employees'] },
-      { id: 'jobs',      label: 'Jobs',      href: 'jobs-ats.html',  icon: 'bag',                  aliases: ['jobs-ats','jobs-referable'] },
-      { id: 'analytics', label: 'Analytics', href: 'analytics.html', icon: 'chart' },
+      { id: 'dashboard',     label: 'Dashboard',     href: 'dashboard.html',     icon: 'grid' },
+      { id: 'referrals',     label: 'Referrals',     href: 'referrals.html',     icon: 'link',  count: '87' },
+      { id: 'leads',         label: 'Leads',         href: 'leads.html',         icon: 'leads' },
+      { id: 'introductions', label: 'Introductions', href: 'introductions.html', icon: 'intro', count: '24' },
+      { id: 'talent',        label: 'Talent',        href: 'employees.html',     icon: 'users', count: '64', aliases: ['employees'] },
+      { id: 'jobs',          label: 'Jobs',          href: 'jobs-ats.html',      icon: 'bag',                aliases: ['jobs-ats','jobs-referable'] },
+      { id: 'analytics',     label: 'Analytics',     href: 'analytics.html',     icon: 'chart' },
     ]},
     { group: 'Engage', items: [
-      { id: 'programs',    label: 'Programs',    href: 'challenges.html',  icon: 'trophy', aliases: ['challenges','challenge-detail','missions','recognition'] },
+      { id: 'programs',    label: 'Programs',    href: 'challenges.html',  icon: 'trophy', aliases: ['challenges','challenge-detail','missions'] },
+      { id: 'recognition', label: 'Recognition', href: 'recognition.html', icon: 'heart' },
       { id: 'leaderboard', label: 'Leaderboard', href: 'leaderboard.html', icon: 'star' },
+      { id: 'activity',    label: 'Activity',    href: 'activity.html',    icon: 'pulse' },
       { id: 'store',       label: 'Store',       href: 'store.html',       icon: 'cart' },
     ]},
     { group: 'System', items: [
-      { id: 'settings', label: 'Settings', href: 'settings.html', icon: 'cog' },
+      { id: 'notifications', label: 'Notifications', href: 'notifications.html', icon: 'bell' },
+      { id: 'settings',      label: 'Settings',      href: 'settings.html',      icon: 'cog' },
     ]},
   ];
+
+  /* Sub-navigation map: parent hub -> array of child tabs.
+     Only true merged hubs need sub-tabs (Jobs and Programs). */
+  const SUBNAV = {
+    jobs: [
+      { id: 'jobs-ats',       label: 'ATS jobs',       href: 'jobs-ats.html' },
+      { id: 'jobs-referable', label: 'Referable jobs', href: 'jobs-referable.html' },
+    ],
+    programs: [
+      { id: 'challenges', label: 'Challenges', href: 'challenges.html' },
+      { id: 'missions',   label: 'Missions',   href: 'missions.html'   },
+    ],
+  };
 
   const ACCENTS = ['purple', 'blue', 'coral', 'teal'];
   const FONTS = [
@@ -559,6 +577,21 @@
       const tb = document.querySelector('header.topbar');
       if (tb) tb.innerHTML = buildTopbar(opts);
 
+      // Inject sub-navigation for hub pages (Pipeline, Jobs, Programs).
+      // opts.subnav = { parent: 'pipeline'|'jobs'|'programs', active: 'referrals'|... }
+      if (opts.subnav) {
+        const subHtml = Shell.subnav(opts.subnav.parent, opts.subnav.active);
+        // Prefer to mount in an explicit slot if the page provides one;
+        // otherwise insert right after the first .page-header.
+        const slot = document.getElementById('subnav-slot');
+        if (slot) {
+          slot.outerHTML = subHtml;
+        } else {
+          const hdr = document.querySelector('.page .page-header');
+          if (hdr) hdr.insertAdjacentHTML('afterend', subHtml);
+        }
+      }
+
       // Sidebar collapse — default expanded, user can collapse via toggle. Preference persisted.
       const shellEl = document.querySelector('.shell');
       let collapsed = false;
@@ -635,6 +668,21 @@
     icon(name) { return ICONS[name] || ''; },
     greeting() { return getGreeting(); },
     aiSparkle() { return AI_SPARKLE; },
+    /* Render a sub-nav pill strip for a hub. Pass parent id ('pipeline'|'jobs'|'programs')
+       and the active child id, plus an optional mount selector. */
+    subnav(parent, activeId, mountSelector) {
+      const tabs = SUBNAV[parent];
+      if (!tabs) return '';
+      const html = `<nav class="subnav" aria-label="${parent} sub-navigation">${tabs.map(t => `
+        <a class="subnav-tab ${t.id === activeId ? 'active' : ''}" href="${t.href}">
+          ${t.label}${t.count ? `<span class="subnav-count">${t.count}</span>` : ''}
+        </a>`).join('')}</nav>`;
+      if (mountSelector) {
+        const host = document.querySelector(mountSelector);
+        if (host) host.insertAdjacentHTML('afterend', html);
+      }
+      return html;
+    },
   };
 
   window.Shell = Shell;
