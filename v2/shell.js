@@ -80,7 +80,7 @@
     sun:    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><path d="M12 1v2m0 18v2M4.22 4.22l1.42 1.42m12.72 12.72l1.42 1.42M1 12h2m18 0h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>',
     moon:   '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>',
     home:   '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>',
-    expand: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>',
+    expand: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>',
     close:  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>',
     send:   '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>',
     wand:   '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4V2"/><path d="M15 16v-2"/><path d="M8 9h2"/><path d="M20 9h2"/><path d="M17.8 11.8L19 13"/><path d="M15 9h0"/><path d="M17.8 6.2L19 5"/><path d="m3 21 9-9"/><path d="M12.2 6.2L11 5"/></svg>',
@@ -181,7 +181,6 @@
   /* ---------- sidebar ---------- */
   function buildSidebar(active) {
     let html = `
-      <button class="sidebar-toggle" aria-label="Collapse sidebar" title="Collapse sidebar">${ICONS.expand}</button>
       <div class="brand">
         <div class="brand-mark" aria-label="Cruit">${CRUIT_MARK}</div>
         <div class="brand-text"><b>cruit.</b><span>admin · CRM</span></div>
@@ -206,7 +205,7 @@
       html += `</div>`;
     });
     html += `
-      <a href="../index.html${window.location.search}" class="nav-item" style="margin-top:auto" data-tip="Back to gallery">
+      <a href="../index.html${window.location.search}" class="nav-item sidebar-footer" style="margin-top:auto" data-tip="Back to gallery">
         <span class="ico" aria-hidden="true">${ICONS.home}</span>
         <span class="label-text">Back to gallery</span>
       </a>
@@ -620,7 +619,18 @@
       let collapsed = false;
       try { collapsed = localStorage.getItem('cruit-sidebar-collapsed') === '1'; } catch {}
       if (shellEl && collapsed) shellEl.classList.add('sidebar-collapsed');
-      const toggle = document.querySelector('.sidebar-toggle');
+
+      // Inject toggle as a sibling of .sidebar (direct child of .shell) so it
+      // can't be clipped by sidebar overflow / sticky.
+      let toggle = document.querySelector('.sidebar-toggle');
+      if (!toggle && shellEl) {
+        toggle = document.createElement('button');
+        toggle.className = 'sidebar-toggle';
+        toggle.setAttribute('aria-label', collapsed ? 'Expand sidebar' : 'Collapse sidebar');
+        toggle.setAttribute('title', collapsed ? 'Expand sidebar' : 'Collapse sidebar');
+        toggle.innerHTML = ICONS.expand;
+        shellEl.appendChild(toggle);
+      }
       if (toggle && shellEl) {
         toggle.addEventListener('click', () => {
           const isNow = shellEl.classList.toggle('sidebar-collapsed');

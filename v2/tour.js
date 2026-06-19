@@ -342,14 +342,24 @@
     }
     requestAnimationFrame(() => { tooltip.style.visibility = ''; });
 
-    // Demo animation
+    // Demo animation. After the result appears, the tooltip grows taller —
+    // re-position so it doesn't run off the bottom of the viewport.
     const demoArea = document.getElementById('tour-demo-area');
     const demoResult = document.getElementById('tour-demo-result');
+    function reposition() {
+      const target2 = document.querySelector(step.selector);
+      if (target2) {
+        const r2 = target2.getBoundingClientRect();
+        positionTooltip({ top: r2.top, left: r2.left, width: r2.width, height: r2.height }, step.arrow);
+      }
+    }
     if (step.demo.type === 'typing') {
       typeText(demoArea, step.demo.text, () => {
         setTimeout(() => {
           demoResult.textContent = step.demo.result;
           demoResult.classList.add('show');
+          // Wait one frame for the result to layout, then re-anchor the tooltip
+          requestAnimationFrame(() => requestAnimationFrame(reposition));
         }, 350);
       });
     } else if (step.demo.type === 'action') {
@@ -361,6 +371,7 @@
       setTimeout(() => {
         demoResult.textContent = step.demo.result;
         demoResult.classList.add('show');
+        requestAnimationFrame(() => requestAnimationFrame(reposition));
       }, 1400);
     }
 
