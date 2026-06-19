@@ -66,9 +66,9 @@
         opacity: 0;
         transform: translateY(8px);
         transition: opacity 250ms, transform 250ms var(--ease-spring), top 400ms var(--ease-out), left 400ms var(--ease-out);
-        pointer-events: auto;
+        pointer-events: none; /* IMPORTANT: invisible-but-positioned tooltip must not swallow clicks */
       }
-      .tour-tooltip.show { opacity: 1; transform: translateY(0); }
+      .tour-tooltip.show { opacity: 1; transform: translateY(0); pointer-events: auto; }
       .tour-tooltip::before {
         content: '';
         position: absolute;
@@ -408,6 +408,11 @@
       tooltip.className = 'tour-tooltip';
       document.body.appendChild(tooltip);
     }
+    // Reset any defensive styles set by a previous end()
+    if (tooltip)   { tooltip.style.pointerEvents = ''; }
+    if (spotlight) { spotlight.style.pointerEvents = ''; spotlight.style.width = ''; spotlight.style.height = ''; }
+    if (backdrop)  { backdrop.style.pointerEvents = ''; }
+
     backdrop.classList.add('show');
     renderStep(0);
 
@@ -426,9 +431,24 @@
 
   function end(completed) {
     clearTimeout(typingTimer);
-    if (tooltip) tooltip.classList.remove('show');
-    if (spotlight) spotlight.classList.remove('show');
-    if (backdrop) backdrop.classList.remove('show');
+    if (tooltip) {
+      tooltip.classList.remove('show');
+      // Defensive: force non-interactive immediately so clicks pass through during fade-out.
+      tooltip.style.pointerEvents = 'none';
+    }
+    if (spotlight) {
+      spotlight.classList.remove('show');
+      spotlight.style.pointerEvents = 'none';
+    }
+    if (backdrop) {
+      backdrop.classList.remove('show');
+      backdrop.style.pointerEvents = 'none';
+    }
+    // After the fade transition, park elements off-screen so nothing they overlap is blocked.
+    setTimeout(() => {
+      if (tooltip)   { tooltip.style.top   = '-9999px'; tooltip.style.left   = '-9999px'; }
+      if (spotlight) { spotlight.style.top = '-9999px'; spotlight.style.left = '-9999px'; spotlight.style.width = '0'; spotlight.style.height = '0'; }
+    }, 320);
     window.removeEventListener('resize', onResize);
     try { localStorage.setItem('cruit-tour-seen', '1'); } catch {}
     if (completed) celebrate();
