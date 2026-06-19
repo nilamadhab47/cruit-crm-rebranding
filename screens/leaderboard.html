@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" data-accent="purple" data-font="option-a">
+<head>
+<meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Leaderboard · Cruit CRM</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Geist:wght@400;500;600;700;800&family=Geist+Mono:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../tokens.css" />
+<style>
+  .podium { display: grid; grid-template-columns: 1fr 1.15fr 1fr; gap: 18px; align-items: end; }
+  .pcard {
+    background: var(--surface-1);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-xl);
+    padding: 22px 18px 20px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    transition: transform var(--dur-base) var(--ease-out), box-shadow var(--dur-base);
+  }
+  .pcard:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); }
+  .pcard::before {
+    content: ''; position: absolute; inset: 0;
+    background: radial-gradient(400px 200px at 50% 0%, var(--tint), transparent 60%);
+    pointer-events: none;
+  }
+  .pcard.gold   { --tint: rgba(245, 158, 11, 0.16); border-color: var(--gold-300); }
+  .pcard.silver { --tint: rgba(148, 163, 184, 0.16); border-color: #cbd5e1; }
+  .pcard.bronze { --tint: rgba(217, 119, 6, 0.16); border-color: #f0c5a0; }
+  :root[data-theme='dark'] .pcard.gold { border-color: var(--gold-700); }
+  :root[data-theme='dark'] .pcard.silver { border-color: #475569; }
+  :root[data-theme='dark'] .pcard.bronze { border-color: #7c4f23; }
+
+  .pcard.gold   { padding-top: 28px; padding-bottom: 28px; }
+
+  .crown {
+    width: 38px; height: 38px;
+    border-radius: 50%;
+    display: grid; place-items: center;
+    margin: 0 auto 10px;
+    color: white;
+    font-family: var(--font-mono); font-weight: 800; font-size: 14px;
+    box-shadow: 0 4px 14px var(--tint);
+  }
+  .pcard.gold .crown   { background: linear-gradient(135deg, var(--gold-300), var(--gold-600)); }
+  .pcard.silver .crown { background: linear-gradient(135deg, #e2e8f0, #94a3b8); color: #1e293b; }
+  .pcard.bronze .crown { background: linear-gradient(135deg, #f0c5a0, var(--gold-700)); }
+  .pcard .av { width: 64px; height: 64px; font-size: 20px; margin: 0 auto 12px; border-width: 3px; }
+  .pcard .name { font-family: var(--font-display); font-size: 16px; font-weight: 700; }
+  .pcard .role { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
+  .pcard .score { font-family: var(--font-mono); font-size: 28px; font-weight: 700; color: var(--gold-700); margin-top: 14px; }
+  :root[data-theme='dark'] .pcard .score { color: var(--gold-300); }
+  .pcard .lbl { font-size: 10px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.08em; font-weight: 600; }
+  .pcard .stats { display: flex; justify-content: center; gap: 14px; margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--border-subtle); }
+  .pcard .stats .s { font-family: var(--font-mono); font-size: 13px; font-weight: 600; }
+  .pcard .stats .s span { display: block; font-size: 10px; font-weight: 500; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.06em; margin-top: 2px; }
+
+  .lb-spark { width: 80px; height: 24px; }
+
+  .delta-rank {
+    display: inline-flex; align-items: center; gap: 2px;
+    font-size: 11px; font-family: var(--font-mono); font-weight: 600;
+  }
+
+  .league-bar {
+    display: flex; align-items: center; gap: 12px;
+    padding: 14px 18px;
+    background: var(--surface-1); border: 1px solid var(--border); border-radius: var(--radius-lg);
+  }
+  .league-bar .progress { flex: 1; height: 8px; background: var(--surface-3); border-radius: var(--radius-full); overflow: hidden; }
+  .league-bar .progress .fill { height: 100%; width: 64%; background: linear-gradient(90deg, var(--accent), var(--accent-400)); border-radius: var(--radius-full); transition: width var(--dur-slow) var(--ease-spring); }
+</style>
+</head>
+<body>
+<div class="shell">
+  <aside class="sidebar"></aside>
+  <main class="main">
+    <header class="topbar"></header>
+    <div class="page">
+
+      <div class="page-header animate-in">
+        <h1 class="page-title">Leaderboard</h1>
+        <span class="pill pill-accent"><span class="dot dot-accent"></span>Q3 league</span>
+        <span class="page-subtitle" style="margin-left:8px">Resets in 12 days · top 10 promote · bottom 5 relegate</span>
+        <div class="actions">
+          <div class="view-toggle" style="display:flex;padding:3px;background:var(--surface-1);border:1px solid var(--border);border-radius:var(--radius-md)">
+            <button style="padding:5px 12px;border-radius:var(--radius-sm);font-size:12px;font-weight:600;background:var(--accent-soft);color:var(--accent)">All time</button>
+            <button style="padding:5px 12px;border-radius:var(--radius-sm);font-size:12px;font-weight:600;color:var(--text-muted)">This month</button>
+            <button style="padding:5px 12px;border-radius:var(--radius-sm);font-size:12px;font-weight:600;color:var(--text-muted)">This week</button>
+          </div>
+          <button class="btn btn-secondary">Export</button>
+        </div>
+      </div>
+
+      <div class="podium animate-in">
+        <div class="pcard silver">
+          <div class="crown">2</div>
+          <div class="av av-2">EJ</div>
+          <div class="name">Ethan Bellingham</div>
+          <div class="role">Sales · Amsterdam</div>
+          <div class="score">17,254</div>
+          <div class="lbl">XP</div>
+          <div class="stats">
+            <div class="s">12<span>shares</span></div>
+            <div class="s">3<span>refs</span></div>
+            <div class="s">1<span>hire</span></div>
+          </div>
+        </div>
+        <div class="pcard gold">
+          <div class="crown">👑</div>
+          <div class="av av-1">EC</div>
+          <div class="name">Employee Cruit</div>
+          <div class="role">Engineering · Remote</div>
+          <div class="score">20,367</div>
+          <div class="lbl">XP · #1</div>
+          <div class="stats">
+            <div class="s">14<span>shares</span></div>
+            <div class="s">5<span>refs</span></div>
+            <div class="s">2<span>hires</span></div>
+          </div>
+        </div>
+        <div class="pcard bronze">
+          <div class="crown">3</div>
+          <div class="av av-3">LM</div>
+          <div class="name">Lisa Meijer</div>
+          <div class="role">Product · Utrecht</div>
+          <div class="score">17,162</div>
+          <div class="lbl">XP</div>
+          <div class="stats">
+            <div class="s">9<span>shares</span></div>
+            <div class="s">4<span>refs</span></div>
+            <div class="s">0<span>hires</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="league-bar animate-in">
+        <div class="av av-7 av-lg">YO</div>
+        <div style="flex:0 0 auto"><div style="font-weight:600;font-size:14px">You · #7</div><div style="font-size:12px;color:var(--text-muted);margin-top:2px">15,920 XP · 358 to #6</div></div>
+        <div class="progress"><div class="fill"></div></div>
+        <div style="font-family:var(--font-mono);font-size:13px;font-weight:600">64% to next tier</div>
+        <span class="pill pill-success"><span class="dot dot-success"></span>Promotion zone</span>
+      </div>
+
+      <div class="toolbar animate-in">
+        <div class="input-with-icon" style="width:280px">
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input class="input" placeholder="Search leaderboard" />
+        </div>
+        <span style="margin-left:auto;font-size:12px;color:var(--text-muted)">Showing 64 employees</span>
+      </div>
+
+      <div class="table-wrap animate-in">
+        <table class="t">
+          <thead>
+            <tr>
+              <th style="width:60px">Rank</th>
+              <th>Name</th>
+              <th>Trend (7d)</th>
+              <th style="text-align:right">Shares</th>
+              <th style="text-align:right">Referrals</th>
+              <th style="text-align:right">Hired</th>
+              <th style="text-align:right">XP</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span style="font-family:var(--font-mono);font-weight:700;color:var(--gold-500)">#1</span></td>
+              <td><div class="cell-name"><div class="av av-1">EC</div><div class="label"><b>Employee Cruit</b><span>Engineering</span></div></div></td>
+              <td><svg class="lb-spark" viewBox="0 0 80 24"><polyline fill="none" stroke="hsl(var(--accent-h),var(--accent-s),var(--accent-l))" stroke-width="2" points="0,18 12,14 24,16 36,8 48,12 60,4 72,6 80,2"/></svg></td>
+              <td style="text-align:right;font-family:var(--font-mono)">14</td>
+              <td style="text-align:right;font-family:var(--font-mono)">5</td>
+              <td style="text-align:right;font-family:var(--font-mono)">2</td>
+              <td style="text-align:right;font-family:var(--font-mono);font-weight:700;color:var(--gold-700)">20,367</td>
+            </tr>
+            <tr>
+              <td><span style="font-family:var(--font-mono);font-weight:700;color:#94a3b8">#2</span></td>
+              <td><div class="cell-name"><div class="av av-2">EJ</div><div class="label"><b>Ethan Bellingham</b><span>Sales</span></div></div></td>
+              <td><svg class="lb-spark" viewBox="0 0 80 24"><polyline fill="none" stroke="hsl(var(--accent-h),var(--accent-s),var(--accent-l))" stroke-width="2" points="0,12 12,16 24,10 36,14 48,8 60,10 72,6 80,8"/></svg></td>
+              <td style="text-align:right;font-family:var(--font-mono)">12</td>
+              <td style="text-align:right;font-family:var(--font-mono)">3</td>
+              <td style="text-align:right;font-family:var(--font-mono)">1</td>
+              <td style="text-align:right;font-family:var(--font-mono);font-weight:700;color:var(--gold-700)">17,254</td>
+            </tr>
+            <tr>
+              <td><span style="font-family:var(--font-mono);font-weight:700;color:var(--gold-700)">#3</span></td>
+              <td><div class="cell-name"><div class="av av-3">LM</div><div class="label"><b>Lisa Meijer</b><span>Product</span></div></div></td>
+              <td><svg class="lb-spark" viewBox="0 0 80 24"><polyline fill="none" stroke="hsl(var(--accent-h),var(--accent-s),var(--accent-l))" stroke-width="2" points="0,8 12,12 24,6 36,10 48,4 60,8 72,2 80,6"/></svg></td>
+              <td style="text-align:right;font-family:var(--font-mono)">9</td>
+              <td style="text-align:right;font-family:var(--font-mono)">4</td>
+              <td style="text-align:right;font-family:var(--font-mono)">0</td>
+              <td style="text-align:right;font-family:var(--font-mono);font-weight:700;color:var(--gold-700)">17,162</td>
+            </tr>
+            <tr>
+              <td><span style="font-family:var(--font-mono);color:var(--text-muted)">#4</span></td>
+              <td><div class="cell-name"><div class="av av-5">SD</div><div class="label"><b>Sophia Davis</b><span>Engineering</span></div></div></td>
+              <td><svg class="lb-spark" viewBox="0 0 80 24"><polyline fill="none" stroke="hsl(var(--accent-h),var(--accent-s),var(--accent-l))" stroke-width="2" points="0,16 12,10 24,14 36,8 48,10 60,6 72,8 80,4"/></svg></td>
+              <td style="text-align:right;font-family:var(--font-mono)">8</td>
+              <td style="text-align:right;font-family:var(--font-mono)">3</td>
+              <td style="text-align:right;font-family:var(--font-mono)">0</td>
+              <td style="text-align:right;font-family:var(--font-mono);font-weight:600">16,578</td>
+            </tr>
+            <tr>
+              <td><span style="font-family:var(--font-mono);color:var(--text-muted)">#5</span></td>
+              <td><div class="cell-name"><div class="av av-4">DG</div><div class="label"><b>Daniel Gonzalez</b><span>Marketing</span></div></div></td>
+              <td><svg class="lb-spark" viewBox="0 0 80 24"><polyline fill="none" stroke="hsl(var(--accent-h),var(--accent-s),var(--accent-l))" stroke-width="2" points="0,14 12,12 24,10 36,12 48,6 60,10 72,4 80,8"/></svg></td>
+              <td style="text-align:right;font-family:var(--font-mono)">7</td>
+              <td style="text-align:right;font-family:var(--font-mono)">2</td>
+              <td style="text-align:right;font-family:var(--font-mono)">1</td>
+              <td style="text-align:right;font-family:var(--font-mono);font-weight:600">16,212</td>
+            </tr>
+            <tr>
+              <td><span style="font-family:var(--font-mono);color:var(--text-muted)">#6</span></td>
+              <td><div class="cell-name"><div class="av av-6">AA</div><div class="label"><b>Ava Anderson</b><span>Design</span></div></div></td>
+              <td><svg class="lb-spark" viewBox="0 0 80 24"><polyline fill="none" stroke="hsl(var(--accent-h),var(--accent-s),var(--accent-l))" stroke-width="2" points="0,18 12,16 24,12 36,16 48,10 60,12 72,8 80,10"/></svg></td>
+              <td style="text-align:right;font-family:var(--font-mono)">6</td>
+              <td style="text-align:right;font-family:var(--font-mono)">2</td>
+              <td style="text-align:right;font-family:var(--font-mono)">0</td>
+              <td style="text-align:right;font-family:var(--font-mono);font-weight:600">15,963</td>
+            </tr>
+            <tr class="is-you">
+              <td><span style="font-family:var(--font-mono);font-weight:700;color:var(--accent)">#7</span></td>
+              <td><div class="cell-name"><div class="av av-7">YO</div><div class="label"><b>You · Admin</b><span>Operations</span></div></div></td>
+              <td><svg class="lb-spark" viewBox="0 0 80 24"><polyline fill="none" stroke="hsl(var(--accent-h),var(--accent-s),var(--accent-l))" stroke-width="2.5" points="0,20 12,18 24,14 36,12 48,8 60,10 72,4 80,2"/></svg></td>
+              <td style="text-align:right;font-family:var(--font-mono)">5</td>
+              <td style="text-align:right;font-family:var(--font-mono)">3</td>
+              <td style="text-align:right;font-family:var(--font-mono)">0</td>
+              <td style="text-align:right;font-family:var(--font-mono);font-weight:700;color:var(--accent)">15,920</td>
+            </tr>
+            <tr>
+              <td><span style="font-family:var(--font-mono);color:var(--text-muted)">#8</span></td>
+              <td><div class="cell-name"><div class="av av-8">JB</div><div class="label"><b>Jeroen Bakker</b><span>Sales</span></div></div></td>
+              <td><svg class="lb-spark" viewBox="0 0 80 24"><polyline fill="none" stroke="hsl(var(--accent-h),var(--accent-s),var(--accent-l))" stroke-width="2" points="0,14 12,12 24,16 36,10 48,12 60,8 72,10 80,6"/></svg></td>
+              <td style="text-align:right;font-family:var(--font-mono)">5</td>
+              <td style="text-align:right;font-family:var(--font-mono)">1</td>
+              <td style="text-align:right;font-family:var(--font-mono)">0</td>
+              <td style="text-align:right;font-family:var(--font-mono);font-weight:600">15,833</td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="pagination"><span>Showing 1–8 of 64</span><div class="pages"><button class="pg-btn">‹</button><button class="pg-btn active">1</button><button class="pg-btn">2</button><button class="pg-btn">3</button><button class="pg-btn">4</button><button class="pg-btn">›</button></div><span></span></div>
+      </div>
+
+    </div>
+  </main>
+</div>
+<script src="../shell.js"></script>
+<script>Shell.mount({ active: 'leaderboard', crumb: 'Leaderboard' });</script>
+</body>
+</html>

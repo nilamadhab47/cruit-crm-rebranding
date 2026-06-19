@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" data-accent="purple" data-font="option-a">
+<head>
+<meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Employees · Cruit CRM</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Geist:wght@400;500;600;700;800&family=Geist+Mono:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../tokens.css" />
+<style>
+  .balance-cell { display: inline-flex; align-items: center; gap: 6px; }
+  .balance-cell .num { font-family: var(--font-mono); font-weight: 600; color: var(--gold-700); }
+  :root[data-theme='dark'] .balance-cell .num { color: var(--gold-300); }
+
+  .checkbox { width: 14px; height: 14px; border: 1.5px solid var(--border-strong); border-radius: 4px; background: var(--surface-1); cursor: pointer; }
+
+  .row-actions-cell { width: 110px; text-align: right; }
+  .resend-btn {
+    display: inline-flex; align-items: center; gap: 4px;
+    height: 24px; padding: 0 8px;
+    background: var(--surface-2); border: 1px solid var(--border);
+    border-radius: var(--radius-sm); font-size: 11px; font-weight: 600;
+    color: var(--text-secondary);
+    transition: all var(--dur-fast);
+  }
+  .resend-btn:hover { background: var(--accent-soft); color: var(--accent); border-color: var(--border-accent); }
+
+  .ovf {
+    width: 28px; height: 28px;
+    display: inline-grid; place-items: center;
+    border-radius: var(--radius-md); color: var(--text-muted);
+    transition: background var(--dur-fast);
+  }
+  .ovf:hover { background: var(--surface-3); color: var(--text-primary); }
+
+  .stats-strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+  .ssc { background: var(--surface-1); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 12px 16px; }
+  .ssc .l { font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-muted); font-weight: 600; }
+  .ssc .v { font-family: var(--font-mono); font-size: 22px; font-weight: 700; margin-top: 2px; letter-spacing: -0.01em; }
+  .ssc .v.gold { color: var(--gold-700); }
+  :root[data-theme='dark'] .ssc .v.gold { color: var(--gold-300); }
+
+  .filter-pill {
+    display: inline-flex; align-items: center; gap: 6px;
+    height: 36px; padding: 0 12px;
+    background: var(--surface-1); border: 1px solid var(--border);
+    border-radius: var(--radius-md); font-size: 12px; font-weight: 500;
+    color: var(--text-secondary); cursor: pointer;
+    transition: all var(--dur-fast);
+  }
+  .filter-pill:hover { border-color: var(--border-strong); color: var(--text-primary); }
+</style>
+</head>
+<body>
+<div class="shell">
+  <aside class="sidebar"></aside>
+  <main class="main">
+    <header class="topbar"></header>
+    <div class="page">
+
+      <div class="page-header animate-in">
+        <h1 class="page-title">Employees</h1>
+        <span class="count-badge">64</span>
+        <span class="page-subtitle" style="margin-left:8px">Manage your roster, balances and verification.</span>
+        <div class="actions">
+          <button class="btn btn-secondary"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>Generate report</button>
+          <button class="btn btn-primary"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Invite team</button>
+        </div>
+      </div>
+
+      <div class="stats-strip animate-in">
+        <div class="ssc"><div class="l">Total employees</div><div class="v">64</div></div>
+        <div class="ssc"><div class="l">Verified</div><div class="v" style="color:var(--success)">52</div></div>
+        <div class="ssc"><div class="l">Pending invite</div><div class="v" style="color:var(--warning)">12</div></div>
+        <div class="ssc"><div class="l">Total balance</div><div class="v gold">25,421</div></div>
+      </div>
+
+      <div class="toolbar animate-in">
+        <div class="input-with-icon">
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input class="input" placeholder="Search employees" />
+        </div>
+        <button class="filter-pill"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 3H2l8 9.46V19l4 2v-8.54L22 3z"/></svg>All employees</button>
+        <button class="filter-pill">Team</button>
+        <button class="filter-pill">Status</button>
+        <span style="margin-left:auto;font-size:12px;color:var(--text-muted)">Sorted by joined date</span>
+      </div>
+
+      <div class="table-wrap animate-in">
+        <table class="t">
+          <thead>
+            <tr>
+              <th style="width:36px"><span class="checkbox"></span></th>
+              <th>Full name</th>
+              <th>Email</th>
+              <th>Team</th>
+              <th>Current balance</th>
+              <th>Status</th>
+              <th>Joined</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="checkbox"></span></td>
+              <td><div class="cell-name"><div class="av av-1">TE</div><div class="label"><b>Test Employee</b></div></div></td>
+              <td>test-employee@example.com</td>
+              <td><span class="pill">Engineering</span></td>
+              <td><div class="balance-cell"><span class="coin">C</span><span class="num">40</span></div></td>
+              <td><span class="pill pill-warning"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12" y2="16"/></svg>Not verified</span></td>
+              <td style="font-family:var(--font-mono);font-size:12px;color:var(--text-muted)">25 days ago</td>
+              <td class="row-actions-cell"><span class="row-action"><button class="resend-btn">Resend invite</button></span><button class="ovf">⋯</button></td>
+            </tr>
+            <tr>
+              <td><span class="checkbox"></span></td>
+              <td><div class="cell-name"><div class="av av-2">SE</div><div class="label"><b>Sij Ewa</b></div></div></td>
+              <td>sijewa5157@marineso.com</td>
+              <td><span class="pill">Sales</span></td>
+              <td><div class="balance-cell"><span class="coin">C</span><span class="num">30</span></div></td>
+              <td><span class="pill pill-success"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>Verified</span></td>
+              <td style="font-family:var(--font-mono);font-size:12px;color:var(--text-muted)">2 mo</td>
+              <td class="row-actions-cell"><button class="ovf">⋯</button></td>
+            </tr>
+            <tr>
+              <td><span class="checkbox"></span></td>
+              <td><div class="cell-name"><div class="av av-3">VB</div><div class="label"><b>Vintain Bouman</b></div></div></td>
+              <td>vintain@joincruit.com</td>
+              <td><span class="pill">Product</span></td>
+              <td><div class="balance-cell"><span class="coin">C</span><span class="num">45</span></div></td>
+              <td><span class="pill pill-success"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>Verified</span></td>
+              <td style="font-family:var(--font-mono);font-size:12px;color:var(--text-muted)">3 mo</td>
+              <td class="row-actions-cell"><button class="ovf">⋯</button></td>
+            </tr>
+            <tr>
+              <td><span class="checkbox"></span></td>
+              <td><div class="cell-name"><div class="av av-4">NB</div><div class="label"><b>Nil Bilo</b></div></div></td>
+              <td>nil@joincruit.com</td>
+              <td><span class="pill">Engineering</span></td>
+              <td><div class="balance-cell"><span class="coin">C</span><span class="num">70</span></div></td>
+              <td><span class="pill pill-success"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>Verified</span></td>
+              <td style="font-family:var(--font-mono);font-size:12px;color:var(--text-muted)">3 mo</td>
+              <td class="row-actions-cell"><button class="ovf">⋯</button></td>
+            </tr>
+            <tr>
+              <td><span class="checkbox"></span></td>
+              <td><div class="cell-name"><div class="av av-5">MS</div><div class="label"><b>Mia Sanchez</b></div></div></td>
+              <td>mia.sanchez@joincruit.com</td>
+              <td><span class="pill">Marketing</span></td>
+              <td><div class="balance-cell"><span class="coin">C</span><span class="num">270</span></div></td>
+              <td><span class="pill pill-warning"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12" y2="16"/></svg>Not verified</span></td>
+              <td style="font-family:var(--font-mono);font-size:12px;color:var(--text-muted)">5 mo</td>
+              <td class="row-actions-cell"><span class="row-action"><button class="resend-btn">Resend invite</button></span><button class="ovf">⋯</button></td>
+            </tr>
+            <tr>
+              <td><span class="checkbox"></span></td>
+              <td><div class="cell-name"><div class="av av-6">SD</div><div class="label"><b>Sophia Davis</b></div></div></td>
+              <td>sophia.davis@joincruit.com</td>
+              <td><span class="pill">Engineering</span></td>
+              <td><div class="balance-cell"><span class="coin">C</span><span class="num">260</span></div></td>
+              <td><span class="pill pill-success"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>Verified</span></td>
+              <td style="font-family:var(--font-mono);font-size:12px;color:var(--text-muted)">5 mo</td>
+              <td class="row-actions-cell"><button class="ovf">⋯</button></td>
+            </tr>
+            <tr>
+              <td><span class="checkbox"></span></td>
+              <td><div class="cell-name"><div class="av av-7">HT</div><div class="label"><b>Harper Taylor</b></div></div></td>
+              <td>harper.taylor@joincruit.com</td>
+              <td><span class="pill">Design</span></td>
+              <td><div class="balance-cell"><span class="coin">C</span><span class="num">240</span></div></td>
+              <td><span class="pill pill-success"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>Verified</span></td>
+              <td style="font-family:var(--font-mono);font-size:12px;color:var(--text-muted)">5 mo</td>
+              <td class="row-actions-cell"><button class="ovf">⋯</button></td>
+            </tr>
+            <tr>
+              <td><span class="checkbox"></span></td>
+              <td><div class="cell-name"><div class="av av-8">SK</div><div class="label"><b>Steye Kaersenhout</b></div></div></td>
+              <td>steye@joincruit.com</td>
+              <td><span class="pill">Engineering</span></td>
+              <td><div class="balance-cell"><span class="coin">C</span><span class="num">240</span></div></td>
+              <td><span class="pill pill-success"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>Verified</span></td>
+              <td style="font-family:var(--font-mono);font-size:12px;color:var(--text-muted)">5 mo</td>
+              <td class="row-actions-cell"><button class="ovf">⋯</button></td>
+            </tr>
+            <tr>
+              <td><span class="checkbox"></span></td>
+              <td><div class="cell-name"><div class="av av-1">KB</div><div class="label"><b>Kevin Brouwer</b></div></div></td>
+              <td>kevin.brouwer@joincruit.com</td>
+              <td><span class="pill">Sales</span></td>
+              <td><div class="balance-cell"><span class="coin">C</span><span class="num">252</span></div></td>
+              <td><span class="pill pill-success"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>Verified</span></td>
+              <td style="font-family:var(--font-mono);font-size:12px;color:var(--text-muted)">5 mo</td>
+              <td class="row-actions-cell"><button class="ovf">⋯</button></td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="pagination">
+          <span>Showing 1–9 of 64</span>
+          <div class="pages">
+            <button class="pg-btn">‹</button>
+            <button class="pg-btn active">1</button>
+            <button class="pg-btn">2</button>
+            <button class="pg-btn">3</button>
+            <button class="pg-btn">4</button>
+            <button class="pg-btn">›</button>
+          </div>
+          <span>Rows per page <select class="select" style="height:28px;width:64px;display:inline-block;margin-left:6px"><option>20</option></select></span>
+        </div>
+      </div>
+
+    </div>
+  </main>
+</div>
+<script src="../shell.js"></script>
+<script>Shell.mount({ active: 'employees', crumb: 'Employees' });</script>
+</body>
+</html>

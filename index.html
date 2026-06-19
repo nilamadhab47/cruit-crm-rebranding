@@ -1,0 +1,827 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" data-accent="purple" data-font="option-a">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Cruit · Design System</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Geist:wght@400;500;600;700;800&family=Geist+Mono:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&family=Space+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="tokens.css" />
+<style>
+  body { background: var(--surface-canvas); min-height: 100vh; }
+
+  /* Sticky header */
+  .gh {
+    position: sticky; top: 0; z-index: 50;
+    background: var(--surface-glass);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--border);
+    padding: 14px 32px;
+    display: flex; align-items: center; gap: 16px; flex-wrap: wrap;
+  }
+  .gh-brand { display: flex; align-items: center; gap: 12px; }
+  .gh-brand .mark {
+    width: 36px; height: 36px; border-radius: 10px;
+    background: linear-gradient(135deg, var(--accent), var(--accent-700));
+    display: grid; place-items: center;
+    color: var(--accent-foreground);
+    font-family: var(--font-display);
+    font-weight: 800; font-size: 18px;
+    box-shadow: var(--shadow-brand);
+  }
+  .gh-brand b { font-family: var(--font-display); font-weight: 700; font-size: 16px; }
+  .gh-brand b span { font-weight: 400; color: var(--text-muted); }
+  .gh-spacer { flex: 1; }
+  .gh-group {
+    display: flex; align-items: center; gap: 4px;
+    padding: 4px;
+    background: var(--surface-1);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+  }
+  .gh-group .label {
+    font-size: 11px; color: var(--text-muted);
+    padding: 0 10px;
+    letter-spacing: 0.06em; text-transform: uppercase; font-weight: 600;
+  }
+  .swatch {
+    width: 24px; height: 24px; border-radius: 50%;
+    cursor: pointer; border: 2px solid transparent;
+    transition: transform 120ms, border-color 120ms;
+  }
+  .swatch:hover { transform: scale(1.1); }
+  .swatch.active { border-color: var(--text-primary); }
+  .swatch.purple { background: linear-gradient(135deg, hsl(262 83% 65%), hsl(262 83% 50%)); }
+  .swatch.blue   { background: linear-gradient(135deg, hsl(220 85% 65%), hsl(220 85% 50%)); }
+  .swatch.coral  { background: linear-gradient(135deg, hsl(12 85% 67%), hsl(12 85% 53%)); }
+  .swatch.teal   { background: linear-gradient(135deg, hsl(172 70% 50%), hsl(172 70% 36%)); }
+  .font-btn {
+    width: 28px; height: 28px; border-radius: 50%;
+    font-family: var(--font-display); font-weight: 700; font-size: 12px;
+    color: var(--text-secondary); cursor: pointer;
+    background: transparent; border: none;
+    transition: background 120ms, color 120ms;
+  }
+  .font-btn:hover { background: var(--surface-2); color: var(--text-primary); }
+  .font-btn.active { background: var(--accent); color: var(--accent-foreground); }
+  .theme-toggle { display: flex; padding: 3px; background: var(--surface-1); border: 1px solid var(--border); border-radius: 999px; }
+  .theme-toggle button {
+    height: 28px; padding: 0 12px;
+    border-radius: 999px;
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 12px; font-weight: 600; color: var(--text-muted);
+    transition: background 120ms, color 120ms;
+  }
+  .theme-toggle button.active { background: var(--accent-soft); color: var(--accent); }
+
+  /* Page layout */
+  .wrap { max-width: 1200px; margin: 0 auto; padding: 0 32px; }
+
+  /* Hero */
+  .hero { padding: 80px 0 40px; text-align: left; }
+  .hero .eyebrow {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; font-weight: 600;
+    color: var(--accent);
+    padding: 5px 11px;
+    background: var(--accent-soft);
+    border-radius: 999px;
+    margin-bottom: 18px;
+  }
+  .hero h1 {
+    font-family: var(--font-display);
+    font-size: clamp(40px, 6vw, 68px);
+    line-height: 1.04;
+    font-weight: var(--display-weight, 800);
+    letter-spacing: var(--display-tracking, -0.03em);
+    font-style: var(--display-style, normal);
+    margin: 0 0 20px;
+    max-width: 900px;
+  }
+  .hero h1 em { font-style: normal; background: linear-gradient(135deg, var(--accent), var(--gold-500)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  :root[data-font="option-e"] .hero h1 em { font-style: italic; }
+  .hero p { font-size: 17px; color: var(--text-secondary); line-height: 1.6; max-width: 720px; margin-bottom: 32px; }
+
+  .hero-cta { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+  .cta-primary {
+    display: inline-flex; align-items: center; gap: 18px;
+    padding: 18px 22px 18px 28px;
+    border-radius: 18px;
+    background: linear-gradient(135deg, var(--accent), var(--accent-700));
+    color: var(--accent-foreground);
+    text-decoration: none;
+    box-shadow:
+      0 1px 0 hsl(var(--accent-h) var(--accent-s) calc(var(--accent-l) + 12%) / 0.4) inset,
+      0 12px 32px hsl(var(--accent-h) var(--accent-s) var(--accent-l) / 0.35),
+      0 2px 6px rgba(0,0,0,0.18);
+    transition: transform 200ms var(--ease-out), box-shadow 200ms;
+    font-family: var(--font-display);
+    position: relative;
+    overflow: hidden;
+  }
+  .cta-primary::after {
+    content: "";
+    position: absolute; inset: 0;
+    background: linear-gradient(120deg, transparent 30%, rgba(255,255,255,0.18) 50%, transparent 70%);
+    transform: translateX(-100%);
+    transition: transform 700ms var(--ease-out);
+    pointer-events: none;
+  }
+  .cta-primary:hover { transform: translateY(-2px); box-shadow: 0 1px 0 hsl(var(--accent-h) var(--accent-s) calc(var(--accent-l) + 12%) / 0.5) inset, 0 18px 44px hsl(var(--accent-h) var(--accent-s) var(--accent-l) / 0.5), 0 4px 10px rgba(0,0,0,0.22); }
+  .cta-primary:hover::after { transform: translateX(100%); }
+  .cta-primary:active { transform: translateY(0); }
+  .cta-label { display: flex; flex-direction: column; line-height: 1.05; }
+  .cta-eyebrow {
+    font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase;
+    font-weight: 600; opacity: 0.78; font-family: var(--font-mono);
+  }
+  .cta-title {
+    font-size: 28px;
+    font-weight: var(--display-weight, 800);
+    letter-spacing: var(--display-tracking, -0.025em);
+    font-style: var(--display-style, normal);
+    margin-top: 4px;
+  }
+  .cta-arrow {
+    width: 48px; height: 48px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.16);
+    display: grid; place-items: center;
+    transition: transform 200ms var(--ease-out), background 200ms;
+  }
+  .cta-primary:hover .cta-arrow { background: rgba(255,255,255,0.26); transform: translateX(4px); }
+
+  .cta-secondary {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 14px 18px;
+    border-radius: 12px;
+    background: var(--surface-1);
+    border: 1px solid var(--border);
+    color: var(--text-primary);
+    text-decoration: none;
+    font-weight: 600; font-size: 13px;
+    transition: border-color 160ms, background 160ms, color 160ms, transform 160ms;
+  }
+  .cta-secondary:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-1px); }
+  .cta-hint { font-size: 12px; color: var(--text-muted); font-family: var(--font-mono); }
+  @media (max-width: 600px) {
+    .cta-title { font-size: 22px; }
+    .cta-arrow { width: 40px; height: 40px; }
+    .cta-hint { display: none; }
+  }
+
+  /* Section */
+  .section { padding: 56px 0; border-top: 1px solid var(--border); }
+  .section-eyebrow { font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); font-weight: 700; margin-bottom: 8px; }
+  .section h2 {
+    font-family: var(--font-display);
+    font-size: clamp(28px, 3.5vw, 40px);
+    font-weight: var(--display-weight, 700);
+    letter-spacing: var(--display-tracking, -0.025em);
+    font-style: var(--display-style, normal);
+    margin: 0 0 12px;
+  }
+  .section .lede { color: var(--text-secondary); font-size: 15px; line-height: 1.6; max-width: 640px; }
+
+  .label-block {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin: 32px 0 12px;
+    font-weight: 600;
+  }
+
+  /* Color palette */
+  .palette { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 12px; }
+  .swatch-card {
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    background: var(--surface-1);
+  }
+  .swatch-card .chip { height: 64px; }
+  .swatch-card .meta { padding: 10px 12px; font-family: var(--font-mono); font-size: 11px; }
+  .swatch-card .meta b { display: block; color: var(--text-primary); font-weight: 600; font-family: var(--font-body); font-size: 12px; margin-bottom: 2px; }
+  .swatch-card .meta span { color: var(--text-muted); }
+
+  /* Type scale */
+  .type-row {
+    display: grid; grid-template-columns: 80px 80px 1fr 100px;
+    gap: 24px; align-items: baseline;
+    padding: 18px 0;
+    border-bottom: 1px solid var(--border-subtle);
+  }
+  .type-row .key { font-family: var(--font-mono); font-size: 11px; color: var(--text-muted); }
+  .type-row .specs { font-family: var(--font-mono); font-size: 11px; color: var(--text-muted); }
+  .type-row .sample { color: var(--text-primary); }
+  .type-row .role { font-size: 11px; color: var(--text-subtle); text-align: right; }
+
+  /* Component grid */
+  .demo-card {
+    background: var(--surface-1);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 24px;
+  }
+  .demo-grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+  .demo-row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin: 12px 0; }
+
+  /* Screens index */
+  .screens-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; margin-top: 24px; }
+  .screen-card {
+    display: flex; align-items: center; gap: 12px;
+    padding: 14px;
+    background: var(--surface-1);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    text-decoration: none;
+    color: inherit;
+    transition: transform 200ms var(--ease-out), box-shadow 200ms, border-color 200ms;
+  }
+  .screen-card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+    border-color: var(--border-accent);
+  }
+  .screen-card .ic {
+    width: 40px; height: 40px;
+    border-radius: var(--radius-md);
+    background: var(--accent-soft);
+    color: var(--accent);
+    display: grid; place-items: center;
+    flex-shrink: 0;
+  }
+  .screen-card .body { flex: 1; min-width: 0; }
+  .screen-card h4 {
+    font-family: var(--font-display);
+    font-size: 14px;
+    font-weight: var(--display-weight, 700);
+    letter-spacing: var(--display-tracking, -0.01em);
+    font-style: var(--display-style, normal);
+    margin: 0 0 2px;
+  }
+  .screen-card p { font-size: 12px; color: var(--text-muted); line-height: 1.45; margin: 0; }
+  .screen-card .arrow { color: var(--accent); font-weight: 600; font-size: 14px; flex-shrink: 0; }
+
+  .screens-section-label {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    font-weight: 600;
+    margin-top: 32px;
+    margin-bottom: 4px;
+  }
+
+  /* Footer */
+  .gh-footer { padding: 48px 32px; text-align: center; color: var(--text-muted); font-size: 13px; border-top: 1px solid var(--border); margin-top: 48px; }
+  .gh-footer b { color: var(--text-primary); font-weight: 600; }
+
+  @media (max-width: 700px) {
+    .gh { padding: 12px 16px; gap: 8px; }
+    .gh-group .label { display: none; }
+    .wrap { padding: 0 16px; }
+    .type-row { grid-template-columns: 1fr; gap: 4px; }
+    .type-row .role, .type-row .specs { text-align: left; }
+  }
+</style>
+</head>
+<body>
+
+<header class="gh">
+  <div class="gh-brand">
+    <div class="mark">C</div>
+    <b>cruit. <span>· crm redesign</span></b>
+  </div>
+  <div class="gh-spacer"></div>
+
+  <div class="gh-group" title="Accent color">
+    <span class="label">Accent</span>
+    <button class="swatch purple active" data-accent="purple" aria-label="Purple"></button>
+    <button class="swatch blue" data-accent="blue" aria-label="Blue"></button>
+    <button class="swatch coral" data-accent="coral" aria-label="Coral"></button>
+    <button class="swatch teal" data-accent="teal" aria-label="Teal"></button>
+  </div>
+
+  <div class="gh-group" title="Font pairing">
+    <span class="label">Font</span>
+    <button class="font-btn active" data-font="option-a" title="Modern">A</button>
+    <button class="font-btn" data-font="option-b" title="Engineered">B</button>
+    <button class="font-btn" data-font="option-c" title="Soft">C</button>
+    <button class="font-btn" data-font="option-d" title="Futuristic">D</button>
+    <button class="font-btn" data-font="option-e" title="Editorial">E</button>
+  </div>
+
+  <div class="theme-toggle">
+    <button class="active" data-theme="light">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2m0 18v2M4.22 4.22l1.42 1.42m12.72 12.72l1.42 1.42M1 12h2m18 0h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+      Light
+    </button>
+    <button data-theme="dark">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      Dark
+    </button>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <span class="eyebrow">● Cruit CRM design system · v1.0</span>
+    <h1>The system behind the <em>redesigned</em> Cruit CRM.</h1>
+    <p>Every color, every type level, every button — defined once, themable live. Pick your accent, font vibe, and theme above, then dive straight in. Your choices follow you across every screen.</p>
+
+    <div class="hero-cta">
+      <a id="open-dashboard" class="cta-primary" href="screens/dashboard.html">
+        <span class="cta-label">
+          <span class="cta-eyebrow">Open</span>
+          <span class="cta-title">Dashboard</span>
+        </span>
+        <span class="cta-arrow" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </span>
+      </a>
+      <a id="open-dashboard-tab" class="cta-secondary" href="screens/dashboard.html" target="_blank" rel="noopener">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+        Open in new tab
+      </a>
+      <span class="cta-hint">↳ uses your live theme &amp; font choice</span>
+    </div>
+  </section>
+
+  <!-- COLORS -->
+  <section class="section">
+    <div class="section-eyebrow">01 · Foundations</div>
+    <h2>Color</h2>
+    <p class="lede">One accent (live-themable), one gold (rewards only), and a slate-violet neutral scale that ties everything to the brand subconsciously — the trick Linear and Vercel use.</p>
+
+    <div class="label-block">Accent · 4 brand options · live</div>
+    <div class="palette">
+      <div class="swatch-card"><div class="chip" style="background:hsl(262 83% 58%)"></div><div class="meta"><b>Purple</b><span>262, 83%, 58%</span></div></div>
+      <div class="swatch-card"><div class="chip" style="background:hsl(220 85% 58%)"></div><div class="meta"><b>Blue</b><span>220, 85%, 58%</span></div></div>
+      <div class="swatch-card"><div class="chip" style="background:hsl(12 85% 60%)"></div><div class="meta"><b>Coral</b><span>12, 85%, 60%</span></div></div>
+      <div class="swatch-card"><div class="chip" style="background:hsl(172 70% 42%)"></div><div class="meta"><b>Teal</b><span>172, 70%, 42%</span></div></div>
+    </div>
+
+    <div class="label-block">Recognition gold · for credits, XP, rewards only</div>
+    <div class="palette">
+      <div class="swatch-card"><div class="chip" style="background:#fffbeb"></div><div class="meta"><b>gold-50</b><span>#FFFBEB</span></div></div>
+      <div class="swatch-card"><div class="chip" style="background:#fef3c7"></div><div class="meta"><b>gold-100</b><span>#FEF3C7</span></div></div>
+      <div class="swatch-card"><div class="chip" style="background:#fcd34d"></div><div class="meta"><b>gold-300</b><span>#FCD34D</span></div></div>
+      <div class="swatch-card"><div class="chip" style="background:#f59e0b"></div><div class="meta"><b>gold-500</b><span>#F59E0B</span></div></div>
+      <div class="swatch-card"><div class="chip" style="background:#d97706"></div><div class="meta"><b>gold-600</b><span>#D97706</span></div></div>
+      <div class="swatch-card"><div class="chip" style="background:#b45309"></div><div class="meta"><b>gold-700</b><span>#B45309</span></div></div>
+    </div>
+
+    <div class="label-block">Slate-violet neutrals · faint purple cast (not pure gray)</div>
+    <div class="palette">
+      <div class="swatch-card"><div class="chip" style="background:#FFFFFF"></div><div class="meta"><b>0</b><span>#FFFFFF</span></div></div>
+      <div class="swatch-card"><div class="chip" style="background:#FAFAFC"></div><div class="meta"><b>50</b><span>#FAFAFC</span></div></div>
+      <div class="swatch-card"><div class="chip" style="background:#F3F3F7"></div><div class="meta"><b>100</b><span>#F3F3F7</span></div></div>
+      <div class="swatch-card"><div class="chip" style="background:#E7E7EF"></div><div class="meta"><b>200</b><span>#E7E7EF</span></div></div>
+      <div class="swatch-card"><div class="chip" style="background:#D2D2DE"></div><div class="meta"><b>300</b><span>#D2D2DE</span></div></div>
+      <div class="swatch-card"><div class="chip" style="background:#9B9BAC"></div><div class="meta"><b>400</b><span>#9B9BAC</span></div></div>
+      <div class="swatch-card"><div class="chip" style="background:#71717F"></div><div class="meta"><b>500</b><span>#71717F</span></div></div>
+      <div class="swatch-card"><div class="chip" style="background:#52525E"></div><div class="meta"><b>600</b><span>#52525E</span></div></div>
+      <div class="swatch-card"><div class="chip" style="background:#3F3F47"></div><div class="meta"><b>700</b><span>#3F3F47</span></div></div>
+      <div class="swatch-card"><div class="chip" style="background:#27272E"></div><div class="meta"><b>800</b><span>#27272E</span></div></div>
+      <div class="swatch-card"><div class="chip" style="background:#18181C"></div><div class="meta"><b>900</b><span>#18181C</span></div></div>
+      <div class="swatch-card"><div class="chip" style="background:#0E0E12"></div><div class="meta"><b>950</b><span>#0E0E12</span></div></div>
+    </div>
+
+    <div class="label-block">Semantic · always paired with an icon, never color alone</div>
+    <div class="palette">
+      <div class="swatch-card"><div class="chip" style="background:#10b981"></div><div class="meta"><b>Success</b><span>Verified, hired</span></div></div>
+      <div class="swatch-card"><div class="chip" style="background:#f59e0b"></div><div class="meta"><b>Warning</b><span>Pending, &lt;24h</span></div></div>
+      <div class="swatch-card"><div class="chip" style="background:#b91c1c"></div><div class="meta"><b>Error</b><span>Failed, declined</span></div></div>
+      <div class="swatch-card"><div class="chip" style="background:#6d28d9"></div><div class="meta"><b>Info</b><span>Neutral status</span></div></div>
+    </div>
+  </section>
+
+  <!-- TYPOGRAPHY -->
+  <section class="section">
+    <div class="section-eyebrow">02 · Foundations</div>
+    <h2>Typography</h2>
+    <p class="lede">A 4-step display scale, a 4-step body scale, and one mono for data. Switch font option above to feel each pairing — they're not subtle: option D is futuristic-engineered, option E is editorial-serif.</p>
+
+    <div class="label-block">Display · headings, hero, page titles</div>
+    <div class="type-row">
+      <span class="key">display-xl</span>
+      <span class="specs">68 / 72 / 800</span>
+      <span class="sample" style="font-family:var(--font-display);font-size:48px;line-height:1.05;font-weight:var(--display-weight,800);letter-spacing:var(--display-tracking,-0.03em);font-style:var(--display-style,normal);">Welcome back, Lyra.</span>
+      <span class="role">Hero only</span>
+    </div>
+    <div class="type-row">
+      <span class="key">display-lg</span>
+      <span class="specs">36 / 40 / 700</span>
+      <span class="sample" style="font-family:var(--font-display);font-size:32px;line-height:1.1;font-weight:var(--display-weight,700);letter-spacing:var(--display-tracking,-0.025em);font-style:var(--display-style,normal);">Page heading</span>
+      <span class="role">Page titles</span>
+    </div>
+    <div class="type-row">
+      <span class="key">display-md</span>
+      <span class="specs">24 / 32 / 700</span>
+      <span class="sample" style="font-family:var(--font-display);font-size:22px;line-height:1.25;font-weight:var(--display-weight,700);letter-spacing:var(--display-tracking,-0.02em);font-style:var(--display-style,normal);">Section heading</span>
+      <span class="role">Section titles</span>
+    </div>
+    <div class="type-row">
+      <span class="key">display-sm</span>
+      <span class="specs">18 / 24 / 600</span>
+      <span class="sample" style="font-family:var(--font-display);font-size:18px;line-height:1.3;font-weight:600;">Card title</span>
+      <span class="role">Card / modal</span>
+    </div>
+
+    <div class="label-block">Body · UI text</div>
+    <div class="type-row">
+      <span class="key">body-lg</span>
+      <span class="specs">16 / 24 / 400</span>
+      <span class="sample" style="font-size:16px;line-height:1.5;">Lead paragraph for descriptions and onboarding copy.</span>
+      <span class="role">Lead</span>
+    </div>
+    <div class="type-row">
+      <span class="key">body-md</span>
+      <span class="specs">14 / 20 / 400</span>
+      <span class="sample" style="font-size:14px;line-height:1.45;">Default body text used across most of the CRM interface.</span>
+      <span class="role">Default</span>
+    </div>
+    <div class="type-row">
+      <span class="key">body-sm</span>
+      <span class="specs">13 / 18 / 400</span>
+      <span class="sample" style="font-size:13px;line-height:1.45;color:var(--text-secondary);">Secondary metadata, timestamps, captions.</span>
+      <span class="role">Caption</span>
+    </div>
+    <div class="type-row">
+      <span class="key">body-xs</span>
+      <span class="specs">11 / 14 / 600</span>
+      <span class="sample" style="font-family:var(--font-mono);font-size:11px;letter-spacing:var(--overline-tracking,0.08em);text-transform:uppercase;font-weight:600;color:var(--text-muted);">Overline · system label</span>
+      <span class="role">Overline</span>
+    </div>
+
+    <div class="label-block">Mono · numbers, code, IDs</div>
+    <div class="type-row">
+      <span class="key">mono-lg</span>
+      <span class="specs">28 / 32 / 600</span>
+      <span class="sample" style="font-family:var(--font-mono);font-size:28px;font-weight:600;font-feature-settings:'tnum' 1;">€12,450.50</span>
+      <span class="role">Stats</span>
+    </div>
+    <div class="type-row">
+      <span class="key">mono-md</span>
+      <span class="specs">14 / 20 / 500</span>
+      <span class="sample" style="font-family:var(--font-mono);font-size:14px;">REF-2847-A2X</span>
+      <span class="role">IDs</span>
+    </div>
+  </section>
+
+  <!-- BUTTONS -->
+  <section class="section">
+    <div class="section-eyebrow">03 · Components</div>
+    <h2>Buttons</h2>
+    <p class="lede">Three variants × three sizes. Primary uses the live accent. Secondary and ghost stay neutral so the page never feels noisy.</p>
+
+    <div class="demo-card" style="margin-top:24px;">
+      <div class="label-block" style="margin-top:0;">Primary · the accent action</div>
+      <div class="demo-row">
+        <button class="btn btn-primary btn-sm">Small</button>
+        <button class="btn btn-primary">Default action</button>
+        <button class="btn btn-primary btn-lg">Large action</button>
+        <button class="btn btn-primary" disabled style="opacity:0.5;cursor:not-allowed;">Disabled</button>
+      </div>
+
+      <div class="label-block">Secondary · structural action</div>
+      <div class="demo-row">
+        <button class="btn btn-secondary btn-sm">Small</button>
+        <button class="btn btn-secondary">Cancel</button>
+        <button class="btn btn-secondary btn-lg">Large</button>
+      </div>
+
+      <div class="label-block">Ghost · tertiary, in-row</div>
+      <div class="demo-row">
+        <button class="btn btn-ghost">Edit</button>
+        <button class="btn btn-ghost">Duplicate</button>
+        <button class="btn btn-ghost" style="color:var(--error);">Delete</button>
+      </div>
+
+      <div class="label-block">Outline + Reward (gold)</div>
+      <div class="demo-row">
+        <button class="btn btn-outline">Outline</button>
+        <button class="btn btn-gold">+ Award credits</button>
+      </div>
+
+      <div class="label-block">With icon</div>
+      <div class="demo-row">
+        <button class="btn btn-primary">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          New referral
+        </button>
+        <button class="btn btn-secondary">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Export
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- INPUTS / CARDS / BADGES -->
+  <section class="section">
+    <div class="section-eyebrow">04 · Components</div>
+    <h2>Inputs, badges &amp; cards</h2>
+    <p class="lede">Form controls, status badges, and the elevated card surface. Same tokens, every screen.</p>
+
+    <div class="demo-grid" style="margin-top:24px;">
+      <div class="demo-card">
+        <div class="label-block" style="margin-top:0;">Text input</div>
+        <input class="input" placeholder="Search candidates, jobs…" />
+        <div style="height:12px;"></div>
+        <select class="input">
+          <option>All departments</option>
+          <option>Engineering</option>
+          <option>Design</option>
+        </select>
+        <div style="height:12px;"></div>
+        <textarea class="input" rows="3" placeholder="Add a note about this candidate…"></textarea>
+      </div>
+
+      <div class="demo-card">
+        <div class="label-block" style="margin-top:0;">Status pills · paired with a dot</div>
+        <div class="demo-row">
+          <span class="pill pill-success"><span class="dot dot-success"></span> Verified</span>
+          <span class="pill pill-warning"><span class="dot dot-warning"></span> Pending</span>
+          <span class="pill pill-error"><span class="dot dot-error"></span> Declined</span>
+          <span class="pill pill-info"><span class="dot dot-info"></span> Reviewing</span>
+          <span class="pill pill-accent"><span class="dot dot-accent"></span> Active</span>
+        </div>
+        <div class="label-block">Tags</div>
+        <div class="demo-row">
+          <span class="pill">Engineering</span>
+          <span class="pill">Senior</span>
+          <span class="pill">Remote</span>
+          <span class="pill pill-gold">+150 XP</span>
+        </div>
+        <div class="label-block">Deltas · for stat cards</div>
+        <div class="demo-row">
+          <span class="delta delta-up">▲ 12.5%</span>
+          <span class="delta delta-down">▼ 3.2%</span>
+          <span class="delta delta-flat">— 0.0%</span>
+        </div>
+      </div>
+
+      <div class="demo-card">
+        <div class="label-block" style="margin-top:0;">Stat card</div>
+        <div style="font-size:11px;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.08em;font-weight:600;margin-bottom:6px;">Total referrals</div>
+        <div class="hero-number" style="font-family:var(--font-display);font-size:36px;font-weight:var(--display-weight,800);letter-spacing:var(--display-tracking,-0.025em);font-feature-settings:'tnum' 1;">2,847</div>
+        <div style="display:flex;align-items:center;gap:6px;color:var(--text-success);font-size:13px;font-weight:600;margin-top:4px;">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="18 15 12 9 6 15"/></svg>
+          +12.5% vs last month
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MOTION -->
+  <section class="section">
+    <div class="section-eyebrow">05 · Foundations</div>
+    <h2>Motion</h2>
+    <p class="lede">Five durations, four easings. Numbers settle in (number-land), rows fade-up in stagger, accents breathe. <code style="font-family:var(--font-mono);font-size:13px;background:var(--surface-2);padding:2px 6px;border-radius:4px;">prefers-reduced-motion</code> kills it all.</p>
+
+    <div class="demo-grid" style="margin-top:24px;">
+      <div class="demo-card">
+        <div class="label-block" style="margin-top:0;">Durations</div>
+        <div style="display:grid;grid-template-columns:auto 1fr auto;gap:10px 16px;font-family:var(--font-mono);font-size:12px;">
+          <span style="color:var(--text-muted);">--dur-instant</span><span>micro press, swatch click</span><span>80ms</span>
+          <span style="color:var(--text-muted);">--dur-fast</span><span>hover states</span><span>120ms</span>
+          <span style="color:var(--text-muted);">--dur-base</span><span>card lift, modal</span><span>200ms</span>
+          <span style="color:var(--text-muted);">--dur-smooth</span><span>page enter, panels</span><span>300ms</span>
+          <span style="color:var(--text-muted);">--dur-slow</span><span>celebrations</span><span>500ms</span>
+        </div>
+      </div>
+      <div class="demo-card">
+        <div class="label-block" style="margin-top:0;">Easings</div>
+        <div style="display:grid;grid-template-columns:auto 1fr;gap:10px 16px;font-family:var(--font-mono);font-size:12px;">
+          <span style="color:var(--text-muted);">--ease-out</span><span>default exits</span>
+          <span style="color:var(--text-muted);">--ease-in</span><span>default enters</span>
+          <span style="color:var(--text-muted);">--ease-spring</span><span>numbers, modals (overshoot)</span>
+          <span style="color:var(--text-muted);">--ease-smooth</span><span>continuous motion</span>
+        </div>
+      </div>
+      <div class="demo-card">
+        <div class="label-block" style="margin-top:0;">Live · breathing dot</div>
+        <div class="demo-row" style="font-size:14px;color:var(--text-secondary);">
+          <span class="live-dot"></span> Live updates
+        </div>
+        <div class="label-block">Animated number</div>
+        <div class="stat-value" style="font-size:28px;animation:number-land 600ms var(--ease-spring) both;">€12,847</div>
+        <div class="label-block">Skeleton</div>
+        <div class="skeleton" style="height:18px;width:80%;"></div>
+        <div class="skeleton" style="height:14px;width:60%;margin-top:8px;"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SCREENS -->
+  <section class="section">
+    <div class="section-eyebrow">06 · Screens</div>
+    <h2>19 redesigned screens</h2>
+    <p class="lede">Click any screen to open it in its own tab — your accent, font, and theme choices above carry over so you can experience the full system live.</p>
+
+    <div class="screens-section-label">Foundations</div>
+    <div class="screens-grid">
+      <a class="screen-card" href="screens/dashboard.html" target="_blank" rel="noopener">
+        <span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9"/><rect x="14" y="3" width="7" height="5"/><rect x="14" y="12" width="7" height="9"/><rect x="3" y="16" width="7" height="5"/></svg></span>
+        <div class="body"><h4>Dashboard</h4><p>Hero metric, momentum, ARR earned</p></div>
+        <span class="arrow">→</span>
+      </a>
+      <a class="screen-card" href="screens/activity.html" target="_blank" rel="noopener">
+        <span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></span>
+        <div class="body"><h4>Activity</h4><p>Real-time event stream</p></div>
+        <span class="arrow">→</span>
+      </a>
+      <a class="screen-card" href="screens/notifications.html" target="_blank" rel="noopener">
+        <span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg></span>
+        <div class="body"><h4>Notifications</h4><p>Triaged inbox with bulk actions</p></div>
+        <span class="arrow">→</span>
+      </a>
+      <a class="screen-card" href="screens/settings.html" target="_blank" rel="noopener">
+        <span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.34.83 1.13 1.45 2 1.45.83 0 1.5.67 1.5 1.5s-.67 1.5-1.5 1.5"/></svg></span>
+        <div class="body"><h4>Settings</h4><p>Profile, programs, integrations</p></div>
+        <span class="arrow">→</span>
+      </a>
+    </div>
+
+    <div class="screens-section-label">Talent</div>
+    <div class="screens-grid">
+      <a class="screen-card" href="screens/employees.html" target="_blank" rel="noopener">
+        <span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span>
+        <div class="body"><h4>Employees</h4><p>Roster, reach, contributions</p></div>
+        <span class="arrow">→</span>
+      </a>
+      <a class="screen-card" href="screens/leads.html" target="_blank" rel="noopener">
+        <span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></span>
+        <div class="body"><h4>Leads</h4><p>Source-of-truth funnel pipeline</p></div>
+        <span class="arrow">→</span>
+      </a>
+      <a class="screen-card" href="screens/referrals.html" target="_blank" rel="noopener">
+        <span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="7" r="4"/><path d="M3 21v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2"/><line x1="19" y1="8" x2="19" y2="14"/><line x1="22" y1="11" x2="16" y2="11"/></svg></span>
+        <div class="body"><h4>Referrals</h4><p>Submission detail with timeline</p></div>
+        <span class="arrow">→</span>
+      </a>
+      <a class="screen-card" href="screens/introductions.html" target="_blank" rel="noopener">
+        <span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></span>
+        <div class="body"><h4>Introductions</h4><p>Warm-intro request tracker</p></div>
+        <span class="arrow">→</span>
+      </a>
+    </div>
+
+    <div class="screens-section-label">Hiring</div>
+    <div class="screens-grid">
+      <a class="screen-card" href="screens/jobs-ats.html" target="_blank" rel="noopener">
+        <span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg></span>
+        <div class="body"><h4>Jobs · ATS</h4><p>All open roles synced from ATS</p></div>
+        <span class="arrow">→</span>
+      </a>
+      <a class="screen-card" href="screens/jobs-referable.html" target="_blank" rel="noopener">
+        <span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></span>
+        <div class="body"><h4>Jobs · Referable</h4><p>What employees actually see</p></div>
+        <span class="arrow">→</span>
+      </a>
+    </div>
+
+    <div class="screens-section-label">Engagement</div>
+    <div class="screens-grid">
+      <a class="screen-card" href="screens/recognition.html" target="_blank" rel="noopener">
+        <span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="7"/><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/></svg></span>
+        <div class="body"><h4>Recognition</h4><p>Credits, top earners, reward feed</p></div>
+        <span class="arrow">→</span>
+      </a>
+      <a class="screen-card" href="screens/leaderboard.html" target="_blank" rel="noopener">
+        <span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg></span>
+        <div class="body"><h4>Leaderboard</h4><p>Podium · ranked · live</p></div>
+        <span class="arrow">→</span>
+      </a>
+      <a class="screen-card" href="screens/challenges.html" target="_blank" rel="noopener">
+        <span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></span>
+        <div class="body"><h4>Challenges</h4><p>Active boosts and bounties</p></div>
+        <span class="arrow">→</span>
+      </a>
+      <a class="screen-card" href="screens/challenge-detail.html" target="_blank" rel="noopener">
+        <span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></span>
+        <div class="body"><h4>Challenge detail</h4><p>Countdown, prizes, leaderboard</p></div>
+        <span class="arrow">→</span>
+      </a>
+      <a class="screen-card" href="screens/missions.html" target="_blank" rel="noopener">
+        <span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></span>
+        <div class="body"><h4>Missions</h4><p>Multi-step journeys with rewards</p></div>
+        <span class="arrow">→</span>
+      </a>
+      <a class="screen-card" href="screens/store.html" target="_blank" rel="noopener">
+        <span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg></span>
+        <div class="body"><h4>Store</h4><p>Reward catalog · redeem credits</p></div>
+        <span class="arrow">→</span>
+      </a>
+      <a class="screen-card" href="screens/content.html" target="_blank" rel="noopener">
+        <span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></span>
+        <div class="body"><h4>Content library</h4><p>Shareable assets for employees</p></div>
+        <span class="arrow">→</span>
+      </a>
+    </div>
+
+    <div class="screens-section-label">Insights</div>
+    <div class="screens-grid">
+      <a class="screen-card" href="screens/analytics.html" target="_blank" rel="noopener">
+        <span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="20" x2="12" y2="10"/><line x1="18" y1="20" x2="18" y2="4"/><line x1="6" y1="20" x2="6" y2="16"/></svg></span>
+        <div class="body"><h4>Analytics</h4><p>Funnel, source breakdown, ARR</p></div>
+        <span class="arrow">→</span>
+      </a>
+      <a class="screen-card" href="screens/empty-state.html" target="_blank" rel="noopener">
+        <span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="8" y1="12" x2="16" y2="12"/></svg></span>
+        <div class="body"><h4>Empty state</h4><p>How blank screens should feel</p></div>
+        <span class="arrow">→</span>
+      </a>
+    </div>
+  </section>
+
+</main>
+
+<footer class="gh-footer">
+  <b>Cruit CRM redesign</b> — design system · 19 screens · 0 working features. <br />
+  Built with HTML, CSS, and CSS variables. No frameworks. No build step. Live-themable.
+</footer>
+
+<script>
+(function () {
+  var root = document.documentElement;
+
+  function readState() {
+    var p = new URLSearchParams(location.search);
+    var theme  = p.get('theme')  || localStorage.getItem('cruit-theme')  || 'light';
+    var accent = p.get('accent') || localStorage.getItem('cruit-accent') || 'purple';
+    var font   = p.get('font')   || localStorage.getItem('cruit-font')   || 'option-a';
+    return { theme: theme, accent: accent, font: font };
+  }
+
+  function persist(key, value) {
+    try { localStorage.setItem('cruit-' + key, value); } catch (e) {}
+    var url = new URL(location.href);
+    url.searchParams.set(key, value);
+    history.replaceState(null, '', url.toString());
+    refreshLinks();
+  }
+
+  function apply(state) {
+    root.setAttribute('data-theme', state.theme);
+    root.setAttribute('data-accent', state.accent);
+    root.setAttribute('data-font', state.font);
+
+    document.querySelectorAll('.swatch').forEach(function (b) {
+      b.classList.toggle('active', b.dataset.accent === state.accent);
+    });
+    document.querySelectorAll('.font-btn').forEach(function (b) {
+      b.classList.toggle('active', b.dataset.font === state.font);
+    });
+    document.querySelectorAll('.theme-toggle button').forEach(function (b) {
+      b.classList.toggle('active', b.dataset.theme === state.theme);
+    });
+  }
+
+  function refreshLinks() {
+    var s = readState();
+    var q = '?theme=' + s.theme + '&accent=' + s.accent + '&font=' + s.font;
+    var sel = 'a.screen-card[href], #open-dashboard, #open-dashboard-tab';
+    document.querySelectorAll(sel).forEach(function (a) {
+      var raw = a.getAttribute('href');
+      if (!raw) return;
+      var base = raw.split('?')[0].split('#')[0];
+      a.setAttribute('href', base + q);
+    });
+  }
+
+  var state = readState();
+  apply(state);
+  refreshLinks();
+
+  document.querySelectorAll('.swatch').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var s = readState(); s.accent = b.dataset.accent;
+      apply(s); persist('accent', s.accent);
+    });
+  });
+  document.querySelectorAll('.font-btn').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var s = readState(); s.font = b.dataset.font;
+      apply(s); persist('font', s.font);
+    });
+  });
+  document.querySelectorAll('.theme-toggle button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var s = readState(); s.theme = b.dataset.theme;
+      apply(s); persist('theme', s.theme);
+    });
+  });
+})();
+</script>
+
+</body>
+</html>

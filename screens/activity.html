@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" data-accent="purple" data-font="option-a">
+<head>
+<meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Activity · Cruit CRM</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Geist:wght@400;500;600;700;800&family=Geist+Mono:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../tokens.css" />
+<style>
+  .day-header {
+    position: sticky; top: 60px;
+    background: var(--surface-glass);
+    backdrop-filter: blur(8px);
+    z-index: 5;
+    padding: 10px 16px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border-subtle);
+    display: flex; align-items: center; gap: 10px;
+  }
+  .day-header b { color: var(--text-primary); font-family: var(--font-display); font-size: 13px; letter-spacing: 0; text-transform: none; }
+  .day-header .ct { font-family: var(--font-mono); font-weight: 600; color: var(--text-muted); }
+
+  .row { display: grid; grid-template-columns: 32px 24px 1fr auto auto auto auto; align-items: center; gap: 12px; padding: 10px 16px; border-bottom: 1px solid var(--border-subtle); transition: background var(--dur-fast); }
+  .row:hover { background: var(--surface-2); }
+  .row .icon { width: 28px; height: 28px; border-radius: 8px; display: grid; place-items: center; }
+  .row .icon.r-share { background: rgba(124,58,237,0.12); color: var(--accent); }
+  .row .icon.r-ref   { background: rgba(16,185,129,0.12); color: #10b981; }
+  .row .icon.r-buy   { background: rgba(245,158,11,0.12); color: var(--gold-700); }
+  :root[data-theme='dark'] .row .icon.r-buy { color: var(--gold-300); }
+  .row .icon.r-rec   { background: rgba(236,72,153,0.12); color: #ec4899; }
+  .row .icon.r-mr    { background: rgba(99,102,241,0.12); color: #6366f1; }
+  .row .name { font-size: 13px; }
+  .row .name b { font-weight: 600; }
+  .row .name span { color: var(--text-muted); font-size: 12px; margin-left: 6px; }
+  .delta-pill { font-family: var(--font-mono); font-weight: 700; font-size: 12px; padding: 2px 8px; border-radius: var(--radius-full); }
+  .delta-pill.up { background: var(--success-bg); color: var(--success); }
+  .delta-pill.dn { background: var(--error-bg); color: var(--error); }
+  .row time { font-family: var(--font-mono); font-size: 11px; color: var(--text-subtle); }
+
+  .filter-pill { display:inline-flex; align-items:center; gap:6px; height:36px; padding:0 12px; background:var(--surface-1); border:1px solid var(--border); border-radius:var(--radius-md); font-size:12px; font-weight:500; color:var(--text-secondary); cursor:pointer; }
+</style>
+</head>
+<body>
+<div class="shell">
+  <aside class="sidebar"></aside>
+  <main class="main">
+    <header class="topbar"></header>
+    <div class="page">
+
+      <div class="page-header animate-in">
+        <h1 class="page-title">Activity</h1>
+        <span class="count-badge">31,705</span>
+        <span class="page-subtitle" style="margin-left:8px">Every credit, share, referral and recognition — virtualised.</span>
+        <div class="actions">
+          <button class="btn btn-secondary">Export ledger</button>
+        </div>
+      </div>
+
+      <div class="toolbar animate-in">
+        <div class="input-with-icon" style="width:280px"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><input class="input" placeholder="Search activity by employee or type" /></div>
+        <button class="filter-pill">Type</button>
+        <button class="filter-pill">Employee</button>
+        <button class="filter-pill">Last 30 days</button>
+        <span style="margin-left:auto;font-size:12px;color:var(--text-muted)">Showing first 50 of 31,705</span>
+      </div>
+
+      <div class="table-wrap animate-in" style="padding:0">
+
+        <div class="day-header"><b>Today</b><span class="ct">14 events</span></div>
+        <div class="row"><span class="icon r-rec"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></span><div class="av av-1 av-sm">EC</div><div class="name"><b>Employee Cruit</b><span>Recognition received from Sara Kim</span></div><span class="pill">Recognition</span><span style="font-family:var(--font-mono);color:var(--text-muted);font-size:12px">+250 c</span><span class="delta-pill up">+25 XP</span><time>2m</time></div>
+        <div class="row"><span class="icon r-ref"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></span><div class="av av-2 av-sm">YS</div><div class="name"><b>Yuri Sturkenboom</b><span>Referred Tom Rivera · Senior Designer</span></div><span class="pill">Referral</span><span style="font-family:var(--font-mono);color:var(--text-muted);font-size:12px">+50 c</span><span class="delta-pill up">+10 XP</span><time>17m</time></div>
+        <div class="row"><span class="icon r-buy"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg></span><div class="av av-3 av-sm">VB</div><div class="name"><b>Vintain Bouman</b><span>Redeemed Bol.com €10 voucher</span></div><span class="pill">Purchase</span><span style="font-family:var(--font-mono);color:var(--error);font-size:12px">-10 c</span><span class="delta-pill up">+0 XP</span><time>1h</time></div>
+        <div class="row"><span class="icon r-share"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/></svg></span><div class="av av-5 av-sm">SD</div><div class="name"><b>Sophia Davis</b><span>Shared Frontend Engineer to LinkedIn</span></div><span class="pill">Share</span><span style="font-family:var(--font-mono);color:var(--success);font-size:12px">+10 c</span><span class="delta-pill up">+5 XP</span><time>3h</time></div>
+        <div class="row"><span class="icon r-share"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/></svg></span><div class="av av-4 av-sm">DG</div><div class="name"><b>Daniel Gonzalez</b><span>Shared Sales Engineer to LinkedIn</span></div><span class="pill">Share</span><span style="font-family:var(--font-mono);color:var(--success);font-size:12px">+10 c</span><span class="delta-pill up">+5 XP</span><time>4h</time></div>
+
+        <div class="day-header"><b>Yesterday</b><span class="ct">8 events</span></div>
+        <div class="row"><span class="icon r-mr"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></span><div class="av av-7 av-sm">YO</div><div class="name"><b>You · Admin</b><span>Manual reward sent to 12 employees</span></div><span class="pill pill-info">Manual reward</span><span style="font-family:var(--font-mono);color:var(--success);font-size:12px">+9 c each</span><span class="delta-pill up">+19 XP</span><time>1d</time></div>
+        <div class="row"><span class="icon r-rec"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></span><div class="av av-3 av-sm">ZB</div><div class="name"><b>Zenno Bruinsma</b><span>Recognition received from Lisa Meijer</span></div><span class="pill">Recognition</span><span style="font-family:var(--font-mono);color:var(--success);font-size:12px">+100 c</span><span class="delta-pill up">+10 XP</span><time>1d</time></div>
+        <div class="row"><span class="icon r-ref"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg></span><div class="av av-1 av-sm">EC</div><div class="name"><b>Employee Cruit</b><span>Hire confirmed · Lin Kuro · Data Scientist</span></div><span class="pill pill-success">🎉 Hired</span><span style="font-family:var(--font-mono);color:var(--success);font-size:12px">+2,000 c</span><span class="delta-pill up">+200 XP</span><time>1d</time></div>
+
+        <div class="day-header"><b>June 17, 2026</b><span class="ct">31 events</span></div>
+        <div class="row"><span class="icon r-share"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/></svg></span><div class="av av-2 av-sm">EJ</div><div class="name"><b>Ethan Bellingham</b><span>Shared 3 jobs to Twitter</span></div><span class="pill">Share</span><span style="font-family:var(--font-mono);color:var(--success);font-size:12px">+30 c</span><span class="delta-pill up">+15 XP</span><time>2d</time></div>
+        <div class="row"><span class="icon r-buy"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg></span><div class="av av-5 av-sm">SD</div><div class="name"><b>Sophia Davis</b><span>Redeemed UNICEF €50 donation</span></div><span class="pill">Donation</span><span style="font-family:var(--font-mono);color:var(--error);font-size:12px">-50 c</span><span class="delta-pill up">+0 XP</span><time>2d</time></div>
+        <div class="row"><span class="icon r-mr"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></span><div class="av av-4 av-sm">VB</div><div class="name"><b>Vintain Bouman</b><span>Mission completed · Multi-note submission</span></div><span class="pill pill-accent">Mission</span><span style="font-family:var(--font-mono);color:var(--success);font-size:12px">+50 c</span><span class="delta-pill up">+25 XP</span><time>2d</time></div>
+
+        <div class="pagination"><span>Showing 1–11 of 31,705</span><div class="pages"><button class="pg-btn">‹</button><button class="pg-btn active">1</button><button class="pg-btn">2</button><button class="pg-btn">…</button><button class="pg-btn">1,586</button><button class="pg-btn">›</button></div><span></span></div>
+      </div>
+    </div>
+  </main>
+</div>
+<script src="../shell.js"></script>
+<script>Shell.mount({ active: 'activity', crumb: 'Activity' });</script>
+</body>
+</html>

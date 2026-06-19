@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" data-accent="purple" data-font="option-a">
+<head>
+<meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Referrals · Cruit CRM</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Geist:wght@400;500;600;700;800&family=Geist+Mono:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../tokens.css" />
+<style>
+  .pipeline { display: inline-flex; align-items: center; gap: 2px; }
+  .pipeline .step { width: 14px; height: 4px; background: var(--surface-3); border-radius: 2px; transition: background var(--dur-fast); }
+  .pipeline .step.done { background: var(--accent); }
+  .pipeline .step.active { background: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+  .pipeline-label { display: block; font-size: 11px; color: var(--text-muted); font-weight: 500; margin-top: 4px; font-family: var(--font-mono); }
+
+  .filter-pill { display:inline-flex; align-items:center; gap:6px; height:36px; padding:0 12px; background:var(--surface-1); border:1px solid var(--border); border-radius:var(--radius-md); font-size:12px; font-weight:500; color:var(--text-secondary); cursor:pointer; }
+</style>
+</head>
+<body>
+<div class="shell">
+  <aside class="sidebar"></aside>
+  <main class="main">
+    <header class="topbar"></header>
+    <div class="page">
+
+      <div class="page-header animate-in">
+        <h1 class="page-title">Referrals</h1>
+        <span class="count-badge">87</span>
+        <span class="page-subtitle" style="margin-left:8px">Track every candidate's pipeline stage at a glance.</span>
+        <div class="actions">
+          <button class="btn btn-secondary">Export</button>
+          <button class="btn btn-primary">+ Add referral</button>
+        </div>
+      </div>
+
+      <div class="stat-grid animate-in" style="grid-template-columns:repeat(5,1fr);gap:12px">
+        <div class="stat-card" style="padding:14px"><div class="head"><span class="label">Total</span></div><div class="stat-value" style="font-size:24px">87</div></div>
+        <div class="stat-card" style="padding:14px"><div class="head"><span class="label">In review</span></div><div class="stat-value" style="font-size:24px;color:var(--info)">23</div></div>
+        <div class="stat-card" style="padding:14px"><div class="head"><span class="label">Interview</span></div><div class="stat-value" style="font-size:24px;color:var(--warning)">11</div></div>
+        <div class="stat-card" style="padding:14px"><div class="head"><span class="label">Hired</span></div><div class="stat-value" style="font-size:24px;color:var(--success)">8</div></div>
+        <div class="stat-card" style="padding:14px"><div class="head"><span class="label">Avg time-to-hire</span></div><div class="stat-value" style="font-size:24px">21<span style="font-size:14px;color:var(--text-muted);margin-left:4px">d</span></div></div>
+      </div>
+
+      <div class="toolbar animate-in">
+        <div class="input-with-icon" style="width:280px"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><input class="input" placeholder="Search candidates" /></div>
+        <button class="filter-pill">Stage</button>
+        <button class="filter-pill">Job</button>
+        <button class="filter-pill">Referrer</button>
+        <button class="filter-pill">Last 30 days</button>
+      </div>
+
+      <div class="table-wrap animate-in">
+        <table class="t">
+          <thead><tr><th>Candidate</th><th>Job</th><th>Referrer</th><th>Pipeline</th><th>Reward</th><th>Status</th><th>Updated</th></tr></thead>
+          <tbody>
+            <tr>
+              <td><div class="cell-name"><div class="av av-3">TR</div><div class="label"><b>Tom Rivera</b><span>Lisbon</span></div></div></td>
+              <td><b>Senior Designer</b><div style="font-size:11px;color:var(--text-muted)">Design</div></td>
+              <td><div class="cell-name"><div class="av av-1 av-sm">MC</div>Maya Chen</div></td>
+              <td><div class="pipeline"><span class="step done"></span><span class="step done"></span><span class="step done"></span><span class="step done"></span><span class="step active"></span><span class="step"></span></div><span class="pipeline-label">Final round</span></td>
+              <td><span class="pill pill-gold"><span class="coin">C</span>1,000</span></td>
+              <td><span class="pill pill-info">Interview</span></td>
+              <td style="font-family:var(--font-mono);font-size:12px;color:var(--text-muted)">2h ago</td>
+            </tr>
+            <tr>
+              <td><div class="cell-name"><div class="av av-2">AD</div><div class="label"><b>Ahmed Demir</b><span>Istanbul</span></div></div></td>
+              <td><b>DevOps</b><div style="font-size:11px;color:var(--text-muted)">Engineering</div></td>
+              <td><div class="cell-name"><div class="av av-1 av-sm">EC</div>Employee Cruit</div></td>
+              <td><div class="pipeline"><span class="step done"></span><span class="step done"></span><span class="step done"></span><span class="step done"></span><span class="step done"></span><span class="step done"></span></div><span class="pipeline-label" style="color:var(--success)">🎉 Hired</span></td>
+              <td><span class="pill pill-gold"><span class="coin">C</span>2,500</span></td>
+              <td><span class="pill pill-success">✓ Hired</span></td>
+              <td style="font-family:var(--font-mono);font-size:12px;color:var(--text-muted)">12d ago</td>
+            </tr>
+            <tr>
+              <td><div class="cell-name"><div class="av av-5">SE</div><div class="label"><b>Stella Eriksen</b><span>Copenhagen</span></div></div></td>
+              <td><b>Eng Manager</b><div style="font-size:11px;color:var(--text-muted)">Engineering</div></td>
+              <td><div class="cell-name"><div class="av av-1 av-sm">EC</div>Employee Cruit</div></td>
+              <td><div class="pipeline"><span class="step done"></span><span class="step done"></span><span class="step done"></span><span class="step done"></span><span class="step active"></span><span class="step"></span></div><span class="pipeline-label">Final round</span></td>
+              <td><span class="pill pill-gold"><span class="coin">C</span>1,500</span></td>
+              <td><span class="pill pill-info">Interview</span></td>
+              <td style="font-family:var(--font-mono);font-size:12px;color:var(--text-muted)">3d ago</td>
+            </tr>
+            <tr>
+              <td><div class="cell-name"><div class="av av-4">VB</div><div class="label"><b>Mike Hoppe</b><span>Hamburg</span></div></div></td>
+              <td><b>Sales Engineer</b><div style="font-size:11px;color:var(--text-muted)">Sales</div></td>
+              <td><div class="cell-name"><div class="av av-2 av-sm">YS</div>Yuri Sturkenboom</div></td>
+              <td><div class="pipeline"><span class="step done"></span><span class="step done"></span><span class="step done"></span><span class="step active"></span><span class="step"></span><span class="step"></span></div><span class="pipeline-label">Recruiter screen</span></td>
+              <td><span class="pill pill-gold"><span class="coin">C</span>600</span></td>
+              <td><span class="pill pill-warning">In review</span></td>
+              <td style="font-family:var(--font-mono);font-size:12px;color:var(--text-muted)">5d ago</td>
+            </tr>
+            <tr>
+              <td><div class="cell-name"><div class="av av-6">PD</div><div class="label"><b>Prayag Doshi</b><span>San Francisco</span></div></div></td>
+              <td><b>Sr Backend</b><div style="font-size:11px;color:var(--text-muted)">Engineering</div></td>
+              <td><div class="cell-name"><div class="av av-2 av-sm">YS</div>Yuri Sturkenboom</div></td>
+              <td><div class="pipeline"><span class="step done"></span><span class="step active"></span><span class="step"></span><span class="step"></span><span class="step"></span><span class="step"></span></div><span class="pipeline-label">New lead</span></td>
+              <td><span class="pill pill-gold"><span class="coin">C</span>500</span></td>
+              <td><span class="pill">New</span></td>
+              <td style="font-family:var(--font-mono);font-size:12px;color:var(--text-muted)">2d ago</td>
+            </tr>
+            <tr>
+              <td><div class="cell-name"><div class="av av-7">XX</div><div class="label"><b>X X</b><span>Berlin</span></div></div></td>
+              <td><b>—</b></td>
+              <td><div class="cell-name"><div class="av av-3 av-sm">ZB</div>Zenno Bruinsma</div></td>
+              <td><div class="pipeline"><span class="step done"></span><span class="step done"></span><span class="step active"></span><span class="step"></span><span class="step"></span><span class="step"></span></div><span class="pipeline-label">Replied</span></td>
+              <td><span class="pill pill-gold"><span class="coin">C</span>200</span></td>
+              <td><span class="pill pill-info">Replied</span></td>
+              <td style="font-family:var(--font-mono);font-size:12px;color:var(--text-muted)">3d ago</td>
+            </tr>
+            <tr>
+              <td><div class="cell-name"><div class="av av-8">LK</div><div class="label"><b>Lin Kuro</b><span>Tokyo</span></div></div></td>
+              <td><b>Data Scientist</b><div style="font-size:11px;color:var(--text-muted)">Engineering</div></td>
+              <td><div class="cell-name"><div class="av av-5 av-sm">SD</div>Sophia Davis</div></td>
+              <td><div class="pipeline"><span class="step done"></span><span class="step done"></span><span class="step done"></span><span class="step done"></span><span class="step done"></span><span class="step done"></span></div><span class="pipeline-label" style="color:var(--success)">🎉 Hired</span></td>
+              <td><span class="pill pill-gold"><span class="coin">C</span>2,000</span></td>
+              <td><span class="pill pill-success">✓ Hired</span></td>
+              <td style="font-family:var(--font-mono);font-size:12px;color:var(--text-muted)">18d ago</td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="pagination"><span>Showing 1–7 of 87</span><div class="pages"><button class="pg-btn">‹</button><button class="pg-btn active">1</button><button class="pg-btn">2</button><button class="pg-btn">3</button><button class="pg-btn">…</button><button class="pg-btn">›</button></div><span></span></div>
+      </div>
+    </div>
+  </main>
+</div>
+<script src="../shell.js"></script>
+<script>Shell.mount({ active: 'referrals', crumb: 'Referrals' });</script>
+</body>
+</html>

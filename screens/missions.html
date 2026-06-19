@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" data-accent="purple" data-font="option-a">
+<head>
+<meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Missions · Cruit CRM</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Geist:wght@400;500;600;700;800&family=Geist+Mono:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../tokens.css" />
+<style>
+  .tabs-row { display: flex; gap: 4px; padding: 4px; background: var(--surface-1); border: 1px solid var(--border); border-radius: var(--radius-md); width: fit-content; }
+  .tabs-row button { padding: 6px 14px; border-radius: var(--radius-sm); font-size: 12px; font-weight: 600; color: var(--text-muted); }
+  .tabs-row button.active { background: var(--accent-soft); color: var(--accent); }
+
+  .m-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 18px; }
+  .mission {
+    background: var(--surface-1);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 18px;
+    display: flex; flex-direction: column; gap: 12px;
+    transition: transform var(--dur-base) var(--ease-out), box-shadow var(--dur-base), border-color var(--dur-base);
+    position: relative;
+  }
+  .mission:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); border-color: var(--border-accent); }
+  .mission .icon-area {
+    aspect-ratio: 16/10;
+    border-radius: var(--radius-md);
+    background: linear-gradient(135deg, var(--accent-soft), var(--surface-2));
+    display: grid; place-items: center;
+    color: var(--accent);
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 24px;
+  }
+  .mission .icon-area.gold { background: linear-gradient(135deg, var(--gold-100), var(--surface-2)); color: var(--gold-700); }
+  .mission .icon-area.green { background: linear-gradient(135deg, rgba(16,185,129,0.12), var(--surface-2)); color: var(--success); }
+  .mission .icon-area.pink { background: linear-gradient(135deg, rgba(236,72,153,0.12), var(--surface-2)); color: #ec4899; }
+  .mission .icon-area.blue { background: linear-gradient(135deg, rgba(6,182,212,0.12), var(--surface-2)); color: #06b6d4; }
+  .mission .status { display: inline-flex; align-items: center; gap: 5px; font-size: 11px; font-weight: 600; }
+  .mission h3 { font-family: var(--font-display); font-size: 15px; font-weight: 700; line-height: 1.25; }
+  .mission p { font-size: 12px; color: var(--text-muted); line-height: 1.4; flex: 1; }
+  .mission .foot { display: flex; align-items: center; gap: 8px; padding-top: 10px; border-top: 1px solid var(--border-subtle); }
+</style>
+</head>
+<body>
+<div class="shell">
+  <aside class="sidebar"></aside>
+  <main class="main">
+    <header class="topbar"></header>
+    <div class="page">
+
+      <div class="page-header animate-in">
+        <h1 class="page-title">Missions</h1>
+        <span class="page-subtitle" style="margin-left:8px">Drip-feed habits that build engagement over time.</span>
+        <div class="actions">
+          <button class="btn btn-secondary">Templates</button>
+          <button class="btn btn-primary">+ Create mission</button>
+        </div>
+      </div>
+
+      <div class="tabs-row animate-in">
+        <button class="active">Active <span style="font-family:var(--font-mono);color:inherit;margin-left:2px">8</span></button>
+        <button>Paused <span style="font-family:var(--font-mono);color:var(--text-muted);margin-left:2px">3</span></button>
+        <button>Archived <span style="font-family:var(--font-mono);color:var(--text-muted);margin-left:2px">22</span></button>
+      </div>
+
+      <div class="m-grid animate-in">
+        <div class="mission"><div class="icon-area">★</div><span class="status"><span class="dot dot-success"></span><span style="color:var(--success)">ACTIVE</span><span class="pill pill-warning" style="margin-left:auto">3 pending</span></span><h3>Test multi-snippets mission</h3><p>Submit 3 unique referral notes to earn the bonus.</p><div class="foot"><span class="pill pill-gold"><span class="coin">C</span>+5 XP</span><span style="margin-left:auto;font-size:11px;color:var(--text-muted);font-family:var(--font-mono)">12 done</span></div></div>
+
+        <div class="mission"><div class="icon-area gold">🎁</div><span class="status"><span class="dot dot-success"></span><span style="color:var(--success)">ACTIVE</span></span><h3>Multi-note submission</h3><p>Send a personalised note for each of 3 jobs.</p><div class="foot"><span class="pill pill-gold"><span class="coin">C</span>+1 XP</span><span style="margin-left:auto;font-size:11px;color:var(--text-muted);font-family:var(--font-mono)">8 done</span></div></div>
+
+        <div class="mission"><div class="icon-area green">✓</div><span class="status"><span class="dot dot-success"></span><span style="color:var(--success)">ACTIVE</span></span><h3>Shareable images mission</h3><p>Post 3 image cards across social channels.</p><div class="foot"><span class="pill pill-gold"><span class="coin">C</span>+1 XP</span><span style="margin-left:auto;font-size:11px;color:var(--text-muted);font-family:var(--font-mono)">17 done</span></div></div>
+
+        <div class="mission"><div class="icon-area blue">◎</div><span class="status"><span class="dot dot-success"></span><span style="color:var(--success)">ACTIVE</span></span><h3>Single image share</h3><p>Share one branded image to start a streak.</p><div class="foot"><span class="pill pill-gold"><span class="coin">C</span>+1 XP</span><span style="margin-left:auto;font-size:11px;color:var(--text-muted);font-family:var(--font-mono)">42 done</span></div></div>
+
+        <div class="mission"><div class="icon-area pink">♥</div><span class="status"><span class="dot dot-success"></span><span style="color:var(--success)">ACTIVE</span></span><h3>Test multi-mission</h3><p>Complete 5 different actions in 7 days.</p><div class="foot"><span class="pill pill-gold"><span class="coin">C</span>+10 XP</span><span style="margin-left:auto;font-size:11px;color:var(--text-muted);font-family:var(--font-mono)">5 done</span></div></div>
+
+        <div class="mission"><div class="icon-area">💬</div><span class="status"><span class="dot dot-success"></span><span style="color:var(--success)">ACTIVE</span></span><h3>Recognition note</h3><p>Send a kudos to a colleague this week.</p><div class="foot"><span class="pill pill-gold"><span class="coin">C</span>+10 XP</span><span style="margin-left:auto;font-size:11px;color:var(--text-muted);font-family:var(--font-mono)">23 done</span></div></div>
+
+        <div class="mission"><div class="icon-area gold">🎯</div><span class="status"><span class="dot dot-success"></span><span style="color:var(--success)">ACTIVE</span><span class="pill pill-warning" style="margin-left:auto">5 pending</span></span><h3>Share our LinkedIn post</h3><p>Re-share this week's hero post.</p><div class="foot"><span class="pill pill-gold"><span class="coin">C</span>5 · +5 XP</span><span style="margin-left:auto;font-size:11px;color:var(--text-muted);font-family:var(--font-mono)">31 done</span></div></div>
+
+        <div class="mission"><div class="icon-area green">📈</div><span class="status"><span class="dot dot-success"></span><span style="color:var(--success)">ACTIVE</span></span><h3>Test new missions</h3><p>Try the new submission flow and rate it.</p><div class="foot"><span class="pill pill-gold"><span class="coin">C</span>20 · +20 XP</span><span style="margin-left:auto;font-size:11px;color:var(--text-muted);font-family:var(--font-mono)">3 done</span></div></div>
+      </div>
+    </div>
+  </main>
+</div>
+<script src="../shell.js"></script>
+<script>Shell.mount({ active: 'missions', crumb: 'Missions' });</script>
+</body>
+</html>

@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" data-accent="purple" data-font="option-a">
+<head>
+<meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Recognition · Cruit CRM</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Geist:wght@400;500;600;700;800&family=Geist+Mono:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../tokens.css" />
+<style>
+  .grid-rec { display: grid; grid-template-columns: 1.5fr 1fr; gap: 24px; }
+  @media (max-width: 1100px) { .grid-rec { grid-template-columns: 1fr; } }
+
+  .hero-rec {
+    position: relative;
+    background: linear-gradient(135deg, var(--surface-1) 0%, var(--accent-softer) 100%);
+    border: 1px solid var(--border-accent);
+    border-radius: var(--radius-xl);
+    padding: 32px;
+    overflow: hidden;
+    animation: glow-pulse 2.8s var(--ease-smooth) 3;
+  }
+  .confetti {
+    position: absolute; inset: 0; pointer-events: none;
+    opacity: 0;
+    animation: confetti-in var(--dur-slow) var(--ease-out) 0.4s forwards;
+  }
+  .confetti span {
+    position: absolute;
+    width: 8px; height: 8px;
+    border-radius: 1px;
+  }
+  .confetti span:nth-child(1)  { top: 12%;  left: 8%;  background: var(--accent);   transform: rotate(15deg); }
+  .confetti span:nth-child(2)  { top: 22%;  left: 88%; background: var(--gold-500); transform: rotate(45deg); }
+  .confetti span:nth-child(3)  { top: 60%;  left: 12%; background: #34d399;         border-radius: 50%; }
+  .confetti span:nth-child(4)  { top: 8%;   left: 65%; background: #f472b6;         transform: rotate(30deg); }
+  .confetti span:nth-child(5)  { top: 75%;  left: 80%; background: var(--accent);   border-radius: 50%; }
+  .confetti span:nth-child(6)  { top: 35%;  left: 45%; background: var(--gold-300); transform: rotate(60deg); width:6px;height:6px; }
+  .confetti span:nth-child(7)  { top: 50%;  left: 90%; background: var(--accent-400); border-radius: 50%; }
+  .confetti span:nth-child(8)  { top: 80%;  left: 30%; background: var(--gold-500); transform: rotate(-20deg); }
+  .confetti span:nth-child(9)  { top: 18%;  left: 30%; background: #34d399;         transform: rotate(40deg); }
+  .confetti span:nth-child(10) { top: 90%;  left: 60%; background: #f472b6;         border-radius: 50%; width:6px;height:6px; }
+  .confetti span:nth-child(11) { top: 5%;   left: 18%; background: var(--gold-300); border-radius: 50%; }
+  .confetti span:nth-child(12) { top: 65%;  left: 55%; background: var(--accent);   transform: rotate(75deg); width:6px;height:6px; }
+
+  .hero-eyebrow { display: inline-flex; align-items: center; gap: 6px; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; font-weight: 700; color: var(--accent); padding: 4px 10px; background: var(--accent-soft); border-radius: var(--radius-full); }
+  .hero-rec h2 { font-family: var(--font-display); font-size: 32px; font-weight: 800; letter-spacing: -0.025em; margin: 14px 0 8px; }
+  .hero-rec p { color: var(--text-secondary); font-size: 15px; line-height: 1.55; max-width: 480px; }
+  .hero-rec .from { display: flex; align-items: center; gap: 12px; margin-top: 22px; padding: 14px; background: var(--surface-1); border: 1px solid var(--border); border-radius: var(--radius-lg); }
+  .hero-rec .from .text b { font-weight: 600; }
+  .hero-rec .from .text small { display: block; font-size: 11px; color: var(--text-muted); margin-top: 2px; font-family: var(--font-mono); }
+  .hero-rec .credit-big { display: flex; align-items: baseline; gap: 8px; margin-top: 24px; }
+  .hero-rec .credit-big .v { font-family: var(--font-mono); font-size: 56px; font-weight: 800; letter-spacing: -0.03em; color: var(--gold-500); animation: number-land 600ms var(--ease-spring) both; }
+  .hero-rec .credit-big .l { font-size: 13px; color: var(--text-muted); padding-bottom: 10px; }
+  .hero-rec .ctas { display: flex; gap: 8px; margin-top: 18px; }
+
+  .send-card { background: var(--surface-1); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 20px; }
+  .send-card h3 { font-family: var(--font-display); font-size: 16px; font-weight: 700; }
+  .send-card .preview { margin-top: 14px; padding: 14px; background: var(--surface-2); border: 1px dashed var(--border-strong); border-radius: var(--radius-md); font-size: 12px; color: var(--text-muted); min-height: 90px; }
+  .send-card .preview b { color: var(--text-primary); font-weight: 600; }
+  .send-card .form-row { display: flex; align-items: center; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
+  .send-card .credit-input { display: inline-flex; align-items: center; gap: 6px; padding: 6px 10px; background: var(--gold-50); border: 1px solid var(--warning-border); border-radius: var(--radius-md); font-family: var(--font-mono); font-weight: 700; color: var(--gold-700); font-size: 13px; }
+  :root[data-theme='dark'] .send-card .credit-input { color: var(--gold-300); }
+
+  .feed-rec { display: flex; flex-direction: column; gap: 12px; }
+  .rec-card {
+    background: var(--surface-1);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 18px;
+    transition: transform var(--dur-base) var(--ease-out), box-shadow var(--dur-base), border-color var(--dur-base);
+  }
+  .rec-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); border-color: var(--border-accent); }
+  .rec-head { display: flex; align-items: center; gap: 10px; }
+  .rec-head .arrow { color: var(--text-subtle); }
+  .rec-head time { margin-left: auto; font-size: 11px; color: var(--text-subtle); font-family: var(--font-mono); }
+  .rec-msg { margin-top: 10px; padding: 12px 14px; background: var(--surface-2); border-left: 3px solid var(--accent); border-radius: 0 var(--radius-md) var(--radius-md) 0; font-size: 14px; line-height: 1.5; color: var(--text-secondary); }
+  .rec-foot { display: flex; align-items: center; gap: 8px; margin-top: 12px; }
+  .reactions { display: flex; gap: 4px; }
+  .react-btn { display: inline-flex; align-items: center; gap: 4px; height: 28px; padding: 0 10px; border-radius: var(--radius-full); background: var(--surface-2); border: 1px solid var(--border); font-size: 12px; font-weight: 500; color: var(--text-secondary); cursor: pointer; transition: all var(--dur-fast); }
+  .react-btn:hover { background: var(--accent-soft); color: var(--accent); border-color: var(--border-accent); }
+  .react-btn.active { background: var(--accent-soft); color: var(--accent); border-color: var(--border-accent); }
+  .rec-foot .reacters { margin-left: auto; display: flex; align-items: center; gap: 6px; }
+
+  .stat-strip-rec { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 18px; }
+  .ssr { background: var(--surface-1); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 12px 14px; }
+  .ssr .l { font-size: 11px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.06em; font-weight: 600; }
+  .ssr .v { font-family: var(--font-mono); font-size: 22px; font-weight: 700; margin-top: 2px; }
+</style>
+</head>
+<body>
+<div class="shell">
+  <aside class="sidebar"></aside>
+  <main class="main">
+    <header class="topbar"></header>
+    <div class="page">
+
+      <div class="page-header animate-in">
+        <h1 class="page-title">Recognition</h1>
+        <span class="pill pill-accent">★ Live</span>
+        <span class="page-subtitle" style="margin-left:8px">Celebrate teammates and watch the program come alive.</span>
+        <div class="actions">
+          <button class="btn btn-secondary"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>View kudos wall</button>
+          <button class="btn btn-primary"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>Send recognition</button>
+        </div>
+      </div>
+
+      <div class="grid-rec">
+        <div style="display:flex;flex-direction:column;gap:24px">
+
+          <div class="hero-rec animate-in">
+            <div class="confetti">
+              <span></span><span></span><span></span><span></span><span></span><span></span>
+              <span></span><span></span><span></span><span></span><span></span><span></span>
+            </div>
+            <span class="hero-eyebrow">🎉 You've been recognized</span>
+            <h2>"You made the launch happen — thank you."</h2>
+            <p>Sara Kim sent you a public recognition for your work shipping the new candidate flow ahead of schedule.</p>
+            <div class="from">
+              <div class="av av-3 av-lg">SK</div>
+              <div class="text"><b>Sara Kim</b> · Engineering Manager<small>Posted 2 minutes ago to #wins</small></div>
+              <span style="margin-left:auto" class="pill pill-success"><span class="dot dot-success"></span>Live</span>
+            </div>
+            <div class="credit-big">
+              <span class="coin" style="width:22px;height:22px;font-size:13px">C</span>
+              <span class="v">+250</span>
+              <span class="l">credits added to your balance</span>
+            </div>
+            <div class="ctas">
+              <button class="btn btn-primary">👏 Thank Sara</button>
+              <button class="btn btn-secondary">Share to LinkedIn</button>
+            </div>
+          </div>
+
+          <div>
+            <div class="section-title" style="margin-bottom:14px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>Company kudos feed<span class="meta">last 24h</span></div>
+
+            <div class="feed-rec">
+              <div class="rec-card animate-in">
+                <div class="rec-head"><div class="av av-2">SK</div><span><b>Sara Kim</b></span><svg class="arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg><div class="av av-7">YO</div><span><b>Alex Wu</b></span><span class="pill pill-gold" style="margin-left:6px"><span class="coin">C</span>+250</span><time>2 min</time></div>
+                <div class="rec-msg">Amazing onboarding support this week — three new hires shipped their first PRs in &lt;3 days. You unblocked everyone, repeatedly.</div>
+                <div class="rec-foot">
+                  <div class="reactions">
+                    <button class="react-btn active">👏 12</button>
+                    <button class="react-btn">🎉 8</button>
+                    <button class="react-btn">❤️ 4</button>
+                    <button class="react-btn">+</button>
+                  </div>
+                  <div class="reacters"><div class="av-stack"><div class="av av-1 av-sm">MC</div><div class="av av-3 av-sm">ZB</div><div class="av av-5 av-sm">SD</div></div><span style="font-size:11px;color:var(--text-muted)">+9 others</span></div>
+                </div>
+              </div>
+
+              <div class="rec-card animate-in">
+                <div class="rec-head"><div class="av av-1">MC</div><span><b>Maya Chen</b></span><svg class="arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg><div class="av av-2">YS</div><span><b>Yuri Sturkenboom</b></span><span class="pill pill-gold" style="margin-left:6px"><span class="coin">C</span>+150</span><time>17 min</time></div>
+                <div class="rec-msg">Yuri sourced Tom Rivera in 3 days — and he's already through to final round. Quality &gt; quantity, this is what referrals should look like.</div>
+                <div class="rec-foot">
+                  <div class="reactions"><button class="react-btn active">👏 18</button><button class="react-btn">🔥 6</button><button class="react-btn">+</button></div>
+                  <div class="reacters"><div class="av-stack"><div class="av av-4 av-sm">VB</div><div class="av av-7 av-sm">SK</div></div><span style="font-size:11px;color:var(--text-muted)">+22</span></div>
+                </div>
+              </div>
+
+              <div class="rec-card animate-in">
+                <div class="rec-head"><div class="av av-3">ZB</div><span><b>Zenno Bruinsma</b></span><svg class="arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg><div class="av av-5">SD</div><span><b>Sophia Davis</b></span><span class="pill pill-gold" style="margin-left:6px"><span class="coin">C</span>+100</span><time>1h</time></div>
+                <div class="rec-msg">Crushed the customer demo. The dashboard scrolled like it cost a million dollars.</div>
+                <div class="rec-foot">
+                  <div class="reactions"><button class="react-btn">👏 7</button><button class="react-btn">🚀 4</button><button class="react-btn">+</button></div>
+                  <div class="reacters"><div class="av-stack"><div class="av av-1 av-sm">EC</div><div class="av av-2 av-sm">YS</div></div><span style="font-size:11px;color:var(--text-muted)">+5</span></div>
+                </div>
+              </div>
+
+              <div class="rec-card animate-in">
+                <div class="rec-head"><div class="av av-4">VB</div><span><b>Vintain Bouman</b></span><svg class="arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg><div class="av av-6">DG</div><span><b>Daniel Gonzalez</b></span><span class="pill pill-gold" style="margin-left:6px"><span class="coin">C</span>+50</span><time>3h</time></div>
+                <div class="rec-msg">Caught a really sneaky regression at midnight — saved our Monday demo. 🙏</div>
+                <div class="rec-foot">
+                  <div class="reactions"><button class="react-btn">🛡️ 9</button><button class="react-btn">❤️ 3</button><button class="react-btn">+</button></div>
+                  <div class="reacters"><div class="av-stack"><div class="av av-3 av-sm">ZB</div></div><span style="font-size:11px;color:var(--text-muted)">+11</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:24px">
+          <div class="send-card animate-in">
+            <h3>Send a recognition</h3>
+            <p style="color:var(--text-muted);font-size:12px;margin-top:4px">Make it specific, public, and tied to a value. The data shows public kudos gets 4× more reactions.</p>
+            <div class="form-row" style="margin-top:14px"><label class="t-label" style="width:60px">To</label><input class="input" placeholder="Search a colleague" style="flex:1" /></div>
+            <div class="form-row"><label class="t-label" style="width:60px">For</label>
+              <select class="select" style="flex:1">
+                <option>Going above &amp; beyond</option><option>Customer obsession</option><option>Quality bar</option><option>Helping a teammate</option>
+              </select>
+            </div>
+            <div class="form-row" style="align-items:flex-start"><label class="t-label" style="width:60px;padding-top:8px">Message</label><textarea class="input" style="flex:1;min-height:90px;padding:10px 12px;line-height:1.5" placeholder="What did they do that was great?">You unblocked the launch — three engineers said the same. Thank you.</textarea></div>
+            <div class="form-row" style="justify-content:space-between;margin-top:14px">
+              <span class="credit-input"><span class="coin">C</span>+ 250 credits</span>
+              <button class="btn btn-primary">Send recognition</button>
+            </div>
+          </div>
+
+          <div class="card animate-in">
+            <div class="card-header"><h3 class="section-title">Most recognized this week</h3></div>
+            <div class="lb-row" style="display:grid;grid-template-columns:24px 1fr auto;gap:10px;padding:8px 4px"><span class="rk rk-1" style="color:var(--gold-500);font-family:var(--font-mono);font-weight:700">#1</span><span style="display:flex;align-items:center;gap:8px;font-size:13px;font-weight:500"><div class="av av-1 av-sm">EC</div>Employee Cruit · 14 kudos</span><span style="font-family:var(--font-mono);font-size:12px;color:var(--gold-700);font-weight:600">3,250</span></div>
+            <div class="lb-row" style="display:grid;grid-template-columns:24px 1fr auto;gap:10px;padding:8px 4px"><span class="rk rk-2" style="color:#94a3b8;font-family:var(--font-mono);font-weight:700">#2</span><span style="display:flex;align-items:center;gap:8px;font-size:13px;font-weight:500"><div class="av av-2 av-sm">YS</div>Yuri Sturkenboom · 11</span><span style="font-family:var(--font-mono);font-size:12px;color:var(--gold-700);font-weight:600">2,100</span></div>
+            <div class="lb-row" style="display:grid;grid-template-columns:24px 1fr auto;gap:10px;padding:8px 4px"><span class="rk rk-3" style="color:var(--gold-700);font-family:var(--font-mono);font-weight:700">#3</span><span style="display:flex;align-items:center;gap:8px;font-size:13px;font-weight:500"><div class="av av-3 av-sm">ZB</div>Zenno Bruinsma · 9</span><span style="font-family:var(--font-mono);font-size:12px;color:var(--gold-700);font-weight:600">1,800</span></div>
+          </div>
+
+          <div class="card animate-in">
+            <div class="card-header"><h3 class="section-title">Live signals</h3></div>
+            <div class="stat-strip-rec">
+              <div class="ssr"><div class="l">This week</div><div class="v">42</div></div>
+              <div class="ssr"><div class="l">Last week</div><div class="v">31</div></div>
+              <div class="ssr"><div class="l">Δ vs avg</div><div class="v" style="color:var(--success)">+35%</div></div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+<script src="../shell.js"></script>
+<script>Shell.mount({ active: 'recognition', crumb: 'Recognition' });</script>
+</body>
+</html>

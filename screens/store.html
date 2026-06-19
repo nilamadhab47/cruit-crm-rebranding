@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" data-accent="purple" data-font="option-a">
+<head>
+<meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Store · Cruit CRM</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Geist:wght@400;500;600;700;800&family=Geist+Mono:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../tokens.css" />
+<style>
+  .cat-tabs { display: flex; gap: 6px; padding: 4px; background: var(--surface-1); border: 1px solid var(--border); border-radius: var(--radius-md); width: fit-content; flex-wrap: wrap; }
+  .cat-tabs button { padding: 6px 14px; border-radius: var(--radius-sm); font-size: 12px; font-weight: 600; color: var(--text-muted); }
+  .cat-tabs button.active { background: var(--accent-soft); color: var(--accent); }
+  .product-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 18px; }
+  .pp {
+    background: var(--surface-1);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    transition: transform var(--dur-base) var(--ease-out), box-shadow var(--dur-base), border-color var(--dur-base);
+    position: relative;
+    display: flex; flex-direction: column;
+  }
+  .pp:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); border-color: var(--border-accent); }
+  .pp .img {
+    aspect-ratio: 4 / 3;
+    background: linear-gradient(135deg, var(--surface-2), var(--surface-3));
+    position: relative;
+    display: grid; place-items: center;
+    color: var(--text-muted);
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 22px;
+    text-align: center;
+    overflow: hidden;
+  }
+  .pp .img.brand-1 { background: linear-gradient(135deg, #fef3c7, #fcd34d); color: #b45309; }
+  .pp .img.brand-2 { background: linear-gradient(135deg, #1e40af, #1e3a8a); color: white; }
+  .pp .img.brand-3 { background: linear-gradient(135deg, #fee2e2, #ef4444); color: white; }
+  .pp .img.brand-4 { background: linear-gradient(135deg, #dbeafe, #2563eb); color: white; }
+  .pp .img.brand-5 { background: linear-gradient(135deg, #1f2937, #6b7280); color: white; }
+  .pp .img.brand-6 { background: linear-gradient(135deg, #ecfeff, #06b6d4); color: white; }
+  .pp .img.brand-7 { background: linear-gradient(135deg, #fdf2f8, #ec4899); color: white; }
+  .pp .img.brand-8 { background: linear-gradient(135deg, #f0fdf4, #16a34a); color: white; }
+  .pp .price-pill {
+    position: absolute; bottom: 8px; right: 8px;
+    background: var(--gold-100);
+    color: var(--gold-700);
+    border: 1px solid var(--gold-300);
+    padding: 3px 10px;
+    border-radius: var(--radius-full);
+    font-size: 11px;
+    font-family: var(--font-mono);
+    font-weight: 700;
+    display: inline-flex; align-items: center; gap: 4px;
+  }
+  :root[data-theme='dark'] .pp .price-pill { background: rgba(245,158,11,0.95); color: var(--neutral-950); border-color: rgba(0,0,0,0.2); }
+  .pp .body { padding: 14px; flex: 1; display: flex; flex-direction: column; gap: 6px; }
+  .pp h3 { font-family: var(--font-display); font-size: 14px; font-weight: 700; line-height: 1.3; }
+  .pp p { font-size: 12px; color: var(--text-muted); line-height: 1.4; flex: 1; }
+  .pp .meta-row { display: flex; gap: 6px; padding-top: 10px; border-top: 1px solid var(--border-subtle); margin-top: 8px; }
+  .pp .ovf {
+    position: absolute; top: 8px; right: 8px;
+    width: 28px; height: 28px;
+    display: grid; place-items: center;
+    background: var(--surface-1); border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    opacity: 0;
+    transition: opacity var(--dur-fast);
+    color: var(--text-secondary);
+  }
+  .pp:hover .ovf { opacity: 1; }
+</style>
+</head>
+<body>
+<div class="shell">
+  <aside class="sidebar"></aside>
+  <main class="main">
+    <header class="topbar"></header>
+    <div class="page">
+      <div class="page-header animate-in">
+        <h1 class="page-title">Store</h1>
+        <span class="count-badge">70</span>
+        <span class="page-subtitle" style="margin-left:8px">Reward catalog · drag to reorder · click any product to edit.</span>
+        <div class="actions">
+          <button class="btn btn-secondary">Import CSV</button>
+          <button class="btn btn-primary">+ Add product</button>
+        </div>
+      </div>
+
+      <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap" class="animate-in">
+        <div class="cat-tabs">
+          <button class="active">All products <span style="font-family:var(--font-mono);color:inherit;margin-left:2px">70</span></button>
+          <button>Pre-set</button>
+          <button>Company</button>
+          <button>Vouchers</button>
+          <button>Donations</button>
+          <button>Tremendous</button>
+          <button>Employee purchases</button>
+        </div>
+        <div class="input-with-icon" style="margin-left:auto;width:240px"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><input class="input" placeholder="Search products" /></div>
+      </div>
+
+      <div class="product-grid animate-in">
+        <div class="pp">
+          <div class="img brand-1">H&M<span class="price-pill"><span class="coin">C</span>149</span></div>
+          <button class="ovf">⋯</button>
+          <div class="body"><h3>Jet 2 Holidays gift card</h3><p>British travel gift cards from £25 to £500.</p><div class="meta-row"><span class="pill pill-info">Voucher</span><span class="pill">Tremendous</span></div></div>
+        </div>
+        <div class="pp">
+          <div class="img brand-2">Z<span class="price-pill"><span class="coin">C</span>10</span></div>
+          <button class="ovf">⋯</button>
+          <div class="body"><h3>Zalando NL</h3><p>Zalando NL gift card.</p><div class="meta-row"><span class="pill pill-info">Voucher</span><span class="pill">Tremendous</span></div></div>
+        </div>
+        <div class="pp">
+          <div class="img brand-3">CS<span class="price-pill"><span class="coin">C</span>10</span></div>
+          <button class="ovf">⋯</button>
+          <div class="body"><h3>Columbia Sportswear</h3><p>Columbia Sportswear gift card.</p><div class="meta-row"><span class="pill pill-info">Voucher</span></div></div>
+        </div>
+        <div class="pp">
+          <div class="img brand-4">▲<span class="price-pill"><span class="coin">C</span>10</span></div>
+          <button class="ovf">⋯</button>
+          <div class="body"><h3>Bol.com NL</h3><p>Bol.com NL gift card.</p><div class="meta-row"><span class="pill pill-info">Voucher</span></div></div>
+        </div>
+        <div class="pp">
+          <div class="img brand-2">⌘<span class="price-pill"><span class="coin">C</span>10</span></div>
+          <button class="ovf">⋯</button>
+          <div class="body"><h3>Ticketmaster NL</h3><p>Live event ticket vouchers.</p><div class="meta-row"><span class="pill pill-info">Voucher</span></div></div>
+        </div>
+        <div class="pp">
+          <div class="img brand-6">UNICEF<span class="price-pill"><span class="coin">C</span>50</span></div>
+          <button class="ovf">⋯</button>
+          <div class="body"><h3>UNICEF €50 donation</h3><p>Support children worldwide.</p><div class="meta-row"><span class="pill pill-success">Donation</span></div></div>
+        </div>
+        <div class="pp">
+          <div class="img brand-3">WNF<span class="price-pill"><span class="coin">C</span>10</span></div>
+          <button class="ovf">⋯</button>
+          <div class="body"><h3>WNF — €10 donation</h3><p>World Wildlife Fund Netherlands.</p><div class="meta-row"><span class="pill pill-success">Donation</span></div></div>
+        </div>
+        <div class="pp">
+          <div class="img brand-7">KWF<span class="price-pill"><span class="coin">C</span>10</span></div>
+          <button class="ovf">⋯</button>
+          <div class="body"><h3>KWF — €10 donation</h3><p>Cancer foundation Netherlands.</p><div class="meta-row"><span class="pill pill-success">Donation</span></div></div>
+        </div>
+        <div class="pp">
+          <div class="img brand-8">AMS<span class="price-pill"><span class="coin">C</span>15</span></div>
+          <button class="ovf">⋯</button>
+          <div class="body"><h3>Wijck Amsterdam print</h3><p>Map print of Amsterdam, A3 size.</p><div class="meta-row"><span class="pill pill-accent">Company</span></div></div>
+        </div>
+        <div class="pp">
+          <div class="img brand-5">★<span class="price-pill"><span class="coin">C</span>149</span></div>
+          <button class="ovf">⋯</button>
+          <div class="body"><h3>Nike SB sneakers</h3><p>Limited edition Nike SB Dunks.</p><div class="meta-row"><span class="pill pill-accent">Company</span></div></div>
+        </div>
+        <div class="pp">
+          <div class="img brand-1">★<span class="price-pill"><span class="coin">C</span>10</span></div>
+          <button class="ovf">⋯</button>
+          <div class="body"><h3>Decathlon NL</h3><p>Sports gear voucher.</p><div class="meta-row"><span class="pill pill-info">Voucher</span></div></div>
+        </div>
+        <div class="pp">
+          <div class="img brand-4">▲<span class="price-pill"><span class="coin">C</span>20</span></div>
+          <button class="ovf">⋯</button>
+          <div class="body"><h3>HEMA voucher</h3><p>Dutch retail gift card.</p><div class="meta-row"><span class="pill pill-info">Voucher</span></div></div>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+<script src="../shell.js"></script>
+<script>Shell.mount({ active: 'store', crumb: 'Store' });</script>
+</body>
+</html>
