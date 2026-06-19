@@ -403,12 +403,11 @@ code,
   display: grid;
   place-items: center;
   color: var(--accent-foreground);
-  font-family: var(--font-display);
-  font-weight: 800;
-  font-size: 16px;
   box-shadow: var(--shadow-brand);
   transition: transform var(--dur-base) var(--ease-spring), box-shadow var(--dur-base);
+  flex-shrink: 0;
 }
+.brand-mark svg { width: 18px; height: 18px; display: block; }
 .brand-mark:hover {
   transform: rotate(-6deg) scale(1.08);
   box-shadow: 0 10px 28px hsl(var(--accent-h) var(--accent-s) var(--accent-l) / 0.35);

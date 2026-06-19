@@ -4,6 +4,9 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Cruit · Design System</title>
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+<link rel="apple-touch-icon" href="assets/favicon.svg" />
+<meta name="theme-color" content="#5521B5" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Geist:wght@400;500;600;700;800&family=Geist+Mono:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&family=Space+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
@@ -81,6 +84,9 @@
 
   /* Hero */
   .hero { padding: 80px 0 40px; text-align: left; }
+  .hero-brand { margin-bottom: 28px; display: flex; align-items: center; }
+  .hero-brand-img { height: 38px; width: auto; display: block; }
+  :root[data-theme='dark'] .hero-brand-img { filter: brightness(0) invert(1); }
   .hero .eyebrow {
     display: inline-flex; align-items: center; gap: 8px;
     font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; font-weight: 600;
@@ -332,6 +338,9 @@
 <main class="wrap">
 
   <section class="hero">
+    <div class="hero-brand" aria-label="Cruit">
+      <img src="assets/cruit-logo-blue.svg" alt="Cruit" class="hero-brand-img" />
+    </div>
     <span class="eyebrow">● Cruit CRM design system · v1.0</span>
     <h1>The system behind the <em>redesigned</em> Cruit CRM.</h1>
     <p>Every color, every type level, every button — defined once, themable live. Pick your accent, font vibe, and theme above, then dive straight in. Your choices follow you across every screen.</p>
